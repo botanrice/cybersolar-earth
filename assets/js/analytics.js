@@ -66,7 +66,7 @@
 
   // Win98 dropdown menu items (File/Edit/View/Help) use data-action, not <a href>.
   document.addEventListener('click', function (e) {
-    var item = e.target.closest && e.target.closest('.dropdown-item[data-action]');
+    var item = e.target.closest && e.target.closest('.dropdown-item[data-action]:not(.disabled)');
     if (!item) return;
     trackEvent('menu_action_click', {
       action: item.getAttribute('data-action'),
