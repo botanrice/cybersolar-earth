@@ -131,6 +131,21 @@
       .icon-first-single img {
         animation: magenta-pulse 2.8s ease-in-out infinite;
       }
+      /* tiny pixel "new" badge: add isNew: true to a folder or item in DESKTOP_FOLDERS */
+      .icon-link-new {
+        position: relative;
+      }
+      .icon-link-vert .new-badge {
+        position: absolute;
+        top: -8px;
+        right: -4px;
+        z-index: 2;
+        width: 40px;
+        height: 22px;
+        max-width: none;
+        image-rendering: pixelated;
+        pointer-events: none;
+      }
       .icon-link-hidden {
         display: none;
       }
@@ -923,13 +938,14 @@ This site is evolving on a daily basis. At present, you may explore the first si
           },
           explore: {
             label: 'explore',
+            isNew: true,
             icon: 'assets/img/icons/folder_earth70.png',
             items: [
               { href: 'cyberr.html', img: 'assets/img/icons/imac_nobkg.png', alt: 'cyber-icon', label: 'cyber' },
               { href: 'solarr.html', img: 'assets/img/icons/solar2.png', alt: 'solar-icon', label: 'solar' },
               { href: 'greenerr.html', img: 'assets/img/icons/turbine.jpeg', alt: 'grass-icon', label: 'grass is greener' },
               { href: 'film.html', img: 'assets/img/film/stoputer.jpg', alt: 'film-icon', label: 'gallery' },
-              { href: 'digibang.html', img: 'assets/img/digibang/shades.webp', alt: 'digibang-icon', label: 'digibang' },
+              { href: 'digibang.html', img: 'assets/img/digibang/shades.webp', alt: 'digibang-icon', label: 'digibang', isNew: true },
               { href: 'links.html', img: 'assets/img/icons/links1_nobg.png', alt: 'links-icon', label: 'links' },
             ],
           },
@@ -939,13 +955,14 @@ This site is evolving on a daily basis. At present, you may explore the first si
         const DJAY_ARROW = '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 3L13 8M13 3H8M13 3L7 9" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
         function linkHTML(item) {
-          const cls = 'icon-link-vert' + (item.pulse ? ' icon-first-single' : '') + (item.hidden ? ' icon-link-hidden' : '');
+          const cls = 'icon-link-vert' + (item.pulse ? ' icon-first-single' : '') + (item.hidden ? ' icon-link-hidden' : '') + (item.isNew ? ' icon-link-new' : '');
+          const badge = item.isNew ? '<img class="new-badge" src="assets/img/icons/new_badge.svg" alt="new" />' : '';
           const target = item.external ? ' target="_blank"' : '';
           const style = item.nudge ? ` style="transform: translateY(${item.nudge}px)"` : '';
           const img = item.external
             ? `<div class="external-link-wrapper"><img src="${item.img}" alt="${item.alt}" /><div class="external-link-indicator">${DJAY_ARROW}</div></div>`
             : `<img src="${item.img}" alt="${item.alt}"${style} />`;
-          return `<a class="${cls}" href="${item.href}"${target}>${img}<span>${item.label}</span></a>`;
+          return `<a class="${cls}" href="${item.href}"${target}>${img}${badge}<span>${item.label}</span></a>`;
         }
 
         let lastFolder = '';
@@ -961,7 +978,7 @@ This site is evolving on a daily basis. At present, you may explore the first si
           lastFolder = current;
           if (!Object.hasOwn(DESKTOP_FOLDERS, id)) {
             grid.innerHTML = Object.entries(DESKTOP_FOLDERS).map(([key, folder]) =>
-              linkHTML({ href: '#' + key, img: folder.icon, alt: folder.label + '-folder', label: folder.label, nudge: folder.nudge })
+              linkHTML({ href: '#' + key, img: folder.icon, alt: folder.label + '-folder', label: folder.label, nudge: folder.nudge, isNew: folder.isNew })
             ).join('');
             return;
           }
