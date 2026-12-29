@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>digibang — cybersolar.earth</title>
+    <link rel="stylesheet" href="assets/stylez/stylez.css" />
+    <link rel="stylesheet" href="assets/stylez/cyberstylez.css" />
+    <script src="assets/js/menubar.js" defer></script>
+    <link href="./out.css" rel="stylesheet">
+    <link rel="icon" href="assets/img/icons/turbine.jpeg" type="image/x-icon" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VE6JTYYWV0"></script>
+    <script src="assets/js/analytics.js"></script>
+    <style>
+      /* –– Page never scrolls; only .pano does, and only sideways ––––––––––––––––––––– */
+      html,
+      body {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .homeheader {
+        flex: none;
+      }
+      .pano {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior: none;
+        touch-action: pan-x;
+        background: #6fb0ea;
+      }
+      .pano:focus {
+        outline: none;
+      }
+      .pano::-webkit-scrollbar {
+        height: 16px;
+      }
+      .pano::-webkit-scrollbar-track {
+        background: #e4e4e4;
+      }
+      .pano::-webkit-scrollbar-thumb {
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+      }
+
+      /* artwork is 16200 x 1080 (15:1) */
+      .world {
+        position: relative;
+        height: 100%;
+        aspect-ratio: 16200 / 1058.8; /* a hair wider than 15:1, see .stage */
+        overflow: hidden;
+      }
+      /* 2% oversize, so subjects cropped by the artwork's edge can float without showing a gap */
+      .stage {
+        position: absolute;
+        top: -1%;
+        left: 0;
+        height: 102%;
+        width: 100%;
+      }
+      .bg {
+        position: absolute;
+        top: 0;
+        height: 100%;
+      }
+
+      /* –– Floating subjects ––––––––––––––––––––– */
+      .subject {
+        position: absolute;
+        pointer-events: none;
+        animation: float var(--dur) ease-in-out var(--delay) infinite alternate;
+      }
+      @keyframes float {
+        from { transform: translateY(calc(var(--amp) * -1)); }
+        to   { transform: translateY(var(--amp)); }
+      }
+      .subject-lift {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.6, 1), filter 0.2s;
+      }
+      .subject img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .subject.hot {
+        z-index: 1;
+      }
+      .subject.hot .subject-lift {
+        transform: scale(1.04);
+        filter: brightness(1.08) drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px #bddf63);
+      }
+      .subject.is-link.hot .subject-lift {
+        filter: brightness(1.08) drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px #ff00cc);
+      }
+
+      /* transparent image that carries the <map>, above the artwork */
+      .hitmap {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+      }
+      area {
+        cursor: pointer;
+        outline: none;
+      }
+
+      /* –– Sticky note: home page .entry-textbox, placed beside a subject ––––––––––––––––––––– */
+      .entry-textbox.digi-note {
+        position: absolute;
+        right: auto;
+        bottom: auto;
+        box-sizing: border-box;
+        width: min(260px, calc(100vw - 32px));
+        height: auto;
+        z-index: 3;
+      }
+      .digi-note[hidden] {
+        display: none;
+      }
+      .digi-note-text {
+        padding: 6px 8px;
+        line-height: 1.35;
+        color: rgba(35, 28, 19, 1);
+        border: 1px solid rgba(187, 209, 255, 0.4);
+        overflow-wrap: break-word;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .subject { animation: none; }
+        .subject-lift { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="homeheader">
+      <div class="menubar">
+        <a class="menubar-title" id="about-trigger" href="index.html" title="Back to home">
+          <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="earth-icon" />
+          <span>cybersolar.earth</span>
+        </a>
+        <div class="menubar-items">
+
+          <div class="menubar-item" data-menu="file">File
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="arena">Open Are.na <span class="dropdown-shortcut">↗</span></div>
+              <div class="dropdown-item" data-action="borice">Open borice.exposed <span class="dropdown-shortcut">↗</span></div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="alias">Make Alias... <span class="dropdown-shortcut">⌘M</span></div>
+              <div class="dropdown-item" data-action="print">Print Desktop... <span class="dropdown-shortcut">⌘P</span></div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="edit">Edit
+            <div class="dropdown-menu">
+              <div class="dropdown-item disabled">Undo <span class="dropdown-shortcut">⌘Z</span></div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="invert">Invert Colors</div>
+              <div class="dropdown-item" data-action="glitch">Glitch Screen <span class="dropdown-shortcut">⌘G</span></div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="view">View
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="darkmode" id="darkmode-item"><span id="darkmode-label">Dark Mode</span><span class="dropdown-shortcut">⌘D</span></div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="fullscreen">Full Screen <span class="dropdown-shortcut">⌘F</span></div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="help">Help
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="about">About cybersolar.earth</div>
+              <div class="dropdown-item" data-action="whatisthis">What is CyberSolar?</div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="viewsource">View Source... <span class="dropdown-shortcut">↗</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <main class="pano" id="pano" tabindex="0" aria-label="digibang, a sideways-scrolling collage">
+      <div class="world" id="world">
+        <div class="stage" id="stage">
+          <!-- background tiles, subjects and <area>s are rendered from the DIGI_ITEMS array below -->
+          <img class="hitmap" id="hitmap" usemap="#digimap" alt="" draggable="false"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+          <map name="digimap" id="digimap"></map>
+        </div>
+        <div class="entry-textbox digi-note" id="digi-note" role="status" hidden>
+          <div class="entry-textbox-topbar">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            <button type="button" class="entry-minimize-btn" id="digi-note-close" title="Close" aria-label="Close note">✕</button>
+          </div>
+          <div class="digi-note-text" id="digi-note-text"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="about-modal" role="dialog" aria-modal="true" aria-label="About cybersolar.earth">
+      <div class="modal-window">
+        <div class="modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            About cybersolar.earth
+          </div>
+          <div class="modal-close-btn" id="modal-close" aria-label="Close">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-top-row">
+            <div class="modal-img-box">
+              <img src="assets/img/bkg/turbine_dsk.jpeg" alt="turbine background" />
+            </div>
+            <div class="modal-info">
+              <img class="modal-app-icon" src="assets/img/icons/earth.png" alt="cybersolar icon" />
+              <div class="modal-app-name">cybersolar.earth 1.0</div>
+            </div>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-details">
+            <p>Built by:&nbsp; Bo Rice</p>
+            <p>Sections Live:&nbsp; 3</p>
+            <p>™ &amp; © cybersolar.earth, 2024–2026</p>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-bars">
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/imac_nobkg.png" alt="" /> cyber
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:75%"></div></div>
+            </div>
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/solar2.png" alt="" /> solar
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:60%"></div></div>
+            </div>
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/turbine.jpeg" alt="" /> grass is greener
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:45%"></div></div>
+            </div>
+          </div>
+          <div class="modal-ok-row">
+            <button class="modal-ok-btn" id="modal-ok">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help / What is CyberSolar Modal -->
+    <div class="modal-overlay" id="help-modal" role="dialog" aria-modal="true" aria-label="What is CyberSolar?">
+      <div class="modal-window">
+        <div class="modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            What is CyberSolar?
+          </div>
+          <div class="modal-close-btn" id="help-modal-close" aria-label="Close">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-details">
+            <p><strong>CyberSolar; Grass is Greener</strong> is a music &amp; web-rooted multi-modal art project.</p>
+            <p>It explores the fringes of climate psychology, poetic tech, stoicism, and subversive community building.</p>
+            <p>Navigate the desktop icons to enter each channel. The site evolves daily.</p>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-details" style="font-size:11px; color:#666;">
+            <p>File &nbsp;→&nbsp; social portals &amp; page export</p>
+            <p>Edit &nbsp;→&nbsp; mutate the canvas</p>
+            <p>View &nbsp;→&nbsp; alter perception</p>
+            <p>Help &nbsp;→&nbsp; you are here</p>
+          </div>
+          <div class="modal-ok-row">
+            <button class="modal-ok-btn" id="help-modal-ok">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-msg" id="toast"></div>
+
+    <script>
+      (function () {
+        const ART_W = 16200, ART_H = 1080, TILES = 6;
+        const DIR = 'assets/img/digibang/';
+
+        // Image map items, bottom layer first. Give each one either:
+        //   href: 'page.html'  -> clicking goes to that page (pink glow)
+        //   note: 'some text'  -> clicking opens a sticky note (green glow)
+        // box is [x, y, width, height] and polys are [x1, y1, x2, y2, ...] outlines, both in artwork pixels.
+        const DIGI_ITEMS = [
+          { id: "sto", name: "sto, standing in his own shadow",
+            note: "hello! i'm stoic da poet. welcome to digibang. keep scrolling sideways, and click on whatever moves.",
+            box: [464, 125, 294, 885],
+            polys: [[472,397,520,285,608,229,608,149,632,125,688,117,728,157,728,221,712,221,696,253,736,277,752,309,760,485,744,541,728,549,728,685,704,717,688,853,728,869,736,917,672,925,624,901,608,933,624,957,624,997,608,1013,568,1013,544,989,544,613,536,549,472,461]] },
+          { id: "tinysto", name: "a very tiny sto",
+            note: "you found tiny sto! hello from way down here.",
+            box: [1033, 788, 57, 179],
+            polys: [[1025,836,1057,804,1057,780,1089,788,1089,956,1065,956,1065,972,1041,972,1041,876,1025,860]] },
+          { id: "turtleneck", name: "sto in a turtleneck",
+            note: "CyberSolar; Grass is Greener is a music & web-rooted multi-modal art project exploring the fringes of climate psychology, poetic tech, stoicism and subversive community building.",
+            box: [1353, 52, 435, 618],
+            polys: [[1345,420,1361,388,1361,316,1385,292,1441,276,1441,220,1425,204,1425,140,1441,124,1441,100,1521,76,1577,76,1657,164,1657,204,1673,220,1673,292,1657,300,1753,340,1753,356,1769,364,1777,452,1793,484,1793,676,1409,676,1369,564]] },
+          { id: "smear", name: "a stretched-out face",
+            note: "hellooooooooooooo. half-believable, deep-internet aesthetics like weirdcore, solarpunk, and frutiger aero live here.",
+            box: [1763, 131, 720, 145],
+            polys: [[1755,259,1787,235,1907,227,1915,211,1883,195,1883,171,1915,147,2155,139,2275,171,2291,195,2323,203,2315,235,2331,243,2451,251,2475,259,2483,283,1771,283]] },
+          { id: "porch", name: "a pixelated porch photo",
+            href: "film.html",
+            box: [2459, 33, 200, 189],
+            polys: [[2451,25,2667,25,2667,225,2451,225]] },
+          { id: "bowl-l", name: "the cyber nutrients fishbowl",
+            href: "music.html",
+            box: [3099, 916, 216, 164],
+            polys: [[3091,996,3139,924,3179,908,3235,908,3307,956,3323,1052,3307,1080,3107,1080]] },
+          { id: "bowl-m", name: "a smaller fishbowl",
+            note: "blub. 'cyber nutrients' is the first single off the eco-centric DnB/hiphop project, CyberSolar;; Grass is Greener.",
+            box: [3735, 126, 131, 132],
+            polys: [[3727,166,3759,126,3823,118,3871,158,3871,222,3831,262,3767,262,3727,214]] },
+          { id: "bowl-s", name: "the smallest fishbowl",
+            note: "blub blub. 'cyber nutrients' picks up wherever it is you left off the last time you needed a song to vibe to.",
+            box: [2689, 52, 82, 82],
+            polys: [[2681,76,2705,44,2753,44,2777,68,2769,132,2705,140,2681,116]] },
+          { id: "crouch-l", name: "a friend, crouching and thinking",
+            note: "hello! hmm... an attempt to reframe the collective conscious around a world engulfed in climate antagonism and jaded hopes.",
+            box: [2432, 0, 728, 1080],
+            polys: [[2432,608,2456,584,2448,488,2504,432,2520,360,2568,264,2600,232,2704,192,2824,168,2848,144,2848,96,2864,80,2888,80,2928,0,3064,0,3112,32,3128,128,3112,184,3080,224,3080,248,3104,272,3104,304,3144,384,3152,448,3168,464,3168,656,3144,696,3064,728,3064,752,3032,808,2984,800,2976,824,2952,824,3000,872,3000,920,2976,944,2912,944,2768,872,2768,776,2832,728,2760,728,2712,776,2728,864,2672,944,2672,1080,2536,1080,2528,1024,2496,1000,2496,960,2472,920,2472,832,2456,816,2456,728,2432,688]] },
+          { id: "crouch-r", name: "sto, crouching and thinking",
+            note: "stoic says... Get off social media! Explore the World Wide Web instead.",
+            box: [3160, 0, 725, 1080],
+            polys: [[3152,456,3312,264,3384,232,3360,144,3368,96,3504,0,3616,0,3632,24,3680,56,3688,96,3720,144,3720,208,3704,256,3752,272,3800,312,3848,400,3848,472,3880,504,3872,624,3888,632,3888,672,3864,688,3864,832,3848,856,3840,920,3824,928,3856,1080,3720,1080,3728,1040,3712,1024,3712,896,3672,864,3672,840,3584,800,3496,664,3440,664,3496,720,3496,808,3392,808,3368,824,3368,840,3344,840,3344,872,3288,872,3280,856,3264,856,3232,816,3232,752,3216,744,3216,720,3184,672,3176,624,3152,632,3152,608,3168,608,3152,560]] },
+          { id: "shades", name: "sto in orange shades",
+            href: "index.html",
+            box: [4809, 410, 546, 670],
+            polys: [[4801,986,4817,986,4841,954,4921,906,4961,858,4993,850,4985,834,4961,842,4953,818,4897,826,4937,770,4921,770,4905,738,4857,738,4857,722,4881,714,4833,698,4889,682,4841,658,4841,642,4897,658,4881,634,4913,634,4905,610,4865,618,4865,602,4905,570,4921,538,4937,538,4969,506,4961,458,4985,466,5009,426,5145,426,5161,410,5225,418,5241,466,5257,474,5257,498,5289,530,5297,586,5337,618,5321,658,5337,690,5321,690,5321,706,5305,714,5305,786,5281,858,5225,882,5217,914,5257,930,5305,978,5329,1034,5329,1080,4809,1080]] },
+          { id: "rocks", name: "a blurry photo of colorful shapes",
+            href: "palettes.html",
+            box: [4724, 53, 436, 310],
+            polys: [[4724,69,4740,53,5156,61,5156,349,4732,357]] },
+          { id: "goggles", name: "sto in stretched sunglasses",
+            note: "hello. a life of eyes awash in blue-light as a web dev calls for bigger sunglasses.",
+            box: [4200, 663, 502, 282],
+            polys: [[4192,743,4304,743,4352,671,4464,663,4472,687,4512,711,4520,743,4656,743,4664,759,4688,759,4696,783,4672,807,4680,831,4528,831,4520,919,4480,935,4472,951,4320,951,4320,919,4336,919,4344,903,4312,895,4312,863,4288,855,4288,831,4192,831]] },
+          { id: "dj", name: "sto on the decks",
+            note: "uptempo polyrhythms, eclectic verse, liquid ambiance, and high-powered whimsy. the full demo set is in the music folder on the home page.",
+            box: [6954, 184, 616, 624],
+            polys: [[6946,496,6954,416,6970,384,7050,352,7018,312,7018,296,7034,296,7034,248,7098,184,7186,192,7210,224,7210,304,7226,312,7226,344,7194,360,7234,368,7282,432,7282,456,7314,480,7330,528,7322,576,7370,576,7498,648,7506,680,7466,712,7554,704,7562,720,7578,720,7578,744,7554,752,7554,768,7578,768,7578,784,7522,800,7450,744,7402,728,7210,816,7170,816,7154,784,7114,752,7114,736,7082,712,7066,672,6978,696,6978,600,6962,536,6946,528]] },
+          { id: "desk", name: "someone at a desk full of old computers",
+            href: "cyberr.html",
+            box: [7701, 32, 318, 532],
+            polys: [[7693,24,8029,32,8029,568,7693,568]] },
+          { id: "sunset", name: "a sunset over the clouds",
+            href: "greenerr.html",
+            box: [5673, 108, 837, 333],
+            polys: [[5665,100,6513,100,6513,444,5665,444]] },
+          { id: "jean", name: "sto leaning in",
+            note: "psst. this site is evolving on a daily basis. please feel free to return at your leisure.",
+            box: [7933, 484, 1046, 596],
+            polys: [[7925,772,7965,732,8037,708,8213,692,8245,676,8245,644,8261,628,8349,612,8365,596,8517,596,8549,604,8597,644,8605,740,8573,740,8573,756,8549,772,8509,764,8509,788,8533,836,8613,844,8613,860,8597,868,8645,876,8645,892,8565,900,8525,884,8461,884,8469,908,8341,924,8309,940,8309,956,8341,956,8341,972,8293,1028,8293,1044,8261,1068,8261,1080,7925,1080]] },
+          { id: "posters", name: "a column of Climate Hackers posters",
+            href: "www.html",
+            box: [16013, 0, 187, 1080],
+            polys: [[16005,0,16200,0,16200,368,16005,368],[16005,392,16200,392,16200,592,16005,592],[16005,888,16200,888,16200,1080,16005,1080],[16005,648,16200,640,16200,840,16005,840]] },
+          { id: "trio", name: "three stos in magenta, gold and blue",
+            note: "hello! hello! hello!",
+            box: [15576, 68, 541, 509],
+            polys: [[15576,140,15640,140,15632,108,15648,92,15680,92,15680,76,15704,60,15760,76,15768,92,15784,92,15800,140,15872,156,15928,212,15960,284,16040,356,16040,372,16080,412,16112,412,16120,444,16064,444,16064,508,16032,516,16016,500,16016,540,15976,540,15968,516,15920,500,15960,556,15952,580,15920,580,15904,540,15888,540,15840,484,15832,508,15816,508,15784,476,15784,460,15680,372,15656,316,15624,284,15632,220,15616,220,15616,204,15576,180]] },
+          { id: "blond", name: "sto in round glasses",
+            note: "stoic says... Forget about climate change! We can make infinite energy instead.",
+            box: [10668, 614, 616, 466],
+            polys: [[10660,1046,10756,982,10820,966,10908,974,10884,878,10876,862,10860,862,10868,814,10844,814,10860,758,10852,734,10868,734,10876,702,10924,662,10956,654,10972,630,11068,630,11100,614,11116,646,11148,654,11196,694,11204,726,11228,742,11236,790,11260,798,11260,822,11276,838,11268,870,11236,870,11236,910,11212,942,11204,990,11164,1014,11164,1038,11204,1062,11204,1080,10716,1080,10668,1070]] },
+          { id: "solar", name: "a solar technician in front of solar panels",
+            href: "solarr.html",
+            box: [9926, 71, 849, 558],
+            polys: [[9918,63,10782,63,10782,631,9918,631]] },
+          { id: "dive", name: "a swimmer diving in",
+            note: "come on in! an appreciation of the solarpunk world we already live in: wide scale sun & wind harvesting, municipal composting, and real-time, real-life climate adaptations.",
+            box: [12205, 609, 371, 334],
+            polys: [[12197,601,12581,601,12581,953,12205,953]] },
+          { id: "splash", name: "a big splash",
+            note: "SPLASH! (somebody was here a second ago. say hello.)",
+            box: [12712, 132, 450, 408],
+            polys: [[12704,124,13168,124,13168,548,12704,548]] },
+          { id: "swim", name: "a swimmer mid-stroke",
+            note: "can't talk, swimming. hello though!",
+            box: [12989, 714, 434, 250],
+            polys: [[12981,706,13429,706,13429,970,12981,970]] },
+          { id: "sea", name: "a square of green sea",
+            note: "a square of sea. stoic weaves the eccentricity of low poly liminal spaces into everything around here.",
+            box: [11942, 50, 540, 450],
+            polys: [[11934,42,12486,42,12486,506,11934,506]] },
+          { id: "heads", name: "a row of seven pixel heads",
+            href: "links.html",
+            box: [8982, 218, 933, 273],
+            polys: [[8974,330,9014,218,9070,210,9110,354,9118,274,9150,242,9150,210,9198,210,9198,242,9214,242,9214,290,9230,306,9230,354,9246,354,9246,306,9278,242,9342,250,9374,354,9382,274,9406,242,9406,210,9454,210,9502,354,9518,234,9534,234,9534,210,9582,210,9606,282,9622,290,9614,322,9630,354,9638,258,9646,242,9662,242,9662,210,9710,210,9734,274,9750,282,9750,314,9766,314,9766,250,9782,250,9782,234,9862,234,9862,250,9878,258,9878,322,9918,314,9918,394,9894,410,9894,426,9854,434,9862,498,9806,498,9774,450,9774,418,9718,434,9734,450,9726,498,9678,498,9646,450,9646,418,9598,434,9598,498,9542,498,9534,466,9518,458,9510,410,9478,450,9478,482,9462,498,9406,490,9382,442,9382,410,9334,498,9278,490,9254,450,9254,410,9246,426,9230,426,9230,466,9206,498,9158,498,9142,482,9126,410,9110,410,9102,450,9070,498,9022,498,8990,450]] },
+          { id: "hood", name: "sto looking left in a hoodie",
+            note: "looking for the small web? wiby is a search engine for the old-school web, and marginalia is a small web search engine.",
+            box: [14434, 306, 301, 296],
+            polys: [[14426,378,14434,338,14458,314,14490,298,14570,306,14618,402,14618,426,14594,442,14642,450,14634,410,14650,410,14682,442,14682,458,14738,490,14738,578,14698,586,14674,610,14642,610,14642,594,14610,586,14602,554,14634,546,14642,570,14642,538,14666,514,14666,498,14642,498,14618,474,14594,482,14554,530,14498,538,14498,522,14466,514,14458,474,14434,466,14442,442,14426,434]] },
+          { id: "profile", name: "sto in profile",
+            note: "hello from the side. 'cyber nutrients' was written with lush chords sampled from Pizza Hotline's smash album, LEVEL SELECT.",
+            box: [14850, 92, 236, 288],
+            polys: [[14842,284,14866,220,14866,164,14906,100,15002,84,15066,116,15074,148,15018,132,15026,164,15058,164,15090,196,15090,260,15066,292,15058,340,14986,348,14970,388,14938,388,14842,308]] },
+          { id: "collar", name: "sto glancing down",
+            note: "stoic says... CyberSolar; Grass is Greener! Enjoy the music. :)",
+            box: [13416, 185, 260, 294],
+            polys: [[13408,369,13464,337,13480,241,13496,233,13512,193,13528,193,13528,177,13624,185,13672,225,13680,337,13656,353,13624,441,13608,457,13568,449,13552,489,13504,481,13408,385]] },
+          { id: "laptop2", name: "a noisy crop of a laptop",
+            note: "this site is hand-built with HTML, CSS and vanilla JavaScript. view the source under Help!",
+            box: [15131, 601, 819, 316],
+            polys: [[15131,849,15171,849,15163,801,15195,817,15195,793,15171,793,15171,777,15195,769,15155,777,15163,753,15139,753,15139,713,15163,705,15139,689,15139,641,15163,641,15171,681,15187,681,15195,665,15195,633,15187,649,15171,649,15171,625,15155,625,15155,609,15227,625,15235,601,15947,601,15947,921,15299,921,15219,913,15211,889,15163,897,15155,873,15139,881]] },
+          { id: "laptop", name: "a laptop with wind turbines on screen",
+            href: "wwwhack.html",
+            box: [15195, 207, 429, 294],
+            polys: [[15187,199,15627,199,15627,503,15187,503]] },
+          { id: "crowd", name: "a crowd working on laptops",
+            href: "searchparty.html",
+            box: [13513, 752, 1150, 328],
+            polys: [[13505,816,13537,808,13561,768,13641,768,13665,784,13657,848,13681,848,13697,824,13825,808,13849,752,13921,752,13937,776,13953,768,13953,752,14017,752,14033,776,14033,816,14081,824,14129,784,14145,744,14193,744,14265,784,14273,840,14321,840,14377,800,14465,808,14497,832,14513,872,14569,888,14625,960,14673,968,14673,984,14633,984,14625,1080,13505,1080]] },
+          { id: "minicrowd", name: "a miniature crowd",
+            note: "hello from the tiny crowd! the Internet Search Party was on October 4, 2026 at the Boston Cyberarts Gallery.",
+            box: [14389, 82, 363, 117],
+            polys: [[14381,98,14397,98,14397,82,14485,98,14493,74,14549,74,14557,98,14573,98,14589,74,14613,74,14637,90,14637,106,14693,90,14757,146,14749,202,14381,202]] },
+          { id: "stage", name: "sto performing in front of a big screen",
+            note: "stoic da poet, live! guided by the uptempo polyrhythms that define daily life in a digital world.",
+            box: [13775, 80, 519, 389],
+            polys: [[13767,72,14303,72,14303,472,13767,472]] }
+        ];
+
+        const pano = document.getElementById('pano');
+        const world = document.getElementById('world');
+        const stage = document.getElementById('stage');
+        const hitmap = document.getElementById('hitmap');
+        const map = document.getElementById('digimap');
+        const note = document.getElementById('digi-note');
+        const noteText = document.getElementById('digi-note-text');
+        const pct = (n, of) => (n / of * 100) + '%';
+        const track = (name, params) => {
+          if (window.csTrackEvent) window.csTrackEvent(name, Object.assign({ source_page: location.pathname }, params));
+        };
+
+        let openItem = null;
+        let hotItem = null;
+
+        // –– Render ––
+        for (let i = 0; i < TILES; i++) {
+          const w = ART_W / TILES;
+          const img = new Image();
+          img.className = 'bg';
+          img.alt = '';
+          if (i > 0) img.loading = 'lazy';
+          img.style.left = pct(i * w, ART_W);
+          img.style.width = pct(w + (i < TILES - 1 ? 2 : 0), ART_W); // tiles overlap by 2px to hide seams
+          img.src = DIR + 'bg-' + (i + 1) + '.webp';
+          stage.insertBefore(img, hitmap);
+        }
+
+        DIGI_ITEMS.forEach((item, i) => {
+          const [x, y, w, h] = item.box;
+          const el = document.createElement('div');
+          el.className = 'subject' + (item.href ? ' is-link' : '');
+          el.style.cssText = `left:${pct(x, ART_W)};top:${pct(y, ART_H)};width:${pct(w, ART_W)};height:${pct(h, ART_H)};`
+            + `--amp:${3 + i % 3}px;--dur:${(2 + (i * 7 % 10) / 7).toFixed(2)}s;--delay:-${(i * 1.7 % 6).toFixed(2)}s`;
+          el.innerHTML = `<div class="subject-lift"><img src="${DIR}${item.id}.webp" alt="" loading="lazy" /></div>`;
+          stage.insertBefore(el, hitmap);
+          item.el = el;
+
+          item.areas = item.polys.map((poly, n) => {
+            const area = document.createElement('area');
+            area.shape = 'poly';
+            area.href = item.href || '#' + item.id;
+            area.alt = item.name;
+            if (!item.href) area.setAttribute('role', 'button');
+            if (n > 0) area.tabIndex = -1; // one tab stop per subject
+            area.addEventListener('mouseenter', () => setHot(item));
+            area.addEventListener('mouseleave', () => setHot(null));
+            area.addEventListener('focus', () => {
+              if (!area.matches(':focus-visible')) return;
+              setHot(item);
+              const r = el.getBoundingClientRect();
+              pano.scrollBy({ left: r.left + r.width / 2 - pano.clientWidth / 2, behavior: 'smooth' });
+            });
+            area.addEventListener('blur', () => setHot(null));
+            area.addEventListener('click', e => {
+              if (item.href) {
+                track('internal_nav_click', { link_text: item.name, link_url: item.href });
+                return;
+              }
+              e.preventDefault();
+              e.stopPropagation();
+              if (openItem === item) closeNote(); else openNote(item);
+            });
+            return area;
+          });
+        });
+        // the first matching <area> wins, so list the top layer first
+        DIGI_ITEMS.slice().reverse().forEach(item => map.append(...item.areas));
+
+        // –– Keep the map lined up with the artwork at any height ––
+        function scaleMap() {
+          const scale = stage.clientHeight / ART_H;
+          DIGI_ITEMS.forEach(item => item.areas.forEach((area, n) => {
+            area.coords = item.polys[n].map(v => Math.round(v * scale)).join(',');
+          }));
+          if (openItem) placeNote(openItem);
+        }
+        new ResizeObserver(scaleMap).observe(stage);
+        scaleMap();
+
+        // –– Hover / note ––
+        function refreshGlow() {
+          DIGI_ITEMS.forEach(item => item.el.classList.toggle('hot', item === hotItem || item === openItem));
+        }
+        function setHot(item) {
+          hotItem = item;
+          refreshGlow();
+        }
+        function openNote(item) {
+          openItem = item;
+          noteText.textContent = item.note;
+          note.hidden = false;
+          placeNote(item);
+          refreshGlow();
+          track('digibang_note_open', { subject: item.id });
+        }
+        function closeNote() {
+          openItem = null;
+          note.hidden = true;
+          refreshGlow();
+        }
+        // Beside the subject where it fits on screen, otherwise over it
+        function placeNote(item) {
+          const scale = stage.clientHeight / ART_H;
+          const [x, y, w] = item.box.map(v => v * scale);
+          const gap = 10;
+          const minX = pano.scrollLeft + gap;
+          const maxX = Math.min(pano.scrollLeft + pano.clientWidth, world.clientWidth) - note.offsetWidth - gap;
+          let left = x + w + gap;
+          if (left > maxX && x - note.offsetWidth - gap >= minX) left = x - note.offsetWidth - gap;
+          note.style.left = Math.max(minX, Math.min(left, maxX)) + 'px';
+          note.style.top = Math.max(gap, Math.min(y + 20, world.clientHeight - note.offsetHeight - gap)) + 'px';
+        }
+        document.getElementById('digi-note-close').addEventListener('click', closeNote);
+        document.addEventListener('click', e => {
+          if (openItem && !note.contains(e.target)) closeNote();
+        });
+
+        // –– Sideways scrolling: a vertical wheel moves the page sideways too ––
+        pano.addEventListener('wheel', e => {
+          if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+          e.preventDefault();
+          const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? pano.clientWidth : 1;
+          pano.scrollLeft += e.deltaY * unit;
+        }, { passive: false });
+
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') { closeNote(); return; }
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          const page = pano.clientWidth * 0.8;
+          const step = { ArrowRight: 160, ArrowLeft: -160, PageDown: page, PageUp: -page, Home: -pano.scrollWidth, End: pano.scrollWidth }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          pano.scrollBy({ left: step, behavior: e.repeat ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+  </body>
+</html>
