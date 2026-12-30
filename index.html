@@ -146,6 +146,17 @@
         image-rendering: pixelated;
         pointer-events: none;
       }
+      .icon-link-vert .new-badge.badge-seasalt {
+        width: 50px;
+        height: 16px;
+        right: -10px;
+      }
+      .icon-link-vert .new-badge.badge-wink {
+        width: 15px;
+        height: 16px;
+        top: -6px;
+        right: 4px;
+      }
       .icon-link-hidden {
         display: none;
       }
@@ -921,10 +932,13 @@ This site is evolving on a daily basis. At present, you may explore the first si
         const DESKTOP_FOLDERS = {
           music: {
             label: 'music',
+            isNew: true,
+            badge: { src: 'assets/img/icons/seasalt_badge.svg', alt: 'new: sea salt', cls: 'badge-seasalt' },
             icon: 'assets/img/icons/folder_turbine70.png',
             items: [
               { href: 'reverebeach.html', img: 'assets/img/icons/stoic1.png', alt: 'revere-beach-icon', label: "'revere beach (what it be)'", hidden: true },
-              { href: 'music.html', img: 'assets/img/icons/cybernutrients.jpg', alt: 'fish-icon', label: "'cyber nutrients'", pulse: true },
+              { href: 'music/seasalt.html', img: 'assets/img/covers/seasalt.jpg', alt: 'sea-salt-cover', label: "'sea salt'", pulse: true },
+              { href: 'music.html', img: 'assets/img/icons/cybernutrients.jpg', alt: 'fish-icon', label: 'music' },
               { href: 'https://youtu.be/00cFvPZUE90?si=-qaAN01puUvErBlo', img: 'assets/img/icons/djay.png', alt: 'djay-icon', label: 'demo set', external: true },
             ],
           },
@@ -939,6 +953,7 @@ This site is evolving on a daily basis. At present, you may explore the first si
           explore: {
             label: 'explore',
             isNew: true,
+            badge: { src: 'assets/img/icons/wink_badge.svg', alt: ';)', cls: 'badge-wink' },
             icon: 'assets/img/icons/folder_earth70.png',
             items: [
               { href: 'cyberr.html', img: 'assets/img/icons/imac_nobkg.png', alt: 'cyber-icon', label: 'cyber' },
@@ -956,7 +971,8 @@ This site is evolving on a daily basis. At present, you may explore the first si
 
         function linkHTML(item) {
           const cls = 'icon-link-vert' + (item.pulse ? ' icon-first-single' : '') + (item.hidden ? ' icon-link-hidden' : '') + (item.isNew ? ' icon-link-new' : '');
-          const badge = item.isNew ? '<img class="new-badge" src="assets/img/icons/new_badge.svg" alt="new" />' : '';
+          const b = item.badge || { src: 'assets/img/icons/new_badge.svg', alt: 'new', cls: '' };
+          const badge = item.isNew ? `<img class="new-badge ${b.cls}" src="${b.src}" alt="${b.alt}" />` : '';
           const target = item.external ? ' target="_blank"' : '';
           const style = item.nudge ? ` style="transform: translateY(${item.nudge}px)"` : '';
           const img = item.external
@@ -978,7 +994,7 @@ This site is evolving on a daily basis. At present, you may explore the first si
           lastFolder = current;
           if (!Object.hasOwn(DESKTOP_FOLDERS, id)) {
             grid.innerHTML = Object.entries(DESKTOP_FOLDERS).map(([key, folder]) =>
-              linkHTML({ href: '#' + key, img: folder.icon, alt: folder.label + '-folder', label: folder.label, nudge: folder.nudge, isNew: folder.isNew })
+              linkHTML({ href: '#' + key, img: folder.icon, alt: folder.label + '-folder', label: folder.label, nudge: folder.nudge, isNew: folder.isNew, badge: folder.badge })
             ).join('');
             return;
           }
