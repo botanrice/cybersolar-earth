@@ -71,55 +71,100 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 28px 20px 80px;
-      }
-      .music-icon {
-        width: 72px;
-        height: 72px;
-        object-fit: cover;
-        margin-bottom: 24px;
-      }
-      .music-links {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-      .music-links a {
-        font-family: 'windowsregular', "Courier New", Courier, monospace;
-        font-size: 13px;
-        letter-spacing: 0.08em;
-        color: #000;
-        text-decoration: none;
-        background: rgba(255,255,255,0.82);
-        border: 1px solid rgba(0,0,0,0.25);
-        padding: 2px 6px;
-        display: inline-block;
-      }
-      .music-links a:hover {
-        background: linear-gradient(to bottom, #bddf63, #5c6929);
-        color: #fff;
-        border-color: #5c6929;
+        padding: 28px 20px 150px;
       }
       .music-header {
         font-family: 'windowsregular', "Courier New", Courier, monospace;
         font-size: 16px;
         letter-spacing: 0.08em;
         color: #000;
-        text-decoration: none;
         background: rgba(255,255,255,0.82);
         border: 1px solid rgba(0,0,0,0.25);
         padding: 2px 6px;
         display: inline-block;
-        margin-bottom: 10px;
+        margin-bottom: 24px;
       }
-      .music-header a:hover {
-        background: linear-gradient(to bottom, #bddf63, #5c6929);
-        color: #fff;
-        border-color: #5c6929;
+      .music-subheader {
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        color: #444;
+        margin: 0 0 10px;
+      }
+      /* cover art links, styled like the desktop icons on index.html */
+      .cover-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 100px);
+        gap: 40px 25px;
+        width: 100%;
+        max-width: 500px;
+        align-items: start;
+        line-height: 1;
+      }
+      .cover-grid .icon-link-vert {
+        gap: 10px;
+      }
+      .cover-grid img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+      }
+      .cover-grid span {
+        text-align: center;
+        font-size: 0.85rem;
+        color: #000;
+        max-width: 100%;
+        line-height: 0.9;
+        padding: 2px 4px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(0, 0, 0, 0.3);
+      }
+
+      /* older releases: half size, pinned to the bottom of the page */
+      body {
+        min-height: 100vh; /* keeps the pin in place in dark mode, where body is filtered */
+      }
+      .discography {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0 20px 12px;
+      }
+      .discography .cover-grid {
+        grid-template-columns: repeat(auto-fill, 60px);
+        gap: 12px;
+      }
+      .discography .icon-link-vert {
+        width: 60px;
+        gap: 5px;
+        margin-bottom: 0;
+      }
+      .discography .cover-grid img {
+        width: 30px;
+        height: 30px;
+      }
+      .discography .cover-grid span {
+        font-size: 0.425rem;
+        padding: 1px 2px;
+      }
+      /* pink glow marks the newest release, same as on index.html */
+      @keyframes magenta-pulse {
+        0%   { filter: drop-shadow(0 0 3px #cc00aa88); }
+        50%  { filter: drop-shadow(0 0 8px #ff00cccc); }
+        100% { filter: drop-shadow(0 0 3px #cc00aa88); }
+      }
+      .icon-first-single img {
+        animation: magenta-pulse 2.8s ease-in-out infinite;
+      }
+      /* the animation overrides the dark mode img filter, so repeat it in these frames */
+      @keyframes magenta-pulse-dark {
+        0%   { filter: invert(1) hue-rotate(180deg) drop-shadow(0 0 3px #cc00aa88); }
+        50%  { filter: invert(1) hue-rotate(180deg) drop-shadow(0 0 8px #ff00cccc); }
+        100% { filter: invert(1) hue-rotate(180deg) drop-shadow(0 0 3px #cc00aa88); }
+      }
+      body.dark-mode .icon-first-single img {
+        animation-name: magenta-pulse-dark;
       }
 
       /* –– Active menubar item ––––––––––––––––––––– */
@@ -482,42 +527,35 @@
     </header>
 
     <div class="music-content">
-      <h1 class="music-header">cyber nutrients</h1>
-      <img class="music-icon" src="assets/img/icons/cybernutrients.jpg" alt="cybernutrients" />
-      <ul class="music-links">
-        <li><a href="https://stoicdapoet.bandcamp.com/track/cyber-nutrients" target="_blank" rel="noopener" title="bandcamp" aria-label="bandcamp">bandcamp</a></li>
-        <li><a href="https://www.youtube.com/watch?v=7IHlfomSvSs" target="_blank" rel="noopener" title="youtube" aria-label="youtube">youtube</a></li>
-        <li><a href="https://soundcloud.com/stoicdapoet/cybernutrients" target="_blank" rel="noopener" title="soundcloud" aria-label="soundcloud">soundcloud</a></li>
-        <li><a href="https://open.spotify.com/album/4So4wVEVHSnknEVLE1mOQ9?si=z5GsFFZBRaOQ3iHaV7gwbA" target="_blank" rel="noopener" title="spotify" aria-label="spotify">spotify</a></li>
-        <li><a href="https://music.apple.com/us/album/cyber-nutrients-single/6796897867" target="_blank" rel="noopener" title="apple" aria-label="apple">apple</a></li>
-        <li><a href="https://www.instagram.com/stoicdapoet/" target="_blank" rel="noopener" title="instagram" aria-label="instagram">instagram</a></li>
-      </ul>
-    </div>
-
-
-    <div class="entry-textbox" id="entry-textbox">
-      <div class="entry-textbox-topbar">
-        <label for="entry-note"><img class="menubar-title-img" src="assets/img/icons/earth.png" alt="earth-icon" /></label>
-        <button type="button" class="entry-minimize-btn" id="entry-minimize-btn" title="Minimize" aria-label="Minimize note">_</button>
+      <h1 class="music-header">CyberSolar;; Grass is Greener</h1>
+      <div class="cover-grid">
+        <a class="icon-link-vert" href="music/cybernutrients.html">
+          <img src="assets/img/icons/cybernutrients.jpg" alt="cyber nutrients cover" />
+          <span>cyber nutrients</span>
+        </a>
+        <a class="icon-link-vert icon-first-single" href="music/seasalt.html">
+          <img src="assets/img/covers/seasalt.jpg" alt="sea salt cover" />
+          <span>sea salt</span>
+        </a>
       </div>
-      <textarea id="entry-note" placeholder="write here...">ABOUT 'cyber nutrients'...
-        
-      cyber nutrients' is the first single off the eco-centric DnB/hiphop project, "CyberSolar;; Grass is Greener".
-
-Enmeshed in lush chords sampled from Pizza Hotline's smash album, LEVEL SELECT, and accompanied by ambient accoutrements that could be equally at home in a faraway train station or a futuristic spaceship, 'cyber nutrients' picks up wherever it is you left off the last time you needed a song to vibe to.
-
-A custom-sculpted synth bass carries the listener across years and memories, gently gliding through solar fields and green hills of wind turbines and desktop backgrounds; memories fed by nostalgia and practicality alike. Sauced-out jazz samples sooth out the frontal lobe as the contemporary pace of a classic DnB break keeps your knees bobbing.
-
-Enjoy the vibes and come along for the ride.
-Love,
-stoic
-(NOT written with AI !!)  
-      </textarea>
-      <!-- Guided by the uptempo polyrhythms that define daily digital life and early exploration, CyberSolar encourages participants to observe, engage, and reflect on our collective path towards organic earth-digital harmony. -->
     </div>
-    <div class="entry-textbox-bar" id="entry-textbox-bar">
-      <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="earth-icon" />
-      <span class="entry-textbox-bar-text" id="entry-textbox-bar-text"></span>
+
+    <div class="discography">
+      <h2 class="music-subheader">discography</h2>
+      <div class="cover-grid">
+        <a class="icon-link-vert" href="https://borice.exposed/music/trials" target="_blank" rel="noopener">
+          <img src="assets/img/icons/discog/trials.png" alt="trials icon" />
+          <span>TRIALS</span>
+        </a>
+        <a class="icon-link-vert" href="https://borice.exposed/stolimpico" target="_blank" rel="noopener">
+          <img src="assets/img/icons/discog/stolimpico.png" alt="stolimpico logo" />
+          <span>STOLIMPICO</span>
+        </a>
+        <a class="icon-link-vert" href="https://soundcloud.com/stoicdapoet/tectonicgrooves-parkwayaspirations" target="_blank" rel="noopener">
+          <img src="assets/img/icons/discog/tecgrooves.jpg" alt="tec grooves cover" />
+          <span>Tectonic Grooves &amp; Parkway Aspirations</span>
+        </a>
+      </div>
     </div>
 
     <!-- About Modal -->

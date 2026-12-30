@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sea salt — cybersolar.earth</title>
+    <link rel="stylesheet" href="assets/stylez/stylez.css" />
+    <link rel="stylesheet" href="assets/stylez/cyberstylez.css" />
+    <script src="assets/js/menubar.js" defer></script>
+    <link href="./out.css" rel="stylesheet">
+    <link rel="icon" href="assets/img/icons/turbine.jpeg" type="image/x-icon" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VE6JTYYWV0"></script>
+    <script src="assets/js/analytics.js"></script>
+    <style>
+      .homeheader {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+      .menubar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(to bottom, #dfdfdf, #c0c0c0);
+        border-bottom: 2px solid #dfdfdf;
+        border-top: 1px solid #ffffff;
+        padding: 2px 2px;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: bold;
+        box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
+      }
+      .menubar-title {
+        padding: 2px 4px;
+        color: #000;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        gap: 5px;
+        user-select: none;
+        text-decoration: none;
+      }
+      .menubar-title-img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+      }
+      .menubar-items {
+        display: flex;
+        gap: 0;
+      }
+      .menubar-item {
+        padding: 2px 8px;
+        cursor: pointer;
+        user-select: none;
+        border: 1px solid transparent;
+        transition: all 0.1s;
+        color: #000;
+        position: relative;
+      }
+      .menubar-item:hover {
+        border: 1px solid #000080;
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #ffffff;
+      }
+
+      /* –– Winamp Skin Release Layout ––––––––––––––––––––– */
+      .music-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px 80px;
+      }
+
+      .back-to-music-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 14px;
+        padding: 2px 8px;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: #000;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(0, 0, 0, 0.3);
+        box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+      }
+      .back-to-music-btn:hover {
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #fff;
+        border-color: #5c6929;
+      }
+
+      .winamp-workspace {
+        width: min(468px, 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.45));
+      }
+
+      .winamp-stack {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .winamp-media-window {
+        width: 100%;
+        margin-top: -1px;
+      }
+
+      @media (min-width: 900px) {
+        .winamp-workspace {
+          width: auto;
+          max-width: 100%;
+          flex-direction: row;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .winamp-stack {
+          width: 468px;
+          flex-shrink: 0;
+        }
+        .winamp-media-window {
+          width: 360px;
+          flex-shrink: 0;
+          margin-top: 0;
+        }
+      }
+
+      .winamp-window {
+        background: linear-gradient(180deg, #e5e9ef 0%, #cdd3dc 18%, #b9c1cc 72%, #9da6b3 100%);
+        border: 1px solid #232933;
+        border-radius: 6px;
+        box-shadow:
+          inset 1px 1px 0 #ffffff,
+          inset -1px -1px 0 #666f7d;
+        padding: 4px 7px 8px;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1c222b;
+      }
+      .winamp-window + .winamp-window {
+        margin-top: -1px;
+      }
+      .winamp-window.collapsed .winamp-window-body {
+        display: none;
+      }
+
+      /* –– Metallic Titlebar ––––––––––––––––––––– */
+      .winamp-titlebar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 18px;
+        padding: 0 3px;
+        margin-bottom: 5px;
+        background: linear-gradient(180deg, #b8c0cc 0%, #8e97a6 48%, #6d7685 100%);
+        border: 1px solid #3c434f;
+        border-radius: 3px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        user-select: none;
+      }
+      .winamp-titlebar-icon {
+        width: 11px;
+        height: 11px;
+        border-radius: 2px;
+        background: linear-gradient(135deg, #d7e4f8, #5579b3);
+        border: 1px solid #2b3a55;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 7px;
+        color: #fff;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+      .winamp-titlebar-lines {
+        flex: 1;
+        height: 6px;
+        background: repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.45) 0 1px,
+          rgba(35, 42, 54, 0.55) 1px 2px
+        );
+        opacity: 0.75;
+      }
+      .winamp-titlebar-label {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        color: #1c232d;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .winamp-win-btns {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        flex-shrink: 0;
+      }
+      .winamp-win-btn {
+        width: 11px;
+        height: 11px;
+        padding: 0;
+        border: 1px solid #2e343e;
+        border-radius: 2px;
+        background: linear-gradient(180deg, #e7ebf0 0%, #9fa8b5 100%);
+        box-shadow: inset 1px 1px 0 #fff;
+        font-size: 8px;
+        line-height: 9px;
+        color: #1c222b;
+        font-weight: bold;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .winamp-win-btn:active {
+        background: linear-gradient(180deg, #9fa8b5 0%, #cfd5de 100%);
+      }
+
+      /* –– Main Player LCD Display ––––––––––––––––––––– */
+      .winamp-lcd {
+        position: relative;
+        background-color: #103773;
+        background-image:
+          radial-gradient(rgba(190, 220, 255, 0.12) 1px, transparent 1px),
+          linear-gradient(180deg, #1b509c 0%, #0d3169 52%, #092554 100%);
+        background-size: 3px 3px, 100% 100%;
+        border-top: 2px solid #101929;
+        border-left: 2px solid #101929;
+        border-right: 1px solid #e7edf7;
+        border-bottom: 1px solid #e7edf7;
+        border-radius: 5px 5px 14px 5px;
+        padding: 8px 10px 7px;
+        color: #f3f7ff;
+        box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.65);
+        display: grid;
+        grid-template-columns: 12px 112px 1fr;
+        grid-template-rows: auto auto auto;
+        column-gap: 8px;
+        row-gap: 4px;
+        align-items: center;
+      }
+      .winamp-meter-dots {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 54px;
+        padding: 2px 0;
+      }
+      .winamp-meter-dots span {
+        width: 5px;
+        height: 2px;
+        background: rgba(180, 212, 255, 0.35);
+      }
+      .winamp-meter-dots span.lit {
+        background: #ffffff;
+        box-shadow: 0 0 3px #8bc3ff;
+      }
+      .winamp-clock-wrap {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .winamp-state-glyph {
+        font-size: 9px;
+        color: #ffffff;
+        text-shadow: 0 0 4px rgba(150, 205, 255, 0.7);
+      }
+      .winamp-cover-art {
+        width: 54px;
+        height: 54px;
+        object-fit: cover;
+        border: 1px solid rgba(162, 202, 255, 0.55);
+        border-radius: 3px;
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+        display: block;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .winamp-meta-right {
+        grid-column: 3;
+        grid-row: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .winamp-seek-readout {
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: #eef5ff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .music-header {
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: none;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+        color: #ffffff;
+        text-shadow: 0 0 4px rgba(145, 200, 255, 0.55);
+        line-height: 1.2;
+      }
+      .single-subtitle-marquee {
+        grid-column: 3;
+        grid-row: 2;
+        overflow: hidden;
+        white-space: nowrap;
+        min-width: 0;
+      }
+      .single-subtitle {
+        display: inline-block;
+        padding-left: 100%;
+        border: none;
+        background: none;
+        margin: 0;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: #a9ccff;
+        animation: marquee-scroll 14s linear infinite;
+      }
+      @keyframes marquee-scroll {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+      }
+      .winamp-lcd-bottom {
+        grid-column: 2 / span 2;
+        grid-row: 3;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 2px;
+      }
+      .winamp-specs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+        color: #9ac0ff;
+      }
+      .winamp-spec-badge {
+        background: rgba(8, 22, 48, 0.65);
+        border: 1px solid rgba(162, 202, 255, 0.45);
+        padding: 0 4px;
+        color: #ffffff;
+      }
+      .player-eq {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 14px;
+        width: 96px;
+      }
+      .player-eq span {
+        flex: 1;
+        background: linear-gradient(to top, #5f9cff, #ffffff);
+        height: 10%;
+        transition: height 0.08s linear;
+      }
+
+      /* –– Seek + Volume + EQ/PL Strip ––––––––––––––––––––– */
+      .winamp-mid-strip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+        padding: 4px 8px;
+        background: linear-gradient(180deg, #eff2f6 0%, #d2d8e0 100%);
+        border: 1px solid #6c7584;
+        border-radius: 12px;
+        box-shadow: inset 0 1px 0 #fff;
+      }
+      .winamp-seek-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+      }
+      .winamp-vol-wrap {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        width: 84px;
+        flex-shrink: 0;
+      }
+      .winamp-vol-label {
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 9px;
+        color: #364152;
+        letter-spacing: 0.04em;
+      }
+      .retro-range {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        background: linear-gradient(180deg, #7f8896 0%, #c9cfd8 100%);
+        border: 1px solid #48515e;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 0;
+      }
+      .retro-range.has-fill {
+        background: linear-gradient(
+          90deg,
+          #4b85db 0%,
+          #4b85db var(--fill-pct, 0%),
+          #9aa3b0 var(--fill-pct, 0%),
+          #9aa3b0 100%
+        );
+      }
+      .retro-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 11px;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #ffffff 0%, #cfd5de 60%, #99a2af 100%);
+        border: 1px solid #343b46;
+        box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+      }
+      .retro-range::-moz-range-thumb {
+        width: 18px;
+        height: 11px;
+        border-radius: 6px;
+        background: linear-gradient(180deg, #ffffff 0%, #cfd5de 60%, #99a2af 100%);
+        border: 1px solid #343b46;
+        cursor: pointer;
+      }
+      .winamp-mini-toggles {
+        display: flex;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+      .winamp-pill-toggle {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9px;
+        font-weight: bold;
+        letter-spacing: 0.04em;
+        padding: 2px 6px;
+        border-radius: 9px;
+        border: 1px solid #3b4452;
+        background: linear-gradient(180deg, #eef2f7 0%, #b7c0cc 100%);
+        color: #1f2733;
+        cursor: pointer;
+        box-shadow: inset 0 1px 0 #fff;
+      }
+      .winamp-pill-toggle.active {
+        background: linear-gradient(180deg, #3c71c4 0%, #1c4487 100%);
+        color: #ffffff;
+        border-color: #102b59;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      }
+
+      /* –– Bottom Transport + Swoosh Download ––––––––––––––––––––– */
+      .winamp-transport-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 7px;
+      }
+      .winamp-transport-left {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .winamp-round-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1px solid #323945;
+        background: radial-gradient(circle at 32% 28%, #ffffff 0%, #d4dae2 52%, #97a0ad 100%);
+        box-shadow:
+          inset 0 1px 1px #ffffff,
+          0 1px 2px rgba(0, 0, 0, 0.35);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9px;
+        color: #161c24;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+      }
+      .winamp-round-btn:active,
+      .winamp-round-btn.is-active {
+        background: radial-gradient(circle at 50% 50%, #b9c4d4 0%, #8693a6 100%);
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+        color: #0d2b61;
+      }
+      .winamp-swoosh {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 8px 3px 10px;
+        background: linear-gradient(180deg, #f3f6fa 0%, #d9dfe8 100%);
+        border: 1px solid #6b7482;
+        border-radius: 14px 4px 10px 14px;
+        box-shadow: inset 0 1px 0 #fff;
+      }
+      .winamp-loop-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        border: 1px solid #4d5664;
+        background: #8d97a6;
+      }
+      .winamp-loop-btn.is-active + .winamp-loop-dot {
+        background: #67f079;
+        box-shadow: 0 0 4px #67f079;
+      }
+      .player-download-btn {
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #133e87;
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      .player-download-btn:hover {
+        color: #0b2454;
+        text-decoration: underline;
+      }
+      .winamp-bolt {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      /* –– Equalizer Window ––––––––––––––––––––– */
+      .winamp-eq-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .winamp-eq-curve {
+        flex: 1;
+        height: 20px;
+        background: linear-gradient(180deg, #e9edf3 0%, #d4dae3 100%);
+        border: 1px solid #6e7785;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+      .winamp-eq-curve svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .winamp-eq-bank {
+        display: grid;
+        grid-template-columns: 36px 40px repeat(10, 1fr);
+        align-items: end;
+        gap: 3px;
+        background: linear-gradient(180deg, #dde2e9 0%, #c6cdd7 100%);
+        border: 1px solid #7c8594;
+        border-radius: 4px;
+        padding: 6px 6px 4px;
+      }
+      .winamp-eq-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+      }
+      .winamp-eq-track {
+        width: 8px;
+        height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background: linear-gradient(90deg, #5d6572 0%, #8e97a6 50%, #cdd3dc 100%);
+        border: 1px solid #454d59;
+        border-radius: 4px;
+        box-shadow: inset 1px 0 2px rgba(0, 0, 0, 0.35);
+      }
+      .winamp-eq-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 58px;
+        height: 8px;
+        transform: rotate(-90deg);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        margin: 0;
+      }
+      .winamp-eq-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 11px;
+        height: 14px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #ffffff 0%, #cfd5de 55%, #8a94a3 100%);
+        border: 1px solid #2b313b;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+      }
+      .winamp-eq-slider::-moz-range-thumb {
+        width: 11px;
+        height: 14px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #ffffff 0%, #cfd5de 55%, #8a94a3 100%);
+        border: 1px solid #2b313b;
+        cursor: pointer;
+      }
+      .winamp-eq-lbl {
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 8px;
+        color: #2c3440;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .winamp-eq-scale {
+        height: 62px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 8px;
+        color: #414a57;
+        padding-right: 4px;
+        border-right: 1px dashed #7f8999;
+        margin-bottom: 13px;
+        white-space: nowrap;
+      }
+
+      /* –– Playlist Window (Links) ––––––––––––––––––––– */
+      .winamp-playlist-frame {
+        display: flex;
+        align-items: stretch;
+        gap: 4px;
+      }
+      .winamp-playlist-screen {
+        flex: 1;
+        background: linear-gradient(180deg, #1b4d9c 0%, #103573 55%, #0a2554 100%);
+        border-top: 2px solid #0e1726;
+        border-left: 2px solid #0e1726;
+        border-right: 1px solid #e7edf7;
+        border-bottom: 1px solid #e7edf7;
+        padding: 6px 4px;
+        min-height: 120px;
+      }
+      .winamp-playlist-scroll {
+        width: 10px;
+        background: linear-gradient(90deg, #98a2b0 0%, #dce1e8 50%, #98a2b0 100%);
+        border: 1px solid #48515e;
+        border-radius: 2px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2px 0;
+      }
+      .winamp-scroll-thumb {
+        width: 8px;
+        height: 28px;
+        background: linear-gradient(90deg, #ffffff 0%, #aeb7c4 100%);
+        border: 1px solid #3d4552;
+        border-radius: 2px;
+      }
+      .music-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .music-links li {
+        width: 100%;
+      }
+      .music-links a {
+        width: 100%;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 4px 8px;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: #dce9ff;
+        text-decoration: none;
+        background: transparent;
+        border: none;
+      }
+      .music-links a:hover,
+      .music-links a:focus-visible {
+        background: rgba(132, 184, 255, 0.24);
+        color: #ffffff;
+        outline: none;
+      }
+      .pl-icon {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #a9ccff;
+      }
+      .music-links a:hover .pl-icon {
+        color: #ffffff;
+      }
+      .pl-icon svg {
+        width: 14px;
+        height: 14px;
+        display: block;
+      }
+      .pl-title {
+        flex: 1;
+        min-width: 0;
+      }
+      .pl-ext {
+        font-size: 11px;
+        color: #9dc0fa;
+        margin-left: auto;
+      }
+      .music-links a:hover .pl-ext {
+        color: #ffffff;
+      }
+
+      /* –– Playlist Footer Bar ––––––––––––––––––––– */
+      .winamp-pl-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 7px;
+      }
+      .winamp-pl-mini-lcd {
+        background: linear-gradient(180deg, #17448c 0%, #0b2654 100%);
+        border-top: 1px solid #0c1421;
+        border-left: 1px solid #0c1421;
+        border-right: 1px solid #eff3fa;
+        border-bottom: 1px solid #eff3fa;
+        border-radius: 5px;
+        padding: 3px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        min-width: 130px;
+      }
+      .winamp-pl-mini-time {
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 11px;
+        color: #f3f7ff;
+        letter-spacing: 0.06em;
+      }
+      .winamp-pl-mini-glyphs {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .winamp-pl-mini-glyphs button {
+        border: none;
+        background: none;
+        padding: 0;
+        color: #bcd7ff;
+        font-size: 9px;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .winamp-pl-mini-glyphs button:hover {
+        color: #ffffff;
+      }
+      .winamp-folder-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1px solid #323945;
+        background: radial-gradient(circle at 32% 28%, #ffffff 0%, #d4dae2 52%, #97a0ad 100%);
+        box-shadow: inset 0 1px 1px #ffffff, 0 1px 2px rgba(0, 0, 0, 0.35);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #1c222b;
+        text-decoration: none;
+        font-size: 11px;
+        cursor: pointer;
+        padding: 0;
+      }
+      .winamp-folder-btn.is-active {
+        background: radial-gradient(circle at 50% 50%, #b9c4d4 0%, #8693a6 100%);
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+      }
+
+      /* –– Winamp Media Selector Window ––––––––––––––––––––– */
+      .winamp-window.is-closed {
+        display: none;
+      }
+      .winamp-media-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 3px 7px;
+        margin-bottom: 5px;
+        background: linear-gradient(180deg, #eff2f6 0%, #d2d8e0 100%);
+        border: 1px solid #6c7584;
+        border-radius: 4px;
+        box-shadow: inset 0 1px 0 #fff;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 10px;
+        color: #1f2733;
+      }
+      .winamp-media-badge {
+        background: linear-gradient(180deg, #3c71c4 0%, #1c4487 100%);
+        color: #fff;
+        border: 1px solid #102b59;
+        border-radius: 7px;
+        padding: 1px 6px;
+        font-size: 9px;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+      .winamp-media-screen {
+        flex: 1;
+        background: linear-gradient(180deg, #1b4d9c 0%, #103573 55%, #0a2554 100%);
+        border-top: 2px solid #0e1726;
+        border-left: 2px solid #0e1726;
+        border-right: 1px solid #e7edf7;
+        border-bottom: 1px solid #e7edf7;
+        padding: 5px 4px;
+        max-height: 228px;
+        overflow-y: auto;
+      }
+      .media-tracklist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .media-track-btn {
+        width: 100%;
+        box-sizing: border-box;
+        border: none;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 7px;
+        text-align: left;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        color: #dce9ff;
+        cursor: pointer;
+      }
+      .media-track-btn:hover:not(:disabled) {
+        background: rgba(132, 184, 255, 0.24);
+        color: #ffffff;
+      }
+      .media-track-btn.is-playing {
+        background: rgba(132, 184, 255, 0.34);
+        color: #ffffff;
+        font-weight: bold;
+      }
+      .media-track-btn.is-locked {
+        color: rgba(178, 192, 214, 0.44);
+        cursor: not-allowed;
+      }
+      .media-track-btn.is-revere {
+        color: #ff8ae2;
+        text-shadow: 0 0 5px rgba(255, 138, 226, 0.35);
+      }
+      .media-track-btn.is-revere:hover {
+        background: rgba(255, 138, 226, 0.2);
+        color: #ffb8ee;
+      }
+      .media-track-tag {
+        font-size: 10px;
+        opacity: 0.85;
+        flex-shrink: 0;
+      }
+      .winamp-media-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 6px;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 10px;
+        color: #2f3847;
+      }
+
+      /* –– Revere Beach Hidden Popup ––––––––––––––––––––– */
+      .revere-modal-titlebar {
+        background: linear-gradient(to right, #1b4d9c, #ff66c4);
+      }
+      .revere-hack-panel {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        background: #0a172e;
+        border-top: 2px solid #050b16;
+        border-left: 2px solid #050b16;
+        border-right: 1px solid #d5e0f0;
+        border-bottom: 1px solid #d5e0f0;
+        padding: 8px 10px;
+        color: #ff9be5;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 11px;
+        line-height: 1.45;
+      }
+      .revere-hack-panel.open {
+        display: flex;
+      }
+      .revere-hack-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .revere-hack-input {
+        flex: 1;
+        min-width: 0;
+        background: #061020;
+        border: 1px solid #4c78b8;
+        color: #8fff9a;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 11px;
+        padding: 3px 6px;
+      }
+      .modal-hack-btn {
+        padding: 3px 14px;
+        background: linear-gradient(to bottom, #ffd1f1, #f39ad8);
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #8c2c6e;
+        border-bottom: 2px solid #8c2c6e;
+        color: #360726;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .modal-hack-btn:active {
+        border-top: 2px solid #8c2c6e;
+        border-left: 2px solid #8c2c6e;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+      }
+
+      /* –– Download Capture Modal ––––––––––––––––––––– */
+      .dl-modal-titlebar {
+        background: linear-gradient(to right, #103773, #1e62b5);
+      }
+      .dl-capture-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .dl-capture-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #0a172e;
+        border-top: 2px solid #050b16;
+        border-left: 2px solid #050b16;
+        border-right: 1px solid #d5e0f0;
+        border-bottom: 1px solid #d5e0f0;
+        padding: 10px;
+        color: #dce9ff;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 11px;
+      }
+      .dl-capture-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .dl-capture-field label {
+        color: #a9ccff;
+        font-size: 11px;
+      }
+      .dl-capture-input,
+      .dl-capture-textarea {
+        width: 100%;
+        box-sizing: border-box;
+        background: #061020;
+        border: 1px solid #4c78b8;
+        color: #8fff9a;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        padding: 5px 7px;
+      }
+      .dl-capture-textarea {
+        resize: vertical;
+        min-height: 64px;
+      }
+      .dl-capture-input:focus,
+      .dl-capture-textarea:focus {
+        outline: 1px solid #8bc3ff;
+      }
+      .dl-capture-error {
+        color: #ff8ae2;
+        font-size: 11px;
+        min-height: 14px;
+      }
+
+      @media (max-width: 480px) {
+        .winamp-lcd {
+          grid-template-columns: 10px 76px 1fr;
+          padding: 7px 8px;
+        }
+        .winamp-cover-art {
+          width: 44px;
+          height: 44px;
+        }
+        .winamp-eq-bank {
+          grid-template-columns: 28px 30px repeat(10, 1fr);
+          gap: 1px;
+          padding: 5px 4px 4px;
+        }
+        .winamp-vol-wrap {
+          width: 64px;
+        }
+        .winamp-pl-mini-lcd {
+          min-width: 104px;
+          padding: 3px 6px;
+        }
+      }
+
+      /* –– Active menubar item ––––––––––––––––––––– */
+      .menubar-item.menu-open {
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #fff;
+        border: 1px solid #000080;
+      }
+
+      /* –– Dropdown Menus ––––––––––––––––––––– */
+      .dropdown-menu {
+        display: none;
+        position: fixed;
+        width: max-content;
+        max-width: calc(100vw - 16px);
+        background: #FCFAF0;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #808080;
+        border-bottom: 2px solid #808080;
+        box-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+        z-index: 1000;
+        padding: 3px 0;
+        font-weight: normal;
+      }
+      .dropdown-menu.open {
+        display: block;
+      }
+      .dropdown-item {
+        padding: 4px 16px 4px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        color: #000;
+        white-space: normal;
+        gap: 24px;
+        user-select: none;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        font-weight: normal;
+      }
+      .dropdown-item:hover {
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #fff;
+      }
+      .dropdown-item:hover .dropdown-shortcut {
+        color: rgba(255,255,255,0.75);
+      }
+      .dropdown-item.disabled {
+        color: #aaa;
+        cursor: default;
+      }
+      .dropdown-item.disabled:hover {
+        background: none;
+        color: #aaa;
+      }
+      .dropdown-shortcut {
+        color: #888;
+        font-size: 11px;
+        margin-left: auto;
+      }
+      .dropdown-divider {
+        margin: 3px 0;
+        border: none;
+        border-top: 1px solid #aaa;
+        border-bottom: 1px solid #fff;
+      }
+
+      /* –– About Modal ––––––––––––––––––––– */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-window {
+        background: #FCFAF0;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #808080;
+        border-bottom: 2px solid #808080;
+        box-shadow: 2px 2px 0 #000;
+        width: min(480px, calc(100vw - 32px));
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 13px;
+      }
+      .modal-titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(to right, #000080, #1084d7);
+        color: #fff;
+        padding: 3px 4px;
+        font-size: 12px;
+        font-weight: bold;
+        user-select: none;
+        cursor: default;
+      }
+      .modal-titlebar-text {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .modal-close-btn {
+        width: 16px;
+        height: 14px;
+        background: linear-gradient(to bottom, #dfdfdf, #c0c0c0);
+        border-top: 1px solid #fff;
+        border-left: 1px solid #fff;
+        border-right: 1px solid #808080;
+        border-bottom: 1px solid #808080;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: #000;
+        cursor: pointer;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        line-height: 1;
+      }
+      .modal-close-btn:active {
+        border-top: 1px solid #808080;
+        border-left: 1px solid #808080;
+        border-right: 1px solid #fff;
+        border-bottom: 1px solid #fff;
+      }
+      .modal-body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .modal-top-row {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .modal-img-box {
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        width: 140px;
+        height: 110px;
+        flex-shrink: 0;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .modal-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .modal-app-icon {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+      }
+      .modal-app-name {
+        font-size: 14px;
+        font-weight: bold;
+        color: #000;
+        margin-top: 4px;
+      }
+      .modal-divider {
+        border: none;
+        border-top: 1px solid #808080;
+        border-bottom: 1px solid #fff;
+      }
+      .modal-details {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 12px;
+        color: #000;
+      }
+      .modal-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .modal-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+      .modal-bar-label {
+        width: 110px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .modal-bar-label img {
+        width: 14px;
+        height: 14px;
+        object-fit: contain;
+      }
+      .modal-bar-track {
+        flex: 1;
+        height: 12px;
+        background: #fff;
+        border-top: 1px solid #808080;
+        border-left: 1px solid #808080;
+        border-right: 1px solid #fff;
+        border-bottom: 1px solid #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .modal-bar-fill {
+        position: absolute;
+        top: 0; left: 0; bottom: 0;
+        background: #000080;
+      }
+      .modal-ok-row {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .modal-ok-btn {
+        padding: 3px 20px;
+        background: linear-gradient(to bottom, #dfdfdf, #c0c0c0);
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #808080;
+        border-bottom: 2px solid #808080;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .modal-ok-btn:active {
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+      }
+
+      /* –– Toast ––––––––––––––––––––– */
+      .toast-msg {
+        position: fixed;
+        bottom: 64px;
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+        background: #0a0a0a;
+        color: #bddf63;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        padding: 6px 14px;
+        border: 1px solid #bddf63;
+        box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        opacity: 0;
+        transition: opacity 0.18s, transform 0.18s;
+        pointer-events: none;
+        z-index: 9999;
+        white-space: nowrap;
+      }
+      .toast-msg.visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* –– Dark Mode ––––––––––––––––––––– */
+      body.dark-mode {
+        filter: invert(1) hue-rotate(180deg);
+      }
+      body.dark-mode img,
+      body.dark-mode video {
+        filter: invert(1) hue-rotate(180deg);
+      }
+
+      /* –– Glitch ––––––––––––––––––––– */
+      @keyframes glitch-anim {
+        0%   { transform: skewX(0deg);             filter: none; }
+        8%   { transform: skewX(-3deg) translateX(4px);  filter: hue-rotate(90deg) brightness(1.4); }
+        16%  { transform: skewX(3deg) translateX(-4px);  filter: hue-rotate(200deg); }
+        24%  { transform: skewX(-2deg) translateX(3px);  filter: hue-rotate(300deg) saturate(2); }
+        32%  { transform: skewX(2deg) translateX(-2px);  filter: hue-rotate(0deg); }
+        40%  { transform: skewX(0deg) translateX(2px);   filter: none; }
+        50%  { transform: skewX(-3deg);            filter: hue-rotate(120deg); }
+        60%  { transform: skewX(1deg) translateX(3px);   filter: brightness(0.6); }
+        70%  { transform: skewX(0deg);             filter: none; }
+        80%  { transform: translateX(3px);         filter: hue-rotate(240deg); }
+        90%  { transform: translateX(-3px);        filter: none; }
+        100% { transform: translate(0);            filter: none; }
+      }
+      body.glitching {
+        animation: glitch-anim 0.75s steps(1) forwards;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="homeheader">
+      <div class="menubar">
+        <a class="menubar-title" href="index.html" title="Back to home">
+          <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="earth-icon" />
+          <span>cybersolar.earth</span>
+        </a>
+        <div class="menubar-items">
+
+          <div class="menubar-item" data-menu="file">File
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="home">Home</div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="cybernutrients">cyber nutrients</div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="edit">Edit
+            <div class="dropdown-menu">
+              <div class="dropdown-item disabled">Undo <span class="dropdown-shortcut">⌘Z</span></div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="wallpaper">Change Wallpaper</div>
+              <div class="dropdown-item" data-action="invert">Invert Colors</div>
+              <div class="dropdown-item" data-action="glitch" style="display: none;">Glitch Screen <span class="dropdown-shortcut">⌘G</span></div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="view">View
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="darkmode" id="darkmode-item"><span id="darkmode-label">Dark Mode</span><span class="dropdown-shortcut">⌘D</span></div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="zoomin">Zoom In <span class="dropdown-shortcut">⌘+</span></div>
+              <div class="dropdown-item" data-action="zoomout">Zoom Out <span class="dropdown-shortcut">⌘−</span></div>
+              <div class="dropdown-item" data-action="fullscreen">Full Screen <span class="dropdown-shortcut">⌘F</span></div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="help" style="display: none;">Help
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="about">About cybersolar.earth</div>
+              <div class="dropdown-item" data-action="whatisthis">What is CyberSolar?</div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="viewsource">View Source... <span class="dropdown-shortcut">↗</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <div class="music-content">
+      <a class="back-to-music-btn" href="music.html">← back to music</a>
+      <div class="winamp-workspace">
+      <div class="winamp-stack">
+        <!-- 1. Main Winamp Player Window -->
+        <section class="winamp-window" id="player-unit" aria-label="Winamp Audio Player">
+          <div class="winamp-titlebar">
+            <span class="winamp-titlebar-icon" aria-hidden="true">
+              <svg width="8" height="8" viewBox="0 0 16 16"><path d="M9.5 1L3 9h4.5L6.2 15 13 7H8.5z" fill="#fff"/></svg>
+            </span>
+            <span class="winamp-titlebar-lines" aria-hidden="true"></span>
+            <span class="winamp-titlebar-label">WINAMP</span>
+            <span class="winamp-titlebar-lines" aria-hidden="true"></span>
+            <div class="winamp-win-btns">
+              <button type="button" class="winamp-win-btn" data-collapse="player-unit" title="Shade" aria-label="Shade player">_</button>
+              <button type="button" class="winamp-win-btn" data-collapse="player-unit" title="Toggle" aria-label="Toggle player">□</button>
+            </div>
+          </div>
+
+          <div class="winamp-window-body">
+            <div class="winamp-lcd">
+              <div class="winamp-meter-dots" id="lcd-meter-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="winamp-clock-wrap">
+                <span class="winamp-state-glyph" id="state-glyph" aria-hidden="true">■</span>
+                <img class="winamp-cover-art" id="cover-play-btn" src="assets/img/covers/seasalt.jpg" alt="sea salt cover — click to play" title="Play" role="button" tabindex="0" />
+              </div>
+
+              <div class="winamp-meta-right">
+                <div class="winamp-seek-readout" id="seek-readout">SEEK TO: 00:00/<span id="time-duration">00:00</span> (0%)</div>
+                <h1 class="music-header">sea salt</h1>
+              </div>
+
+              <div class="single-subtitle-marquee">
+                <span class="single-subtitle" id="track-marquee-text">stoic da poet &nbsp;·&nbsp; single &nbsp;·&nbsp; streaming soon — .wav exclusive, right here &nbsp;••••&nbsp; cybersolar.earth &nbsp;••••&nbsp;</span>
+              </div>
+
+              <div class="winamp-lcd-bottom">
+                <div class="winamp-specs">
+                  <span class="winamp-spec-badge">WAV</span>
+                  <span>44 KHZ</span>
+                  <span class="winamp-spec-badge">STEREO</span>
+                </div>
+                <div class="player-eq" id="player-eq" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="winamp-mid-strip">
+              <div class="winamp-seek-wrap">
+                <input type="range" id="seek" class="retro-range has-fill" min="0" max="100" value="0" step="0.1" aria-label="seek position" />
+              </div>
+              <div class="winamp-vol-wrap">
+                <span class="winamp-vol-label" aria-hidden="true">VOL</span>
+                <input type="range" id="volume" class="retro-range has-fill" style="--fill-pct: 100%;" min="0" max="1" value="1" step="0.01" aria-label="volume" />
+              </div>
+              <div class="winamp-mini-toggles">
+                <button type="button" class="winamp-pill-toggle" id="toggle-eq" aria-pressed="false">EQ</button>
+                <button type="button" class="winamp-pill-toggle active" id="toggle-pl" aria-pressed="true">PL</button>
+              </div>
+            </div>
+
+            <div class="winamp-transport-row">
+              <div class="winamp-transport-left">
+                <button type="button" class="winamp-round-btn" id="btn-rew" title="Rewind 10s" aria-label="Rewind">◀◀</button>
+                <button type="button" class="winamp-round-btn" id="btn-play" title="Play" aria-label="Play">▶</button>
+                <button type="button" class="winamp-round-btn" id="btn-pause" title="Pause" aria-label="Pause">❚❚</button>
+                <button type="button" class="winamp-round-btn" id="btn-stop" title="Stop" aria-label="Stop">■</button>
+                <button type="button" class="winamp-round-btn" id="btn-fwd" title="Forward 10s" aria-label="Forward">▶▶</button>
+                <button type="button" class="winamp-round-btn" id="btn-eject" title="Download .wav" aria-label="Eject / Download">⏏</button>
+              </div>
+
+              <div class="winamp-swoosh">
+                <button type="button" class="winamp-round-btn winamp-loop-btn" id="btn-loop" title="Toggle Repeat" aria-label="Toggle repeat" aria-pressed="false">↻</button>
+                <span class="winamp-loop-dot" aria-hidden="true"></span>
+                <a
+                  class="player-download-btn"
+                  id="download-btn"
+                  href="assets/music/seasalt_literaldemoasfinalMaster.wav"
+                  download="Sea Salt - stoic da poet.wav"
+                >
+                  <svg class="winamp-bolt" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M9.5 1L3 9h4.5L6.2 15 13 7H8.5z" fill="#ff981a" stroke="#9b3a00" stroke-width="1"/>
+                  </svg>
+                  <span>.wav</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Equalizer Window -->
+        <section class="winamp-window collapsed" id="eq-window" aria-label="Winamp Equalizer">
+          <div class="winamp-titlebar">
+            <span class="winamp-titlebar-lines" aria-hidden="true"></span>
+            <span class="winamp-titlebar-label">EQUALIZER</span>
+            <span class="winamp-titlebar-lines" aria-hidden="true"></span>
+            <div class="winamp-win-btns">
+              <button type="button" class="winamp-win-btn" data-collapse="eq-window" title="Shade Equalizer" aria-label="Shade equalizer">_</button>
+            </div>
+          </div>
+
+          <div class="winamp-window-body">
+            <div class="winamp-eq-top">
+              <button type="button" class="winamp-pill-toggle active" id="eq-on" aria-pressed="true">ON</button>
+              <button type="button" class="winamp-pill-toggle" id="eq-auto" aria-pressed="false">AUTO</button>
+              <div class="winamp-eq-curve" aria-hidden="true">
+                <svg viewBox="0 0 200 20" preserveAspectRatio="none">
+                  <line x1="0" y1="10" x2="200" y2="10" stroke="#9aa5b5" stroke-width="1" stroke-dasharray="2 2" />
+                  <polyline id="eq-curve-line" fill="none" stroke="#1e53a6" stroke-width="1.5" points="0,10 20,10 40,10 60,10 80,10 100,10 120,10 140,10 160,10 180,10 200,10" />
+                </svg>
+              </div>
+              <button type="button" class="winamp-pill-toggle" id="eq-preset">PRESETS</button>
+            </div>
+
+            <div class="winamp-eq-bank" id="eq-bank">
+              <div class="winamp-eq-col">
+                <div class="winamp-eq-track">
+                  <input type="range" class="winamp-eq-slider" id="eq-preamp" min="-12" max="12" value="0" step="1" aria-label="Preamp" />
+                </div>
+                <span class="winamp-eq-lbl">PREAMP</span>
+              </div>
+              <div class="winamp-eq-scale" aria-hidden="true">
+                <span>+12 db</span>
+                <span>+0 db</span>
+                <span>-12 db</span>
+              </div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="60" min="-12" max="12" value="0" step="1" aria-label="60 Hz" /></div><span class="winamp-eq-lbl">60</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="170" min="-12" max="12" value="0" step="1" aria-label="170 Hz" /></div><span class="winamp-eq-lbl">170</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="310" min="-12" max="12" value="0" step="1" aria-label="310 Hz" /></div><span class="winamp-eq-lbl">310</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="600" min="-12" max="12" value="0" step="1" aria-label="600 Hz" /></div><span class="winamp-eq-lbl">600</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="1000" min="-12" max="12" value="0" step="1" aria-label="1 kHz" /></div><span class="winamp-eq-lbl">1K</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="3000" min="-12" max="12" value="0" step="1" aria-label="3 kHz" /></div><span class="winamp-eq-lbl">3K</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="6000" min="-12" max="12" value="0" step="1" aria-label="6 kHz" /></div><span class="winamp-eq-lbl">6K</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="12000" min="-12" max="12" value="0" step="1" aria-label="12 kHz" /></div><span class="winamp-eq-lbl">12K</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="14000" min="-12" max="12" value="0" step="1" aria-label="14 kHz" /></div><span class="winamp-eq-lbl">14K</span></div>
+              <div class="winamp-eq-col"><div class="winamp-eq-track"><input type="range" class="winamp-eq-slider eq-band" data-freq="16000" min="-12" max="12" value="0" step="1" aria-label="16 kHz" /></div><span class="winamp-eq-lbl">16K</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Playlist Window (Music Links with icons) -->
+        <section class="winamp-window" id="pl-window" aria-label="Links">
+          <div class="winamp-titlebar">
+            <span class="winamp-titlebar-lines" aria-hidden="true"></span>
+            <span class="winamp-titlebar-label">LINKS</span>
+            <span class="winamp-titlebar-lines" aria-hidden="true"></span>
+            <div class="winamp-win-btns">
+              <button type="button" class="winamp-win-btn" data-collapse="pl-window" title="Shade Playlist" aria-label="Shade playlist">_</button>
+            </div>
+          </div>
+
+          <div class="winamp-window-body">
+            <div class="winamp-playlist-frame">
+              <div class="winamp-playlist-screen">
+                <ul class="music-links">
+                  <li>
+                    <a href="https://open.spotify.com/album/4So4wVEVHSnknEVLE1mOQ9?si=isC2cjtERJus8RKSJFzTjQ" target="_blank" rel="noopener" title="Spotify" aria-label="Spotify">
+                      <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 6.5c2.4-.7 4.9-.5 7 .5M5 8.8c2-.5 4-.4 5.7.5M5.5 11c1.5-.4 3-.3 4.3.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+                      <span class="pl-title">spotify</span>
+                      <span class="pl-ext">↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://music.apple.com/us/album/sea-salt-single/6845818042" target="_blank" rel="noopener" title="Apple Music" aria-label="Apple Music">
+                      <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 12.2a1.7 1.7 0 1 1-1.3-1.65V4.4l7-1.4v7.6a1.7 1.7 0 1 1-1.3-1.65V5.3l-4.4.9v6z" fill="currentColor"/></svg></span>
+                      <span class="pl-title">apple music</span>
+                      <span class="pl-ext">↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://soundcloud.com/stoicdapoet/seasalt" target="_blank" rel="noopener" title="SoundCloud" aria-label="SoundCloud">
+                      <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 12h9.5a2.5 2.5 0 0 0 .3-4.98A3.5 3.5 0 0 0 5 6.5a2.8 2.8 0 0 0-3 2.75V12z" fill="currentColor"/></svg></span>
+                      <span class="pl-title">soundcloud</span>
+                      <span class="pl-ext">↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://stoicdapoet.bandcamp.com/track/sea-salt" target="_blank" rel="noopener" title="Bandcamp" aria-label="Bandcamp">
+                      <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><polygon points="2,12 6,4 14,4 10,12" fill="currentColor"/></svg></span>
+                      <span class="pl-title">bandcamp</span>
+                      <span class="pl-ext">↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://youtu.be/76FbcV9_OzI" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+                      <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><polygon points="6.5,5.5 11,8 6.5,10.5" fill="currentColor"/></svg></span>
+                      <span class="pl-title">youtube</span>
+                      <span class="pl-ext">↗</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div class="winamp-playlist-scroll" aria-hidden="true">
+                <div class="winamp-scroll-thumb"></div>
+              </div>
+            </div>
+
+            <div class="winamp-pl-footer">
+              <div class="winamp-transport-left">
+                <button type="button" class="winamp-round-btn" id="pl-vol-up" title="Volume Up" aria-label="Volume up">+</button>
+                <button type="button" class="winamp-round-btn" id="pl-vol-dn" title="Volume Down" aria-label="Volume down">−</button>
+                <button type="button" class="winamp-round-btn" id="pl-eq-btn" title="Cycle EQ Preset" aria-label="Cycle EQ preset">☰</button>
+              </div>
+
+              <div class="winamp-pl-mini-lcd">
+                <span class="winamp-pl-mini-time" id="pl-mini-time">0:00/0:00</span>
+                <div class="winamp-pl-mini-glyphs">
+                  <button type="button" data-proxy="btn-rew" aria-label="Rewind">◀◀</button>
+                  <button type="button" data-proxy="btn-play" aria-label="Play">▶</button>
+                  <button type="button" data-proxy="btn-pause" aria-label="Pause">❚❚</button>
+                  <button type="button" data-proxy="btn-stop" aria-label="Stop">■</button>
+                  <button type="button" data-proxy="btn-fwd" aria-label="Forward">▶▶</button>
+                </div>
+              </div>
+
+              <button type="button" class="winamp-folder-btn" id="btn-media-selector" title="Media Selector (CyberSolar Tracklist)" aria-label="Open Media Selector" aria-expanded="false" aria-controls="media-window">
+                <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M1.5 4h4.5l1.4 1.5h7.1v7.5h-13z" fill="#e6c465" stroke="#333c4a" stroke-width="1.1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+        <!-- 4. Winamp Media Selector Window (CyberSolar Tracklist) -->
+        <section class="winamp-window winamp-media-window is-closed" id="media-window" aria-label="Winamp Media Selector">
+          <div class="winamp-titlebar">
+            <span class="winamp-titlebar-lines" aria-hidden="true"></span>
+            <span class="winamp-titlebar-label">MEDIA SELECTOR</span>
+            <span class="winamp-titlebar-lines" aria-hidden="true"></span>
+            <div class="winamp-win-btns">
+              <button type="button" class="winamp-win-btn" data-collapse="media-window" title="Shade Media Selector" aria-label="Shade media selector">_</button>
+              <button type="button" class="winamp-win-btn" id="media-close-btn" title="Close Media Selector" aria-label="Close media selector">✕</button>
+            </div>
+          </div>
+
+          <div class="winamp-window-body">
+            <div class="winamp-media-bar">
+              <span>CYBERSOLAR;; GRASS IS GREENER</span>
+              <span class="winamp-media-badge">12 TRACKS</span>
+            </div>
+
+            <div class="winamp-playlist-frame">
+              <div class="winamp-media-screen">
+                <ul class="media-tracklist" id="media-tracklist">
+                  <li><button type="button" class="media-track-btn is-playing" data-track-id="seasalt"><span>1. sea salt</span><span class="media-track-tag">▶ .wav</span></button></li>
+                  <li><button type="button" class="media-track-btn is-revere" id="revere-track-btn"><span>2. Revere Beach (what it be)</span><span class="media-track-tag">hidden</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>3. vegan fashion</span><span class="media-track-tag">--:--</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>4. 4 da beez</span><span class="media-track-tag">--:--</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>5. obey ur nature</span><span class="media-track-tag">--:--</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>6. G.R.E.A.M</span><span class="media-track-tag">--:--</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>7. perovskite;; syzygy</span><span class="media-track-tag">--:--</span></button></li>
+                  <li><button type="button" class="media-track-btn" data-track-id="cybernutrients"><span>8. cyber nutrients</span><span class="media-track-tag">.wav</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>9. under da (solar) canopy</span><span class="media-track-tag">--:--</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>10. de-naturalization</span><span class="media-track-tag">--:--</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>11. airfield funk</span><span class="media-track-tag">--:--</span></button></li>
+                  <li><button type="button" class="media-track-btn is-locked" disabled><span>12. digital love;; warm goodbye</span><span class="media-track-tag">--:--</span></button></li>
+                </ul>
+              </div>
+              <div class="winamp-playlist-scroll" aria-hidden="true">
+                <div class="winamp-scroll-thumb"></div>
+              </div>
+            </div>
+
+            <div class="winamp-media-footer">
+              <span>2 playable · 1 hidden</span>
+              <a href="music.html" style="color:#133e87; text-decoration:underline;">music archive ↗</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <audio
+        id="revere-audio"
+        preload="metadata"
+        src="assets/music/seasalt_literaldemoasfinalMaster.wav"
+      ></audio>
+      <noscript>
+        <audio controls style="width: 100%; max-width: 440px; margin-bottom: 20px;" src="assets/music/seasalt_literaldemoasfinalMaster.wav"></audio>
+      </noscript>
+    </div>
+
+    <div class="entry-textbox" id="entry-textbox" style="display: none;">
+      <div class="entry-textbox-topbar">
+        <label for="entry-note"><img class="menubar-title-img" src="assets/img/icons/earth.png" alt="earth-icon" /></label>
+        <button type="button" class="entry-minimize-btn" id="entry-minimize-btn" title="Minimize" aria-label="Minimize note">_</button>
+      </div>
+      <textarea id="entry-note" placeholder="write here...">ABOUT 'sea salt'...
+
+Low tide, high static. 'sea salt' is a postcard from the edge of the grid — sent from a shoreline where the signal still flickers between dial-up and driftwood.
+
+Before this ever touches a streaming platform, it lives here first: one page, one file, no algorithm standing between you and the sound. Press play, turn it up, or take it with you — the .wav is yours to keep.
+
+Love,
+stoic
+(NOT written with AI !!)
+      </textarea>
+    </div>
+    <div class="entry-textbox-bar" id="entry-textbox-bar">
+      <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="earth-icon" />
+      <span class="entry-textbox-bar-text" id="entry-textbox-bar-text"></span>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="about-modal" role="dialog" aria-modal="true" aria-label="About cybersolar.earth">
+      <div class="modal-window">
+        <div class="modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            About cybersolar.earth
+          </div>
+          <div class="modal-close-btn" id="modal-close" aria-label="Close">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-top-row">
+            <div class="modal-img-box">
+              <img src="assets/img/bkg/turbine_dsk.jpeg" alt="turbine background" />
+            </div>
+            <div class="modal-info">
+              <img class="modal-app-icon" src="assets/img/icons/earth.png" alt="cybersolar icon" />
+              <div class="modal-app-name">cybersolar.earth 1.0</div>
+            </div>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-details">
+            <p>Built by:&nbsp; Bo Rice</p>
+            <p>Sections Live:&nbsp; 3</p>
+            <p>™ &amp; © cybersolar.earth, 2024–2026</p>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-bars">
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/imac_nobkg.png" alt="" /> cyber
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:75%"></div></div>
+            </div>
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/solar2.png" alt="" /> solar
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:60%"></div></div>
+            </div>
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/turbine.jpeg" alt="" /> grass is greener
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:45%"></div></div>
+            </div>
+          </div>
+          <div class="modal-ok-row">
+            <button class="modal-ok-btn" id="modal-ok">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-msg" id="toast"></div>
+
+    <!-- Palette Modal -->
+    <div class="modal-overlay" id="palette-modal" role="dialog" aria-modal="true" aria-label="View Palette">
+      <div class="modal-window" style="width: min(600px, calc(100vw - 32px));">
+        <div class="modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            palettes.html
+          </div>
+          <div class="modal-close-btn" id="palette-modal-close" aria-label="Close">✕</div>
+        </div>
+        <div style="padding: 0; line-height: 0;">
+          <iframe
+            src="palettes.html"
+            style="width: 100%; height: 420px; border: none; display: block; background: #fff;"
+            title="Palette"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help / What is CyberSolar Modal -->
+    <div class="modal-overlay" id="help-modal" role="dialog" aria-modal="true" aria-label="What is CyberSolar?">
+      <div class="modal-window">
+        <div class="modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            What is CyberSolar?
+          </div>
+          <div class="modal-close-btn" id="help-modal-close" aria-label="Close">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-details">
+            <p><strong>CyberSolar; Grass is Greener</strong> is a music &amp; web-rooted multi-modal art project.</p>
+            <p>It explores the fringes of climate psychology, poetic tech, stoicism, and subversive community building.</p>
+            <p>Navigate the desktop icons to enter each channel. The site evolves daily.</p>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-details" style="font-size:11px; color:#666;">
+            <p>File &nbsp;→&nbsp; social portals &amp; page export</p>
+            <p>Edit &nbsp;→&nbsp; mutate the canvas</p>
+            <p>View &nbsp;→&nbsp; alter perception</p>
+            <p>Help &nbsp;→&nbsp; you are here</p>
+          </div>
+          <div class="modal-ok-row">
+            <button class="modal-ok-btn" id="help-modal-ok">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revere Beach Hidden Track Modal -->
+    <div class="modal-overlay" id="revere-hidden-modal" role="dialog" aria-modal="true" aria-label="revere beach — hidden track">
+      <div class="modal-window">
+        <div class="modal-titlebar revere-modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/stoic1.png" alt="" />
+            revere beach — hidden track
+          </div>
+          <div class="modal-close-btn" id="revere-modal-close" aria-label="Close">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-details">
+            <p><strong style="color:#b31d7b;">4. revere beach (what it be)</strong></p>
+            <p>This song is hidden for now, but an option to <strong>hack me</strong> is available to get it.</p>
+          </div>
+
+          <div class="revere-hack-panel" id="revere-hack-panel">
+            <div id="revere-hack-log">&gt; sector_04 // revere beach is encrypted.<br>&gt; clue: inspect the desktop source or enter override key below.</div>
+            <div class="revere-hack-row">
+              <input type="text" class="revere-hack-input" id="revere-hack-input" placeholder="enter override / view source..." aria-label="Hack override key" />
+              <button type="button" class="modal-ok-btn" id="revere-hack-run">run</button>
+            </div>
+          </div>
+
+          <div class="modal-ok-row" style="gap: 8px;">
+            <button type="button" class="modal-hack-btn" id="btn-hack-me">hack me</button>
+            <button type="button" class="modal-ok-btn" id="revere-modal-ok">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download Capture Modal (Netlify Form: dl-capture) -->
+    <div class="modal-overlay" id="dl-capture-modal" role="dialog" aria-modal="true" aria-label="Download .wav">
+      <div class="modal-window">
+        <div class="modal-titlebar dl-modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            download .wav — <span id="dl-capture-track-label">sea salt</span>
+          </div>
+          <div class="modal-close-btn" id="dl-modal-close" aria-label="Close">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-details">
+            <p>Drop your email to unlock the <strong>.wav</strong> download.</p>
+          </div>
+
+          <form
+            name="dl-capture"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            id="dl-capture-form"
+            class="dl-capture-form"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="dl-capture" />
+            <input type="hidden" name="track" id="dl-capture-track" value="sea salt" />
+            <p style="display: none;"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+
+            <div class="dl-capture-panel">
+              <div class="dl-capture-field">
+                <label for="dl-capture-email">email address *</label>
+                <input
+                  type="email"
+                  name="email"
+                  id="dl-capture-email"
+                  class="dl-capture-input"
+                  placeholder="you@example.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="dl-capture-field">
+                <label for="dl-capture-message">write me a message :)</label>
+                <textarea
+                  name="message"
+                  id="dl-capture-message"
+                  class="dl-capture-textarea"
+                  placeholder="write me a message :)"
+                ></textarea>
+              </div>
+
+              <div class="dl-capture-error" id="dl-capture-error" role="alert"></div>
+            </div>
+
+            <div class="modal-ok-row" style="gap: 8px;">
+              <button type="button" class="modal-ok-btn" id="dl-modal-cancel">Cancel</button>
+              <button type="submit" class="modal-hack-btn" id="dl-capture-submit">download .wav</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // –– Dropdown Menu Logic ––
+      const menuTriggers = document.querySelectorAll('.menubar-item[data-menu]');
+      let openMenu = null;
+
+      function openModal() { document.getElementById('about-modal').classList.add('open'); }
+      function closeModal() { document.getElementById('about-modal').classList.remove('open'); }
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-ok').addEventListener('click', closeModal);
+      document.getElementById('about-modal').addEventListener('click', function(e) {
+        if (e.target === document.getElementById('about-modal')) closeModal();
+      });
+
+      function closeAllMenus() {
+        if (openMenu) {
+          openMenu.classList.remove('open');
+          openMenu.closest('.menubar-item').classList.remove('menu-open');
+          openMenu = null;
+        }
+      }
+
+      function positionMenu(trigger, menu) {
+        const trigRect = trigger.getBoundingClientRect();
+        const vw = window.innerWidth;
+        menu.style.visibility = 'hidden';
+        menu.style.display = 'block';
+        const menuW = menu.offsetWidth;
+        menu.style.display = '';
+        menu.style.visibility = '';
+
+        let left = trigRect.left;
+        const top = trigRect.bottom + 3;
+        if (left + menuW > vw - 8) left = vw - menuW - 8;
+        if (left < 8) left = 8;
+
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+      }
+
+      menuTriggers.forEach(trigger => {
+        trigger.addEventListener('click', e => {
+          e.stopPropagation();
+          const menu = trigger.querySelector('.dropdown-menu');
+          if (!menu) return;
+          if (openMenu === menu) {
+            closeAllMenus();
+          } else {
+            closeAllMenus();
+            positionMenu(trigger, menu);
+            menu.classList.add('open');
+            trigger.classList.add('menu-open');
+            openMenu = menu;
+          }
+        });
+      });
+
+      document.addEventListener('click', closeAllMenus);
+
+      document.querySelectorAll('.dropdown-item:not(.disabled)').forEach(item => {
+        item.addEventListener('click', e => {
+          e.stopPropagation();
+          const action = item.dataset.action;
+          closeAllMenus();
+          if (action) handleMenuAction(action);
+        });
+      });
+
+      // –– Toast ––
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('visible');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('visible'), 2500);
+      }
+
+      // –– State ––
+      const wallpapers = [
+        '',
+        'radial-gradient(ellipse at center, #1c3a1c 0%, #0a1205 100%)',
+        'radial-gradient(ellipse at center, #1a0a3a 0%, #08050f 100%)',
+        'radial-gradient(ellipse at center, #3a2510 0%, #150d05 100%)',
+        'radial-gradient(ellipse at center, #0a1a3a 0%, #03060f 100%)',
+      ];
+      const wallpaperNames = ['Default', 'Greenfield', 'Ultraviolet', 'Desert', 'Deep Sea'];
+      let wallpaperIdx = 0;
+      let isInverted = false;
+      let isDark = false;
+      let zoomLevel = 1;
+
+      function handleMenuAction(action) {
+        switch (action) {
+          case 'home':
+            window.location.href = 'index.html';
+            break;
+          case 'cybernutrients':
+            window.location.href = 'music.html';
+            break;
+          case 'arena':
+            window.open('https://www.are.na', '_blank', 'noopener');
+            break;
+          case 'borice':
+            window.open('http://borice.exposed', '_blank', 'noopener');
+            break;
+          case 'alias':
+            navigator.clipboard.writeText(window.location.href)
+              .then(() => showToast('Alias created — URL copied ✓'))
+              .catch(() => showToast('Could not access clipboard'));
+            break;
+          case 'print':
+            window.print();
+            break;
+          case 'wallpaper':
+            wallpaperIdx = (wallpaperIdx + 1) % wallpapers.length;
+            document.body.style.background = wallpapers[wallpaperIdx];
+            showToast('Wallpaper: ' + wallpaperNames[wallpaperIdx]);
+            break;
+          case 'invert':
+            isInverted = !isInverted;
+            document.body.style.filter = isInverted ? 'invert(1)' : '';
+            showToast(isInverted ? 'Colors inverted' : 'Colors restored');
+            break;
+          case 'glitch':
+            document.body.classList.remove('glitching');
+            void document.body.offsetWidth;
+            document.body.classList.add('glitching');
+            setTimeout(() => document.body.classList.remove('glitching'), 800);
+            break;
+          case 'darkmode':
+            isDark = !isDark;
+            document.body.classList.toggle('dark-mode', isDark);
+            document.getElementById('darkmode-label').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            showToast(isDark ? 'Dark mode on' : 'Light mode on');
+            break;
+          case 'zoomin':
+            zoomLevel = Math.min(+(zoomLevel + 0.15).toFixed(2), 2);
+            document.body.style.zoom = zoomLevel;
+            showToast('Zoom: ' + Math.round(zoomLevel * 100) + '%');
+            break;
+          case 'zoomout':
+            zoomLevel = Math.max(+(zoomLevel - 0.15).toFixed(2), 0.5);
+            document.body.style.zoom = zoomLevel;
+            showToast('Zoom: ' + Math.round(zoomLevel * 100) + '%');
+            break;
+          case 'fullscreen':
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen()
+                .catch(() => showToast('Fullscreen not available'));
+            } else {
+              document.exitFullscreen();
+            }
+            break;
+          case 'viewpalette':
+            document.getElementById('palette-modal').classList.add('open');
+            break;
+          case 'about':
+            openModal();
+            break;
+          case 'whatisthis':
+            document.getElementById('help-modal').classList.add('open');
+            break;
+          case 'viewsource':
+            window.open('view-source:' + window.location.href, '_blank', 'noopener');
+            break;
+        }
+      }
+
+      // –– Palette Modal ––
+      const paletteModal = document.getElementById('palette-modal');
+      document.getElementById('palette-modal-close').addEventListener('click', () => paletteModal.classList.remove('open'));
+      paletteModal.addEventListener('click', e => { if (e.target === paletteModal) paletteModal.classList.remove('open'); });
+
+      // –– Help Modal ––
+      const helpModal = document.getElementById('help-modal');
+      document.getElementById('help-modal-close').addEventListener('click', () => helpModal.classList.remove('open'));
+      document.getElementById('help-modal-ok').addEventListener('click', () => helpModal.classList.remove('open'));
+      helpModal.addEventListener('click', e => { if (e.target === helpModal) helpModal.classList.remove('open'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') helpModal.classList.remove('open'); });
+
+      // –– Entry Textbox Minimize ––
+      const entryTextbox = document.getElementById('entry-textbox');
+      const entryMinimizeBtn = document.getElementById('entry-minimize-btn');
+      const entryBar = document.getElementById('entry-textbox-bar');
+      const entryBarText = document.getElementById('entry-textbox-bar-text');
+      const entryNote = document.getElementById('entry-note');
+      if (entryTextbox && entryMinimizeBtn && entryBar && entryBarText && entryNote) {
+        const snippetLength = 32;
+        entryMinimizeBtn.addEventListener('click', () => {
+          const text = entryNote.value.trim();
+          entryBarText.textContent = text.slice(0, snippetLength) + (text.length > snippetLength ? '…' : '');
+          entryTextbox.classList.add('minimized');
+          entryBar.classList.add('visible');
+        });
+        entryBar.addEventListener('click', () => {
+          entryBar.classList.remove('visible');
+          entryTextbox.classList.remove('minimized');
+        });
+      }
+
+      // –– Winamp Retro Player + EQ + Playlist ––
+      (function () {
+        const audio = document.getElementById('revere-audio');
+        const playBtn = document.getElementById('btn-play');
+        const pauseBtn = document.getElementById('btn-pause');
+        const stopBtn = document.getElementById('btn-stop');
+        const rewBtn = document.getElementById('btn-rew');
+        const fwdBtn = document.getElementById('btn-fwd');
+        const ejectBtn = document.getElementById('btn-eject');
+        const loopBtn = document.getElementById('btn-loop');
+        const downloadBtn = document.getElementById('download-btn');
+        const seek = document.getElementById('seek');
+        const volume = document.getElementById('volume');
+        const timeCurrent = document.getElementById('time-current');
+        const timeDuration = document.getElementById('time-duration');
+        const seekReadout = document.getElementById('seek-readout');
+        const plMiniTime = document.getElementById('pl-mini-time');
+        const stateGlyph = document.getElementById('state-glyph');
+        const meterDots = document.querySelectorAll('#lcd-meter-dots span');
+        const eq = document.getElementById('player-eq');
+        const toggleEqBtn = document.getElementById('toggle-eq');
+        const togglePlBtn = document.getElementById('toggle-pl');
+        const eqWindow = document.getElementById('eq-window');
+        const plWindow = document.getElementById('pl-window');
+        const eqOnBtn = document.getElementById('eq-on');
+        const eqAutoBtn = document.getElementById('eq-auto');
+        const eqPresetBtn = document.getElementById('eq-preset');
+        const eqPreamp = document.getElementById('eq-preamp');
+        const eqBands = document.querySelectorAll('.eq-band');
+        const eqCurveLine = document.getElementById('eq-curve-line');
+        const headerTitle = document.querySelector('.music-header');
+        const marqueeText = document.getElementById('track-marquee-text');
+        const mediaSelectorBtn = document.getElementById('btn-media-selector');
+        const mediaWindow = document.getElementById('media-window');
+        const mediaCloseBtn = document.getElementById('media-close-btn');
+        const mediaTrackButtons = document.querySelectorAll('.media-track-btn[data-track-id]');
+        const revereTrackBtn = document.getElementById('revere-track-btn');
+        const revereModal = document.getElementById('revere-hidden-modal');
+        const revereModalClose = document.getElementById('revere-modal-close');
+        const revereModalOk = document.getElementById('revere-modal-ok');
+        const hackMeBtn = document.getElementById('btn-hack-me');
+        const hackPanel = document.getElementById('revere-hack-panel');
+        const hackLog = document.getElementById('revere-hack-log');
+        const hackInput = document.getElementById('revere-hack-input');
+        const hackRunBtn = document.getElementById('revere-hack-run');
+        if (!audio || !playBtn || !eq) return;
+
+        const TRACKS = {
+          seasalt: {
+            name: 'sea salt',
+            marquee: 'stoic da poet  ·  single  ·  streaming soon — .wav exclusive, right here  ••••  cybersolar.earth  •••• ',
+            src: 'assets/music/seasalt_literaldemoasfinalMaster.wav',
+            download: 'Sea Salt - stoic da poet.wav',
+          },
+          cybernutrients: {
+            name: 'cyber nutrients',
+            marquee: 'stoic da poet  ·  single #1  ·  cybersolar;; grass is greener  ••••  streaming everywhere  •••• ',
+            src: 'assets/music/cybernutrients.wav',
+            download: 'cyber nutrients - stoic da poet.wav',
+          },
+        };
+        let currentTrackId = 'seasalt';
+        let currentTrackName = TRACKS.seasalt.name;
+
+        const BAR_COUNT = 20;
+        for (let i = 0; i < BAR_COUNT; i++) {
+          eq.appendChild(document.createElement('span'));
+        }
+        const bars = eq.querySelectorAll('span');
+
+        function formatTime(sec, padMin) {
+          if (!isFinite(sec) || sec < 0) sec = 0;
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return (padMin ? String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+        }
+
+        function updateReadouts(cur) {
+          const dur = audio.duration || 0;
+          const pct = dur > 0 ? Math.min(100, Math.round((cur / dur) * 100)) : 0;
+          if (timeCurrent) timeCurrent.textContent = formatTime(cur, true);
+          seekReadout.innerHTML =
+            'SEEK TO: ' + formatTime(cur, true) + '/<span id="time-duration">' + formatTime(dur, true) + '</span> (' + pct + '%)';
+          if (plMiniTime) plMiniTime.textContent = formatTime(cur, false) + '/' + formatTime(dur, false);
+          seek.style.setProperty('--fill-pct', pct + '%');
+        }
+
+        function idleBars() {
+          bars.forEach((b, i) => { b.style.height = (8 + (i % 3) * 4) + '%'; });
+          meterDots.forEach(d => d.classList.remove('lit'));
+        }
+        idleBars();
+
+        let seeking = false;
+        let audioCtx = null, analyser = null, dataArray = null, rafId = null;
+        let preampNode = null, filterNodes = [];
+        let eqEnabled = true;
+
+        function applyEqToAudio() {
+          if (!audioCtx || !preampNode) return;
+          const preDb = eqEnabled ? +eqPreamp.value : 0;
+          preampNode.gain.value = Math.pow(10, preDb / 20);
+          filterNodes.forEach((node, idx) => {
+            node.gain.value = eqEnabled ? +eqBands[idx].value : 0;
+          });
+        }
+
+        function updateEqCurve() {
+          if (!eqCurveLine) return;
+          const pts = [];
+          eqBands.forEach((sl, idx) => {
+            const x = Math.round((idx / (eqBands.length - 1)) * 200);
+            const val = eqEnabled ? +sl.value : 0;
+            const y = Math.round(10 - (val / 12) * 8);
+            pts.push(x + ',' + y);
+          });
+          eqCurveLine.setAttribute('points', pts.join(' '));
+        }
+        updateEqCurve();
+
+        function setupAnalyser() {
+          if (audioCtx) return;
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+            const source = audioCtx.createMediaElementSource(audio);
+            preampNode = audioCtx.createGain();
+            let tail = preampNode;
+            source.connect(preampNode);
+
+            filterNodes = Array.from(eqBands).map((sl, idx) => {
+              const f = audioCtx.createBiquadFilter();
+              f.type = idx === 0 ? 'lowshelf' : (idx === eqBands.length - 1 ? 'highshelf' : 'peaking');
+              f.frequency.value = +sl.dataset.freq;
+              f.Q.value = 1.2;
+              tail.connect(f);
+              tail = f;
+              return f;
+            });
+
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 64;
+            tail.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
+            applyEqToAudio();
+          } catch (e) {
+            audioCtx = null;
+            analyser = null;
+          }
+        }
+
+        function animateBars() {
+          rafId = requestAnimationFrame(animateBars);
+          if (!analyser) return;
+          analyser.getByteFrequencyData(dataArray);
+          const step = Math.max(1, Math.floor(dataArray.length / bars.length));
+          let total = 0;
+          bars.forEach((bar, i) => {
+            const v = dataArray[i * step] || 0;
+            total += v;
+            const pct = Math.max(8, Math.round((v / 255) * 100));
+            bar.style.height = pct + '%';
+          });
+          const level = total / (bars.length * 255);
+          const litCount = Math.round(level * meterDots.length * 1.6);
+          meterDots.forEach((dot, idx) => {
+            dot.classList.toggle('lit', meterDots.length - 1 - idx < litCount);
+          });
+        }
+
+        let hasTrackedPlay = false;
+
+        playBtn.addEventListener('click', function () {
+          setupAnalyser();
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          audio.play().catch(() => showToast('Could not play audio'));
+        });
+
+        const coverPlayBtn = document.getElementById('cover-play-btn');
+        if (coverPlayBtn) {
+          coverPlayBtn.addEventListener('click', function () {
+            playBtn.click();
+          });
+          coverPlayBtn.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              playBtn.click();
+            }
+          });
+        }
+
+        pauseBtn.addEventListener('click', function () {
+          if (audio.paused) {
+            setupAnalyser();
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            audio.play().catch(() => showToast('Could not play audio'));
+          } else {
+            audio.pause();
+          }
+        });
+
+        stopBtn.addEventListener('click', function () {
+          audio.pause();
+          audio.currentTime = 0;
+          updateReadouts(0);
+          stateGlyph.textContent = '■';
+          playBtn.classList.remove('is-active');
+          pauseBtn.classList.remove('is-active');
+          if (window.csTrackEvent) window.csTrackEvent('audio_stop', { track: currentTrackName });
+        });
+
+        rewBtn.addEventListener('click', function () {
+          audio.currentTime = Math.max(0, audio.currentTime - 10);
+        });
+
+        fwdBtn.addEventListener('click', function () {
+          audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
+        });
+
+        ejectBtn.addEventListener('click', function () {
+          openDlCaptureModal();
+        });
+
+        if (downloadBtn) {
+          downloadBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            openDlCaptureModal();
+          });
+        }
+
+        loopBtn.addEventListener('click', function () {
+          audio.loop = !audio.loop;
+          loopBtn.classList.toggle('is-active', audio.loop);
+          loopBtn.setAttribute('aria-pressed', String(audio.loop));
+          showToast(audio.loop ? 'Repeat ON' : 'Repeat OFF');
+        });
+
+        audio.addEventListener('play', function () {
+          stateGlyph.textContent = '▶';
+          playBtn.classList.add('is-active');
+          pauseBtn.classList.remove('is-active');
+          if (!rafId) animateBars();
+          if (window.csTrackEvent) {
+            window.csTrackEvent(hasTrackedPlay ? 'audio_resume' : 'audio_play', { track: currentTrackName });
+            hasTrackedPlay = true;
+          }
+        });
+
+        audio.addEventListener('pause', function () {
+          stateGlyph.textContent = audio.currentTime === 0 ? '■' : '❚❚';
+          playBtn.classList.remove('is-active');
+          pauseBtn.classList.toggle('is-active', audio.currentTime > 0 && !audio.ended);
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          idleBars();
+          if (window.csTrackEvent && !audio.ended) {
+            window.csTrackEvent('audio_pause', { track: currentTrackName, current_time: Math.floor(audio.currentTime) });
+          }
+        });
+
+        audio.addEventListener('ended', function () {
+          stateGlyph.textContent = '■';
+          playBtn.classList.remove('is-active');
+          pauseBtn.classList.remove('is-active');
+          idleBars();
+          if (window.csTrackEvent) window.csTrackEvent('audio_complete', { track: currentTrackName });
+        });
+
+        audio.addEventListener('loadedmetadata', function () {
+          seek.max = audio.duration || 0;
+          updateReadouts(audio.currentTime);
+        });
+        if (audio.readyState >= 1) {
+          seek.max = audio.duration || 0;
+          updateReadouts(audio.currentTime);
+        }
+
+        audio.addEventListener('timeupdate', function () {
+          if (!seeking) seek.value = audio.currentTime;
+          updateReadouts(audio.currentTime);
+        });
+
+        seek.addEventListener('input', function () {
+          seeking = true;
+          updateReadouts(+seek.value);
+        });
+        seek.addEventListener('change', function () {
+          audio.currentTime = +seek.value;
+          seeking = false;
+        });
+
+        volume.addEventListener('input', function () {
+          audio.volume = +volume.value;
+          volume.style.setProperty('--fill-pct', Math.round(audio.volume * 100) + '%');
+        });
+
+        // Window collapse / EQ & PL toggles
+        function syncPanelToggle(btn, win) {
+          const open = !win.classList.contains('collapsed');
+          btn.classList.toggle('active', open);
+          btn.setAttribute('aria-pressed', String(open));
+        }
+        toggleEqBtn.addEventListener('click', function () {
+          eqWindow.classList.toggle('collapsed');
+          syncPanelToggle(toggleEqBtn, eqWindow);
+        });
+        togglePlBtn.addEventListener('click', function () {
+          plWindow.classList.toggle('collapsed');
+          syncPanelToggle(togglePlBtn, plWindow);
+        });
+        document.querySelectorAll('[data-collapse]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const win = document.getElementById(btn.dataset.collapse);
+            if (!win) return;
+            win.classList.toggle('collapsed');
+            if (win === eqWindow) syncPanelToggle(toggleEqBtn, eqWindow);
+            if (win === plWindow) syncPanelToggle(togglePlBtn, plWindow);
+          });
+        });
+
+        // Equalizer interactions
+        const eqPresets = [
+          { name: 'Flat', values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+          { name: 'Bass Boost', values: [6, 5, 3, 1, 0, 0, 1, 2, 2, 2] },
+          { name: 'Bright Air', values: [-1, 0, 0, 1, 2, 3, 4, 5, 6, 6] },
+          { name: 'Warm Lo-Fi', values: [3, 4, 2, 1, 0, -2, -3, -5, -6, -7] },
+        ];
+        let presetIdx = 0;
+
+        function applyPreset() {
+          presetIdx = (presetIdx + 1) % eqPresets.length;
+          const p = eqPresets[presetIdx];
+          eqBands.forEach((sl, idx) => { sl.value = p.values[idx] || 0; });
+          applyEqToAudio();
+          updateEqCurve();
+          showToast('EQ Preset: ' + p.name);
+        }
+
+        eqOnBtn.addEventListener('click', function () {
+          eqEnabled = !eqEnabled;
+          eqOnBtn.classList.toggle('active', eqEnabled);
+          eqOnBtn.setAttribute('aria-pressed', String(eqEnabled));
+          applyEqToAudio();
+          updateEqCurve();
+          showToast(eqEnabled ? 'EQ ON' : 'EQ OFF');
+        });
+        eqAutoBtn.addEventListener('click', function () {
+          const on = eqAutoBtn.classList.toggle('active');
+          eqAutoBtn.setAttribute('aria-pressed', String(on));
+        });
+        eqPresetBtn.addEventListener('click', applyPreset);
+        eqPreamp.addEventListener('input', applyEqToAudio);
+        eqBands.forEach(sl => {
+          sl.addEventListener('input', function () {
+            applyEqToAudio();
+            updateEqCurve();
+          });
+        });
+
+        // Playlist footer proxies
+        document.querySelectorAll('[data-proxy]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const target = document.getElementById(btn.dataset.proxy);
+            if (target) target.click();
+          });
+        });
+        document.getElementById('pl-vol-up').addEventListener('click', function () {
+          volume.value = Math.min(1, +volume.value + 0.1).toFixed(2);
+          volume.dispatchEvent(new Event('input'));
+        });
+        document.getElementById('pl-vol-dn').addEventListener('click', function () {
+          volume.value = Math.max(0, +volume.value - 0.1).toFixed(2);
+          volume.dispatchEvent(new Event('input'));
+        });
+        document.getElementById('pl-eq-btn').addEventListener('click', applyPreset);
+
+        // Media Selector toggle & CyberSolar track switching
+        function setMediaSelectorOpen(open) {
+          if (!mediaWindow || !mediaSelectorBtn) return;
+          mediaWindow.classList.toggle('is-closed', !open);
+          if (open) mediaWindow.classList.remove('collapsed');
+          mediaSelectorBtn.classList.toggle('is-active', open);
+          mediaSelectorBtn.setAttribute('aria-expanded', String(open));
+        }
+
+        if (mediaSelectorBtn && mediaWindow) {
+          mediaSelectorBtn.addEventListener('click', function () {
+            setMediaSelectorOpen(mediaWindow.classList.contains('is-closed'));
+          });
+        }
+        if (mediaCloseBtn) {
+          mediaCloseBtn.addEventListener('click', function () {
+            setMediaSelectorOpen(false);
+          });
+        }
+
+        function loadTrack(trackId) {
+          const t = TRACKS[trackId];
+          if (!t) return;
+          currentTrackId = trackId;
+          currentTrackName = t.name;
+          hasTrackedPlay = false;
+          audio.pause();
+          audio.src = t.src;
+          if (headerTitle) headerTitle.textContent = t.name;
+          if (marqueeText) marqueeText.textContent = t.marquee;
+          if (downloadBtn) {
+            downloadBtn.href = t.src;
+            downloadBtn.setAttribute('download', t.download);
+          }
+          mediaTrackButtons.forEach(btn => {
+            const active = btn.dataset.trackId === trackId;
+            btn.classList.toggle('is-playing', active);
+            const tag = btn.querySelector('.media-track-tag');
+            if (tag) tag.textContent = active ? '▶ .wav' : '.wav';
+          });
+          updateReadouts(0);
+          setupAnalyser();
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          audio.play().catch(err => {
+            if (!err || err.name !== 'AbortError') showToast('Could not play audio');
+          });
+        }
+
+        mediaTrackButtons.forEach(btn => {
+          btn.addEventListener('click', function () {
+            loadTrack(btn.dataset.trackId);
+          });
+        });
+
+        // Revere Beach hidden track modal & "hack me" option
+        function closeRevereModal() {
+          if (revereModal) revereModal.classList.remove('open');
+        }
+        if (revereTrackBtn && revereModal) {
+          revereTrackBtn.addEventListener('click', function () {
+            revereModal.classList.add('open');
+          });
+        }
+        if (revereModalClose) revereModalClose.addEventListener('click', closeRevereModal);
+        if (revereModalOk) revereModalOk.addEventListener('click', closeRevereModal);
+        if (revereModal) {
+          revereModal.addEventListener('click', function (e) {
+            if (e.target === revereModal) closeRevereModal();
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeRevereModal();
+          });
+        }
+        if (hackMeBtn && hackPanel) {
+          hackMeBtn.addEventListener('click', function () {
+            hackPanel.classList.add('open');
+            console.info('[cybersolar] hint: revere beach lives in the hidden shoreline (reverebeach.html)');
+            if (hackInput) hackInput.focus();
+          });
+        }
+        function runHackCommand() {
+          if (!hackInput || !hackLog) return;
+          const val = hackInput.value.trim().toLowerCase();
+          if (!val) return;
+          if (val === 'reverebeach' || val === 'revere beach' || val === 'what it be' || val === 'unlock') {
+            hackLog.innerHTML = '&gt; override accepted. routing to hidden shoreline...';
+            setTimeout(function () { window.location.href = 'reverebeach.html'; }, 550);
+          } else {
+            hackLog.innerHTML = '&gt; access denied for "' + val.replace(/[<>&"]/g, '') + '".<br>&gt; hint: check devtools console or inspect site index.';
+          }
+          hackInput.value = '';
+        }
+        if (hackRunBtn) hackRunBtn.addEventListener('click', runHackCommand);
+        if (hackInput) {
+          hackInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') runHackCommand();
+          });
+        }
+
+        // Download Capture Modal (Netlify Form: dl-capture)
+        const dlModal = document.getElementById('dl-capture-modal');
+        const dlModalClose = document.getElementById('dl-modal-close');
+        const dlModalCancel = document.getElementById('dl-modal-cancel');
+        const dlForm = document.getElementById('dl-capture-form');
+        const dlEmailInput = document.getElementById('dl-capture-email');
+        const dlTrackInput = document.getElementById('dl-capture-track');
+        const dlTrackLabel = document.getElementById('dl-capture-track-label');
+        const dlError = document.getElementById('dl-capture-error');
+        const dlSubmitBtn = document.getElementById('dl-capture-submit');
+
+        function openDlCaptureModal() {
+          if (!dlModal) return;
+          if (dlTrackInput) dlTrackInput.value = currentTrackName;
+          if (dlTrackLabel) dlTrackLabel.textContent = currentTrackName;
+          if (dlError) dlError.textContent = '';
+          dlModal.classList.add('open');
+          if (dlEmailInput) setTimeout(() => dlEmailInput.focus(), 0);
+        }
+
+        function closeDlCaptureModal() {
+          if (dlModal) dlModal.classList.remove('open');
+        }
+
+        function triggerWavDownload() {
+          if (!downloadBtn) return;
+          const a = document.createElement('a');
+          a.href = downloadBtn.getAttribute('href');
+          a.setAttribute('download', downloadBtn.getAttribute('download') || (currentTrackName + '.wav'));
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+
+        if (dlModalClose) dlModalClose.addEventListener('click', closeDlCaptureModal);
+        if (dlModalCancel) dlModalCancel.addEventListener('click', closeDlCaptureModal);
+        if (dlModal) {
+          dlModal.addEventListener('click', function (e) {
+            if (e.target === dlModal) closeDlCaptureModal();
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeDlCaptureModal();
+          });
+        }
+
+        if (dlForm) {
+          dlForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (dlError) dlError.textContent = '';
+            const email = dlEmailInput ? dlEmailInput.value.trim() : '';
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && (!dlEmailInput || dlEmailInput.checkValidity());
+            if (!emailValid) {
+              if (dlError) dlError.textContent = '> please enter a valid email address.';
+              if (dlEmailInput) dlEmailInput.focus();
+              return;
+            }
+
+            const formData = new FormData(dlForm);
+            const body = new URLSearchParams(formData).toString();
+            if (dlSubmitBtn) {
+              dlSubmitBtn.disabled = true;
+              dlSubmitBtn.textContent = 'sending...';
+            }
+
+            fetch('/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: body,
+            })
+              .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                closeDlCaptureModal();
+                triggerWavDownload();
+                dlForm.reset();
+                showToast('Downloading ' + currentTrackName + ' .wav ✓');
+                if (window.csTrackEvent) window.csTrackEvent('wav_download', { track: currentTrackName });
+              })
+              .catch(function (err) {
+                if (dlError) dlError.textContent = '> submission failed: ' + err.message;
+              })
+              .finally(function () {
+                if (dlSubmitBtn) {
+                  dlSubmitBtn.disabled = false;
+                  dlSubmitBtn.textContent = 'download .wav';
+                }
+              });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
