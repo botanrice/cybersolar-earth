@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>epk — cybersolar.earth</title>
+    <link rel="stylesheet" href="assets/stylez/stylez.css" />
+    <link rel="stylesheet" href="assets/stylez/cyberstylez.css" />
+    <script src="assets/js/menubar.js" defer></script>
+    <link href="./out.css" rel="stylesheet">
+    <link rel="icon" href="assets/img/icons/turbine.jpeg" type="image/x-icon" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VE6JTYYWV0"></script>
+    <script src="assets/js/analytics.js"></script>
+    <style>
+      body {
+        background: #000000;
+        color: #e6e6e6;
+        align-items: flex-start;
+      }
+      body::before {
+        display: none;
+      }
+
+      .homeheader {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+      .menubar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(to bottom, #dfdfdf, #c0c0c0);
+        border-bottom: 2px solid #dfdfdf;
+        border-top: 1px solid #ffffff;
+        padding: 2px 2px;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: bold;
+        box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
+      }
+      .menubar-title {
+        padding: 2px 4px;
+        color: #000;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        gap: 5px;
+        user-select: none;
+        text-decoration: none;
+      }
+      .menubar-title-img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+      }
+      .menubar-items {
+        display: flex;
+        gap: 0;
+      }
+      .menubar-item {
+        padding: 2px 8px;
+        cursor: pointer;
+        user-select: none;
+        border: 1px solid transparent;
+        transition: all 0.1s;
+        color: #000;
+        position: relative;
+      }
+      .menubar-item:hover {
+        border: 1px solid #000080;
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #ffffff;
+      }
+
+      /* –– EPK Layout ––––––––––––––––––––– */
+      .epk-content {
+        width: 100%;
+        max-width: 760px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 20px 88px;
+        gap: 36px;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        box-sizing: border-box;
+      }
+
+      .epk-section {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .epk-section-label {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #bddf63;
+        border-bottom: 1px solid #262626;
+        padding-bottom: 4px;
+        width: 100%;
+      }
+
+      /* 1. Header Image */
+      .epk-hero {
+        width: 100%;
+      }
+      .epk-hero img {
+        width: 100%;
+        max-height: 460px;
+        object-fit: cover;
+        display: block;
+        border: 1px solid #2a2a2a;
+      }
+
+      /* 2. Top-level info */
+      .epk-header-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        text-align: left;
+      }
+      .epk-name {
+        font-size: 26px;
+        letter-spacing: 0.06em;
+        color: #ffffff;
+        font-weight: normal;
+        line-height: 1.2;
+      }
+      .epk-tagline {
+        font-size: 13px;
+        color: #a8a8a8;
+        letter-spacing: 0.04em;
+        line-height: 1.5;
+      }
+
+      /* 3. Listen section (minimalist HTML audio rows) */
+      .epk-track-list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .epk-track {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        background: #0a0a0a;
+        border: 1px solid #262626;
+        box-sizing: border-box;
+      }
+      .epk-track-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .epk-play-btn {
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: #e6e6e6;
+        background: #141414;
+        border: 1px solid #444;
+        padding: 5px 10px;
+        cursor: pointer;
+        flex-shrink: 0;
+        min-width: 78px;
+        text-align: center;
+      }
+      .epk-play-btn:hover,
+      .epk-play-btn.is-playing {
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #ffffff;
+        border-color: #bddf63;
+      }
+      .epk-track-meta {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .epk-track-title {
+        font-size: 13px;
+        color: #ffffff;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .epk-track-note {
+        font-size: 11px;
+        color: #7a7a7a;
+      }
+      .epk-track-time {
+        font-size: 11px;
+        color: #888;
+        letter-spacing: 0.06em;
+        flex-shrink: 0;
+      }
+
+      /* 4. Live Video Embed */
+      .epk-video-wrap {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #080808;
+        border: 1px solid #262626;
+      }
+      .epk-video-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+      .epk-video-caption {
+        font-size: 11px;
+        color: #888;
+      }
+      .epk-video-caption a {
+        color: #bddf63;
+        text-decoration: none;
+      }
+      .epk-video-caption a:hover {
+        text-decoration: underline;
+      }
+
+      /* 5. Short Bio */
+      .epk-bio {
+        font-size: 13px;
+        line-height: 1.75;
+        color: #d4d4d4;
+        max-width: 68ch;
+      }
+
+      /* 6. Proof Points */
+      .epk-proof-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .epk-proof-item {
+        display: flex;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid #1a1a1a;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .epk-proof-num {
+        color: #bddf63;
+        flex-shrink: 0;
+        font-size: 12px;
+      }
+      .epk-proof-title {
+        color: #ffffff;
+      }
+      .epk-proof-desc {
+        color: #999999;
+      }
+
+      /* 7. Photos */
+      .epk-photos {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .epk-photo-link {
+        display: block;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border: 1px solid #262626;
+        background: #080808;
+      }
+      .epk-photo-link img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: brightness(0.92);
+        transition: filter 0.15s;
+      }
+      .epk-photo-link:hover img {
+        filter: brightness(1.06);
+      }
+
+      /* Lightbox for Photos */
+      .epk-lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0, 0, 0, 0.94);
+        align-items: center;
+        justify-content: center;
+      }
+      .epk-lightbox:target {
+        display: flex;
+      }
+      .epk-lb-img {
+        max-width: 90vw;
+        max-height: 88vh;
+        object-fit: contain;
+        border: 1px solid #333;
+      }
+      .epk-lb-close {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        color: #888;
+        font-size: 22px;
+        text-decoration: none;
+        padding: 6px 10px;
+      }
+      .epk-lb-close:hover {
+        color: #fff;
+      }
+
+      /* 8. Booking Info */
+      .epk-booking-grid {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border: 1px solid #262626;
+        background: #080808;
+        padding: 14px;
+        box-sizing: border-box;
+      }
+      .epk-booking-row {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #181818;
+      }
+      .epk-booking-row:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+      .epk-booking-key {
+        color: #888;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        padding-top: 2px;
+      }
+      .epk-booking-val {
+        color: #e6e6e6;
+      }
+      .epk-contact-email {
+        color: #bddf63;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(189, 223, 99, 0.4);
+      }
+      .epk-contact-email:hover {
+        background: #bddf63;
+        color: #000;
+      }
+
+      /* 9. Links */
+      .epk-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .epk-links a {
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: #e6e6e6;
+        text-decoration: none;
+        background: #0e0e0e;
+        border: 1px solid #383838;
+        padding: 4px 10px;
+        display: inline-block;
+      }
+      .epk-links a:hover {
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #fff;
+        border-color: #5c6929;
+      }
+      .epk-links a.is-placeholder {
+        color: #777;
+        border-style: dashed;
+      }
+
+      @media (max-width: 600px) {
+        .epk-photos {
+          grid-template-columns: 1fr;
+        }
+        .epk-booking-row {
+          grid-template-columns: 1fr;
+          gap: 3px;
+        }
+        .epk-track {
+          flex-wrap: wrap;
+        }
+      }
+
+      /* –– Active menubar item ––––––––––––––––––––– */
+      .menubar-item.menu-open {
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #fff;
+        border: 1px solid #000080;
+      }
+
+      /* –– Dropdown Menus ––––––––––––––––––––– */
+      .dropdown-menu {
+        display: none;
+        position: fixed;
+        width: max-content;
+        max-width: calc(100vw - 16px);
+        background: #FCFAF0;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #808080;
+        border-bottom: 2px solid #808080;
+        box-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+        z-index: 1000;
+        padding: 3px 0;
+        font-weight: normal;
+      }
+      .dropdown-menu.open {
+        display: block;
+      }
+      .dropdown-item {
+        padding: 4px 16px 4px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        color: #000;
+        white-space: normal;
+        gap: 24px;
+        user-select: none;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        font-weight: normal;
+      }
+      .dropdown-item:hover {
+        background: linear-gradient(to bottom, #bddf63, #5c6929);
+        color: #fff;
+      }
+      .dropdown-item:hover .dropdown-shortcut {
+        color: rgba(255,255,255,0.75);
+      }
+      .dropdown-item.disabled {
+        color: #aaa;
+        cursor: default;
+      }
+      .dropdown-item.disabled:hover {
+        background: none;
+        color: #aaa;
+      }
+      .dropdown-shortcut {
+        color: #888;
+        font-size: 11px;
+        margin-left: auto;
+      }
+      .dropdown-divider {
+        margin: 3px 0;
+        border: none;
+        border-top: 1px solid #aaa;
+        border-bottom: 1px solid #fff;
+      }
+
+      /* –– About Modal ––––––––––––––––––––– */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-window {
+        background: #FCFAF0;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #808080;
+        border-bottom: 2px solid #808080;
+        box-shadow: 2px 2px 0 #000;
+        width: min(480px, calc(100vw - 32px));
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 13px;
+      }
+      .modal-titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(to right, #000080, #1084d7);
+        color: #fff;
+        padding: 3px 4px;
+        font-size: 12px;
+        font-weight: bold;
+        user-select: none;
+        cursor: default;
+      }
+      .modal-titlebar-text {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .modal-close-btn {
+        width: 16px;
+        height: 14px;
+        background: linear-gradient(to bottom, #dfdfdf, #c0c0c0);
+        border-top: 1px solid #fff;
+        border-left: 1px solid #fff;
+        border-right: 1px solid #808080;
+        border-bottom: 1px solid #808080;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: #000;
+        cursor: pointer;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        line-height: 1;
+      }
+      .modal-close-btn:active {
+        border-top: 1px solid #808080;
+        border-left: 1px solid #808080;
+        border-right: 1px solid #fff;
+        border-bottom: 1px solid #fff;
+      }
+      .modal-body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .modal-top-row {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .modal-img-box {
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        width: 140px;
+        height: 110px;
+        flex-shrink: 0;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .modal-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .modal-app-icon {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+      }
+      .modal-app-name {
+        font-size: 14px;
+        font-weight: bold;
+        color: #000;
+        margin-top: 4px;
+      }
+      .modal-divider {
+        border: none;
+        border-top: 1px solid #808080;
+        border-bottom: 1px solid #fff;
+      }
+      .modal-details {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 12px;
+        color: #000;
+      }
+      .modal-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .modal-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #000;
+      }
+      .modal-bar-label {
+        width: 110px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .modal-bar-label img {
+        width: 14px;
+        height: 14px;
+        object-fit: contain;
+      }
+      .modal-bar-track {
+        flex: 1;
+        height: 12px;
+        background: #fff;
+        border-top: 1px solid #808080;
+        border-left: 1px solid #808080;
+        border-right: 1px solid #fff;
+        border-bottom: 1px solid #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .modal-bar-fill {
+        position: absolute;
+        top: 0; left: 0; bottom: 0;
+        background: #000080;
+      }
+      .modal-ok-row {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .modal-ok-btn {
+        padding: 3px 20px;
+        background: linear-gradient(to bottom, #dfdfdf, #c0c0c0);
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #808080;
+        border-bottom: 2px solid #808080;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        color: #000;
+        cursor: pointer;
+      }
+      .modal-ok-btn:active {
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+      }
+
+      /* –– Toast ––––––––––––––––––––– */
+      .toast-msg {
+        position: fixed;
+        bottom: 64px;
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+        background: #0a0a0a;
+        color: #bddf63;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        font-size: 12px;
+        padding: 6px 14px;
+        border: 1px solid #bddf63;
+        box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        opacity: 0;
+        transition: opacity 0.18s, transform 0.18s;
+        pointer-events: none;
+        z-index: 9999;
+        white-space: nowrap;
+      }
+      .toast-msg.visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* –– Dark Mode ––––––––––––––––––––– */
+      body.dark-mode {
+        filter: invert(1) hue-rotate(180deg);
+      }
+      body.dark-mode img,
+      body.dark-mode video,
+      body.dark-mode iframe {
+        filter: invert(1) hue-rotate(180deg);
+      }
+
+      /* –– Glitch ––––––––––––––––––––– */
+      @keyframes glitch-anim {
+        0%   { transform: skewX(0deg);             filter: none; }
+        8%   { transform: skewX(-3deg) translateX(4px);  filter: hue-rotate(90deg) brightness(1.4); }
+        16%  { transform: skewX(3deg) translateX(-4px);  filter: hue-rotate(200deg); }
+        24%  { transform: skewX(-2deg) translateX(3px);  filter: hue-rotate(300deg) saturate(2); }
+        32%  { transform: skewX(2deg) translateX(-2px);  filter: hue-rotate(0deg); }
+        40%  { transform: skewX(0deg) translateX(2px);   filter: none; }
+        50%  { transform: skewX(-3deg);            filter: hue-rotate(120deg); }
+        60%  { transform: skewX(1deg) translateX(3px);   filter: brightness(0.6); }
+        70%  { transform: skewX(0deg);             filter: none; }
+        80%  { transform: translateX(3px);         filter: hue-rotate(240deg); }
+        90%  { transform: translateX(-3px);        filter: none; }
+        100% { transform: translate(0);            filter: none; }
+      }
+      body.glitching {
+        animation: glitch-anim 0.75s steps(1) forwards;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="homeheader">
+      <div class="menubar">
+        <a class="menubar-title" href="index.html" title="Back to home">
+          <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="earth-icon" />
+          <span>cybersolar.earth</span>
+        </a>
+        <div class="menubar-items">
+
+          <div class="menubar-item" data-menu="file">File
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="arena">Open Are.na <span class="dropdown-shortcut">↗</span></div>
+              <div class="dropdown-item" data-action="borice">Open borice.exposed <span class="dropdown-shortcut">↗</span></div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="viewpalette">View Palette</div>
+              <div class="dropdown-item" data-action="alias">Make Alias... <span class="dropdown-shortcut">⌘M</span></div>
+              <div class="dropdown-item" data-action="print">Print Desktop... <span class="dropdown-shortcut">⌘P</span></div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="edit">Edit
+            <div class="dropdown-menu">
+              <div class="dropdown-item disabled">Undo <span class="dropdown-shortcut">⌘Z</span></div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="wallpaper">Change Wallpaper</div>
+              <div class="dropdown-item" data-action="invert">Invert Colors</div>
+              <div class="dropdown-item" data-action="glitch">Glitch Screen <span class="dropdown-shortcut">⌘G</span></div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="view">View
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="darkmode" id="darkmode-item"><span id="darkmode-label">Dark Mode</span><span class="dropdown-shortcut">⌘D</span></div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="zoomin">Zoom In <span class="dropdown-shortcut">⌘+</span></div>
+              <div class="dropdown-item" data-action="zoomout">Zoom Out <span class="dropdown-shortcut">⌘−</span></div>
+              <div class="dropdown-item" data-action="fullscreen">Full Screen <span class="dropdown-shortcut">⌘F</span></div>
+            </div>
+          </div>
+
+          <div class="menubar-item" data-menu="help">Help
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-action="about">About cybersolar.earth</div>
+              <div class="dropdown-item" data-action="whatisthis">What is CyberSolar?</div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" data-action="viewsource">View Source... <span class="dropdown-shortcut">↗</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <main class="epk-content">
+      <!-- 1. Header Image -->
+      <section class="epk-section epk-hero">
+        <img src="assets/img/film/000009.JPG" alt="stoic da poet at a Commodore PET 2001 computer" />
+      </section>
+
+      <!-- 2. Left-aligned top-level info -->
+      <section class="epk-section epk-header-info">
+        <h1 class="epk-name">stoic da poet</h1>
+        <p class="epk-tagline">solarpunk rapper & drum n' bass producer // Boston, MA</p>
+      </section>
+
+      <!-- 3. Listen section -->
+      <section class="epk-section" aria-label="Listen">
+        <h2 class="epk-section-label">01 // Listen</h2>
+        <div class="epk-track-list">
+          <div class="epk-track">
+            <div class="epk-track-left">
+              <button type="button" class="epk-play-btn" data-audio="track-1">▶ play</button>
+              <div class="epk-track-meta">
+                <span class="epk-track-title">cyber nutrients</span>
+                <span class="epk-track-note">jazzy drum n' bass at 144bpm</span>
+              </div>
+            </div>
+            <span class="epk-track-time" data-time="track-1">0:00 / --:--</span>
+            <audio id="track-1" preload="metadata" src="assets/music/cyber%20nutrients%20(cybernutrients_Mastered).wav"></audio>
+          </div>
+
+          <div class="epk-track">
+            <div class="epk-track-left">
+              <button type="button" class="epk-play-btn" data-audio="track-2">▶ play</button>
+              <div class="epk-track-meta">
+                <span class="epk-track-title">sea salt</span>
+                <span class="epk-track-note">climate rap over jazz drags and jungle breaks</span>
+              </div>
+            </div>
+            <span class="epk-track-time" data-time="track-2">0:00 / --:--</span>
+            <audio id="track-2" preload="metadata" src="assets/music/reverebeach%28whatitbe%29_stoicdapoet.wav"></audio>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Live section -->
+      <section class="epk-section" aria-label="Live">
+        <h2 class="epk-section-label">02 // Live</h2>
+        <div class="epk-video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/Hitr0mehQ5U"
+            title="Live Performance — stoic da poet"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="epk-video-caption">
+          [Live set clip placeholder caption] — <a href="https://www.youtube.com/watch?v=Hitr0mehQ5U" target="_blank" rel="noopener">watch on youtube ↗</a>
+        </p>
+      </section>
+
+      <!-- 5. Short Bio -->
+      <section class="epk-section" aria-label="Bio">
+        <h2 class="epk-section-label">03 // Bio</h2>
+        <p class="epk-bio">
+          [Sentence 1 placeholder: Introduce stoic da poet and the CyberSolar; Grass is Greener project, grounding your sound in eco-centric drum &amp; bass, hip-hop, and poetic tech.]
+          [Sentence 2 placeholder: Describe the sonic palette—sculpted synth basslines, chopped jazz/ambient textures, and uptempo breakbeats paired with live bars.]
+          [Sentence 3 placeholder: Highlight the live show experience, blending DJ/hardware performance with audience engagement and minimal stage footprint.]
+          [Sentence 4 placeholder: Close with current momentum, recent singles, or community-built web and IRL events.]
+        </p>
+      </section>
+
+      <!-- 6. Proof Points -->
+      <section class="epk-section" aria-label="Proof Points">
+        <h2 class="epk-section-label">04 // Proof Points</h2>
+        <ul class="epk-proof-list">
+          <li class="epk-proof-item">
+            <span class="epk-proof-num">[01]</span>
+            <div>
+              <span class="epk-proof-title">[Event / Show / Release Title 1]</span>
+              <span class="epk-proof-desc"> — [One-line description placeholder: venue/city, crowd/highlight, or release milestone.]</span>
+            </div>
+          </li>
+          <li class="epk-proof-item">
+            <span class="epk-proof-num">[02]</span>
+            <div>
+              <span class="epk-proof-title">[Event / Show / Release Title 2]</span>
+              <span class="epk-proof-desc"> — [One-line description placeholder: venue/city, crowd/highlight, or release milestone.]</span>
+            </div>
+          </li>
+          <li class="epk-proof-item">
+            <span class="epk-proof-num">[03]</span>
+            <div>
+              <span class="epk-proof-title">[Event / Show / Release Title 3]</span>
+              <span class="epk-proof-desc"> — [One-line description placeholder: venue/city, crowd/highlight, or release milestone.]</span>
+            </div>
+          </li>
+          <li class="epk-proof-item">
+            <span class="epk-proof-num">[04]</span>
+            <div>
+              <span class="epk-proof-title">[Event / Show / Release Title 4]</span>
+              <span class="epk-proof-desc"> — [One-line description placeholder: venue/city, crowd/highlight, or release milestone.]</span>
+            </div>
+          </li>
+          <li class="epk-proof-item">
+            <span class="epk-proof-num">[05]</span>
+            <div>
+              <span class="epk-proof-title">[Event / Show / Release Title 5]</span>
+              <span class="epk-proof-desc"> — [One-line description placeholder: venue/city, crowd/highlight, or release milestone.]</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. Photos -->
+      <section class="epk-section" aria-label="Photos">
+        <h2 class="epk-section-label">05 // Photos</h2>
+        <div class="epk-photos">
+          <a class="epk-photo-link" href="#epk-photo-10"><img src="assets/img/film/000010.JPG" alt="Film photo 000010" loading="lazy" /></a>
+          <a class="epk-photo-link" href="#epk-photo-14"><img src="assets/img/film/000014.JPG" alt="Film photo 000014" loading="lazy" /></a>
+          <a class="epk-photo-link" href="#epk-photo-15"><img src="assets/img/film/000015.JPG" alt="Film photo 000015" loading="lazy" /></a>
+        </div>
+      </section>
+
+      <!-- 8. Booking Info -->
+      <section class="epk-section" aria-label="Booking">
+        <h2 class="epk-section-label">06 // Booking</h2>
+        <div class="epk-booking-grid">
+          <div class="epk-booking-row">
+            <div class="epk-booking-key">Set Length</div>
+            <div class="epk-booking-val">[Placeholder: 25–30 min showcase / 45 min support / 60+ min headline or DJ+MC hybrid]</div>
+          </div>
+          <div class="epk-booking-row">
+            <div class="epk-booking-key">Tech Needs</div>
+            <div class="epk-booking-val">1x vocal mic + standard DJ setup (CDJs / controller or stereo line-in). Self-contained, plug-and-play rig with minimal changeover (&lt;5 min) for tight bills.</div>
+          </div>
+          <div class="epk-booking-row">
+            <div class="epk-booking-key">Location / Travel</div>
+            <div class="epk-booking-val">[Placeholder: Based in Boston, MA — available across New England / Northeast corridor and open to regional &amp; fly dates]</div>
+          </div>
+          <div class="epk-booking-row">
+            <div class="epk-booking-key">Contact</div>
+            <div class="epk-booking-val"><a class="epk-contact-email" href="mailto:stoic.da.mc@gmail.com">stoic.da.mc@gmail.com</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Links -->
+      <section class="epk-section" aria-label="Links">
+        <h2 class="epk-section-label">07 // Links</h2>
+        <ul class="epk-links">
+          <li><a href="https://open.spotify.com/artist/5IXHcQG5Sw0xYlRWuWEkL9?si=J2-OdUf2Q_Olk7usARwohg" target="_blank" rel="noopener">spotify ↗</a></li>
+          <li><a href="https://music.apple.com/us/artist/stoic-da-poet/1608739744" target="_blank" rel="noopener">apple music ↗</a></li>
+          <li><a href="https://stoicdapoet.bandcamp.com/" target="_blank" rel="noopener">bandcamp ↗</a></li>
+          <li><a href="https://soundcloud.com/stoicdapoet" target="_blank" rel="noopener">soundcloud ↗</a></li>
+          <li><a href="https://www.youtube.com/@stoicdapoet" target="_blank" rel="noopener">youtube ↗</a></li>
+          <li><a href="https://www.instagram.com/stoicdapoet/" target="_blank" rel="noopener">instagram ↗</a></li>
+          <li><a class="is-placeholder" href="#epk-placeholder-tiktok" title="Placeholder — add TikTok URL">tiktok [placeholder]</a></li>
+          <li><a class="is-placeholder" href="#epk-placeholder-ra" title="Placeholder — add Resident Advisor URL">resident advisor [placeholder]</a></li>
+          <li><a class="is-placeholder" href="#epk-placeholder-x" title="Placeholder — add X / Twitter URL">x / twitter [placeholder]</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Photo Lightboxes -->
+    <div class="epk-lightbox" id="epk-photo-10">
+      <a class="epk-lb-close" href="#" aria-label="Close">×</a>
+      <img class="epk-lb-img" src="assets/img/film/000010.JPG" alt="Film photo 000010" />
+    </div>
+    <div class="epk-lightbox" id="epk-photo-14">
+      <a class="epk-lb-close" href="#" aria-label="Close">×</a>
+      <img class="epk-lb-img" src="assets/img/film/000014.JPG" alt="Film photo 000014" />
+    </div>
+    <div class="epk-lightbox" id="epk-photo-15">
+      <a class="epk-lb-close" href="#" aria-label="Close">×</a>
+      <img class="epk-lb-img" src="assets/img/film/000015.JPG" alt="Film photo 000015" />
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal-overlay" id="about-modal" role="dialog" aria-modal="true" aria-label="About cybersolar.earth">
+      <div class="modal-window">
+        <div class="modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            About cybersolar.earth
+          </div>
+          <div class="modal-close-btn" id="modal-close" aria-label="Close">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-top-row">
+            <div class="modal-img-box">
+              <img src="assets/img/bkg/turbine_dsk.jpeg" alt="turbine background" />
+            </div>
+            <div class="modal-info">
+              <img class="modal-app-icon" src="assets/img/icons/earth.png" alt="cybersolar icon" />
+              <div class="modal-app-name">cybersolar.earth 1.0</div>
+            </div>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-details">
+            <p>Built by:&nbsp; Bo Rice</p>
+            <p>Sections Live:&nbsp; 3</p>
+            <p>™ &amp; © cybersolar.earth, 2024–2026</p>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-bars">
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/imac_nobkg.png" alt="" /> cyber
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:75%"></div></div>
+            </div>
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/solar2.png" alt="" /> solar
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:60%"></div></div>
+            </div>
+            <div class="modal-bar-row">
+              <div class="modal-bar-label">
+                <img src="assets/img/icons/turbine.jpeg" alt="" /> grass is greener
+              </div>
+              <div class="modal-bar-track"><div class="modal-bar-fill" style="width:45%"></div></div>
+            </div>
+          </div>
+          <div class="modal-ok-row">
+            <button class="modal-ok-btn" id="modal-ok">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-msg" id="toast"></div>
+
+    <!-- Palette Modal -->
+    <div class="modal-overlay" id="palette-modal" role="dialog" aria-modal="true" aria-label="View Palette">
+      <div class="modal-window" style="width: min(600px, calc(100vw - 32px));">
+        <div class="modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            palettes.html
+          </div>
+          <div class="modal-close-btn" id="palette-modal-close" aria-label="Close">✕</div>
+        </div>
+        <div style="padding: 0; line-height: 0;">
+          <iframe
+            src="palettes.html"
+            style="width: 100%; height: 420px; border: none; display: block; background: #fff;"
+            title="Palette"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help / What is CyberSolar Modal -->
+    <div class="modal-overlay" id="help-modal" role="dialog" aria-modal="true" aria-label="What is CyberSolar?">
+      <div class="modal-window">
+        <div class="modal-titlebar">
+          <div class="modal-titlebar-text">
+            <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="" />
+            What is CyberSolar?
+          </div>
+          <div class="modal-close-btn" id="help-modal-close" aria-label="Close">✕</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-details">
+            <p><strong>CyberSolar; Grass is Greener</strong> is a music &amp; web-rooted multi-modal art project.</p>
+            <p>It explores the fringes of climate psychology, poetic tech, stoicism, and subversive community building.</p>
+            <p>Navigate the desktop icons to enter each channel. The site evolves daily.</p>
+          </div>
+          <hr class="modal-divider" />
+          <div class="modal-details" style="font-size:11px; color:#666;">
+            <p>File &nbsp;→&nbsp; social portals &amp; page export</p>
+            <p>Edit &nbsp;→&nbsp; mutate the canvas</p>
+            <p>View &nbsp;→&nbsp; alter perception</p>
+            <p>Help &nbsp;→&nbsp; you are here</p>
+          </div>
+          <div class="modal-ok-row">
+            <button class="modal-ok-btn" id="help-modal-ok">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // –– Minimalist EPK Audio Players ––
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '--:--';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + String(s).padStart(2, '0');
+      }
+
+      const playButtons = document.querySelectorAll('.epk-play-btn[data-audio]');
+      playButtons.forEach(btn => {
+        const audioId = btn.dataset.audio;
+        const audio = document.getElementById(audioId);
+        const timeEl = document.querySelector(`.epk-track-time[data-time="${audioId}"]`);
+        if (!audio) return;
+
+        function syncTime() {
+          if (!timeEl) return;
+          timeEl.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+        }
+
+        audio.addEventListener('loadedmetadata', syncTime);
+        audio.addEventListener('timeupdate', syncTime);
+        audio.addEventListener('ended', () => {
+          btn.textContent = '▶ play';
+          btn.classList.remove('is-playing');
+          syncTime();
+        });
+
+        btn.addEventListener('click', () => {
+          if (audio.paused) {
+            document.querySelectorAll('audio').forEach(other => {
+              if (other !== audio && !other.paused) {
+                other.pause();
+                const otherBtn = document.querySelector(`.epk-play-btn[data-audio="${other.id}"]`);
+                if (otherBtn) {
+                  otherBtn.textContent = '▶ play';
+                  otherBtn.classList.remove('is-playing');
+                }
+              }
+            });
+            audio.play().then(() => {
+              btn.textContent = '❚❚ pause';
+              btn.classList.add('is-playing');
+              if (window.csTrackEvent) window.csTrackEvent('epk_audio_play', { track: audioId });
+            }).catch(() => {
+              showToast('Audio unavailable');
+            });
+          } else {
+            audio.pause();
+            btn.textContent = '▶ play';
+            btn.classList.remove('is-playing');
+          }
+        });
+      });
+
+      // –– Dropdown Menu Logic ––
+      const menuTriggers = document.querySelectorAll('.menubar-item[data-menu]');
+      let openMenu = null;
+
+      function openModal() { document.getElementById('about-modal').classList.add('open'); }
+      function closeModal() { document.getElementById('about-modal').classList.remove('open'); }
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-ok').addEventListener('click', closeModal);
+      document.getElementById('about-modal').addEventListener('click', function(e) {
+        if (e.target === document.getElementById('about-modal')) closeModal();
+      });
+
+      function closeAllMenus() {
+        if (openMenu) {
+          openMenu.classList.remove('open');
+          openMenu.closest('.menubar-item').classList.remove('menu-open');
+          openMenu = null;
+        }
+      }
+
+      function positionMenu(trigger, menu) {
+        const trigRect = trigger.getBoundingClientRect();
+        const vw = window.innerWidth;
+        menu.style.visibility = 'hidden';
+        menu.style.display = 'block';
+        const menuW = menu.offsetWidth;
+        menu.style.display = '';
+        menu.style.visibility = '';
+
+        let left = trigRect.left;
+        const top = trigRect.bottom + 3;
+        if (left + menuW > vw - 8) left = vw - menuW - 8;
+        if (left < 8) left = 8;
+
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+      }
+
+      menuTriggers.forEach(trigger => {
+        trigger.addEventListener('click', e => {
+          e.stopPropagation();
+          const menu = trigger.querySelector('.dropdown-menu');
+          if (!menu) return;
+          if (openMenu === menu) {
+            closeAllMenus();
+          } else {
+            closeAllMenus();
+            positionMenu(trigger, menu);
+            menu.classList.add('open');
+            trigger.classList.add('menu-open');
+            openMenu = menu;
+          }
+        });
+      });
+
+      document.addEventListener('click', closeAllMenus);
+
+      document.querySelectorAll('.dropdown-item:not(.disabled)').forEach(item => {
+        item.addEventListener('click', e => {
+          e.stopPropagation();
+          const action = item.dataset.action;
+          closeAllMenus();
+          if (action) handleMenuAction(action);
+        });
+      });
+
+      // –– Toast ––
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('visible');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('visible'), 2500);
+      }
+
+      // –– State ––
+      const wallpapers = [
+        '',
+        'radial-gradient(ellipse at center, #1c3a1c 0%, #0a1205 100%)',
+        'radial-gradient(ellipse at center, #1a0a3a 0%, #08050f 100%)',
+        'radial-gradient(ellipse at center, #3a2510 0%, #150d05 100%)',
+        'radial-gradient(ellipse at center, #0a1a3a 0%, #03060f 100%)',
+      ];
+      const wallpaperNames = ['Default', 'Greenfield', 'Ultraviolet', 'Desert', 'Deep Sea'];
+      let wallpaperIdx = 0;
+      let isInverted = false;
+      let isDark = false;
+      let zoomLevel = 1;
+
+      function handleMenuAction(action) {
+        switch (action) {
+          case 'arena':
+            window.open('https://www.are.na', '_blank', 'noopener');
+            break;
+          case 'borice':
+            window.open('http://borice.exposed', '_blank', 'noopener');
+            break;
+          case 'alias':
+            navigator.clipboard.writeText(window.location.href)
+              .then(() => showToast('Alias created — URL copied ✓'))
+              .catch(() => showToast('Could not access clipboard'));
+            break;
+          case 'print':
+            window.print();
+            break;
+          case 'wallpaper':
+            wallpaperIdx = (wallpaperIdx + 1) % wallpapers.length;
+            document.body.style.background = wallpapers[wallpaperIdx];
+            showToast('Wallpaper: ' + wallpaperNames[wallpaperIdx]);
+            break;
+          case 'invert':
+            isInverted = !isInverted;
+            document.body.style.filter = isInverted ? 'invert(1)' : '';
+            showToast(isInverted ? 'Colors inverted' : 'Colors restored');
+            break;
+          case 'glitch':
+            document.body.classList.remove('glitching');
+            void document.body.offsetWidth;
+            document.body.classList.add('glitching');
+            setTimeout(() => document.body.classList.remove('glitching'), 800);
+            break;
+          case 'darkmode':
+            isDark = !isDark;
+            document.body.classList.toggle('dark-mode', isDark);
+            document.getElementById('darkmode-label').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            showToast(isDark ? 'Dark mode on' : 'Light mode on');
+            break;
+          case 'zoomin':
+            zoomLevel = Math.min(+(zoomLevel + 0.15).toFixed(2), 2);
+            document.body.style.zoom = zoomLevel;
+            showToast('Zoom: ' + Math.round(zoomLevel * 100) + '%');
+            break;
+          case 'zoomout':
+            zoomLevel = Math.max(+(zoomLevel - 0.15).toFixed(2), 0.5);
+            document.body.style.zoom = zoomLevel;
+            showToast('Zoom: ' + Math.round(zoomLevel * 100) + '%');
+            break;
+          case 'fullscreen':
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen()
+                .catch(() => showToast('Fullscreen not available'));
+            } else {
+              document.exitFullscreen();
+            }
+            break;
+          case 'viewpalette':
+            document.getElementById('palette-modal').classList.add('open');
+            break;
+          case 'about':
+            openModal();
+            break;
+          case 'whatisthis':
+            document.getElementById('help-modal').classList.add('open');
+            break;
+          case 'viewsource':
+            window.open('view-source:' + window.location.href, '_blank', 'noopener');
+            break;
+        }
+      }
+
+      // –– Palette Modal ––
+      const paletteModal = document.getElementById('palette-modal');
+      document.getElementById('palette-modal-close').addEventListener('click', () => paletteModal.classList.remove('open'));
+      paletteModal.addEventListener('click', e => { if (e.target === paletteModal) paletteModal.classList.remove('open'); });
+
+      // –– Help Modal ––
+      const helpModal = document.getElementById('help-modal');
+      document.getElementById('help-modal-close').addEventListener('click', () => helpModal.classList.remove('open'));
+      document.getElementById('help-modal-ok').addEventListener('click', () => helpModal.classList.remove('open'));
+      helpModal.addEventListener('click', e => { if (e.target === helpModal) helpModal.classList.remove('open'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') helpModal.classList.remove('open'); });
+    </script>
+  </body>
+</html>

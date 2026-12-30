@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bb01 — cybersolar.earth</title>
+    <link rel="stylesheet" href="assets/stylez/stylez.css" />
+    <link rel="stylesheet" href="assets/stylez/cyberstylez.css" />
+    <link href="./out.css" rel="stylesheet">
+    <link rel="icon" href="assets/img/icons/turbine.jpeg" type="image/x-icon" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VE6JTYYWV0"></script>
+    <script src="assets/js/analytics.js"></script>
+    <script src="assets/js/bb01-llm.js"></script>
+    <style>
+      /* –– Battery: how loaded the on-device model is (see bb01-llm.js) ––––––––––––––––––––– */
+      .battery {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 8px;
+        border: 0;
+        background: none;
+        color: #000;
+        font: inherit;
+        cursor: pointer;
+      }
+      .battery:disabled {
+        cursor: default;
+      }
+      .battery:focus-visible {
+        outline: 1px dotted #000;
+      }
+      .battery-cell {
+        position: relative;
+        width: 34px;
+        height: 15px;
+        margin-right: 3px;
+        border: 2px solid #4a4a4a;
+        background: #ececec;
+      }
+      .battery-cell::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        right: -5px;
+        width: 3px;
+        height: 7px;
+        background: #4a4a4a;
+      }
+      .battery-fill {
+        display: block;
+        width: calc(var(--charge, 0) * 100%);
+        height: 100%;
+        background: #4a4a4a;
+        transition: width 0.4s steps(6);
+      }
+      .battery[data-state="error"] .battery-cell {
+        border-color: #8a8a8a;
+        background: repeating-linear-gradient(135deg, #8a8a8a 0 2px, #e4e4e4 2px 5px);
+      }
+      .battery[data-state="error"] .battery-cell::after {
+        background: #8a8a8a;
+      }
+
+      /* –– Page never scrolls; only .pano does, and only sideways (same as digibang) ––––––––––––––––––––– */
+      html,
+      body {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        background: #04060f;
+      }
+      body::before {
+        content: none;
+      }
+      .homeheader {
+        flex: none;
+      }
+      .field {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        overflow: hidden;
+        color: #fff;
+        font-size: 20px;
+        line-height: 1.25;
+      }
+      .pano {
+        height: 100%;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        overscroll-behavior: none;
+        touch-action: pan-x;
+        background: #04060f;
+      }
+      .pano:focus {
+        outline: none;
+      }
+      .pano::-webkit-scrollbar {
+        height: 16px;
+      }
+      .pano::-webkit-scrollbar-track {
+        background: #e4e4e4;
+      }
+      .pano::-webkit-scrollbar-thumb {
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+      }
+
+      /* --icon, --sprite and the other sizes are set from the field's size in measure() */
+      .world {
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* –– The ground: one band per section, black-blue to blue-white (SECTIONS in the script) ––––––––––––––––––––– */
+      .section {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background-color: var(--bg);
+        background-size: 8px 8px;
+      }
+
+      /* –– Scenery between the gates. Flat pieces get no movement class, so they never animate ––––––––––––––––––––– */
+      .scenery {
+        position: absolute;
+        translate: -50% -50%;
+        height: auto;
+        pointer-events: none;
+        animation: 2s ease-in-out infinite alternate;
+      }
+      .scenery[src$="win98_links.png"],
+      .bag img[src$="win98_links.png"] {
+        image-rendering: pixelated; /* it's only 32px wide */
+      }
+      .scenery.float { animation-name: scenery-float; }
+      .scenery.sway { animation-name: scenery-sway; }
+      .scenery.drift { animation-name: scenery-drift; }
+      .scenery.hop {
+        animation-name: scenery-hop;
+        animation-timing-function: steps(2, jump-none);
+      }
+      @keyframes scenery-float {
+        from { transform: translateY(-4px); }
+        to   { transform: translateY(4px); }
+      }
+      @keyframes scenery-sway {
+        from { transform: rotate(-7deg); }
+        to   { transform: rotate(7deg); }
+      }
+      @keyframes scenery-drift {
+        from { transform: translateX(-9px); }
+        to   { transform: translateX(9px); }
+      }
+      @keyframes scenery-hop {
+        to { transform: translateY(-5px); }
+      }
+
+      .howto {
+        position: absolute;
+        top: 28px;
+        left: 32px;
+        width: 330px;
+        max-width: calc(100vw - 64px);
+      }
+      .howto-touch { display: none; }
+      @media (hover: none) {
+        .howto-keys { display: none; }
+        .howto-touch { display: inline; }
+      }
+      .key {
+        display: inline-block;
+        min-width: 24px;
+        padding: 0 5px;
+        text-align: center;
+        font: inherit;
+        color: #000;
+        background: linear-gradient(to bottom, #dfdfdf, #c0c0c0);
+        border: 2px solid;
+        border-color: #fff #808080 #808080 #fff;
+      }
+
+      /* –– The character ––––––––––––––––––––– */
+      .player {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 6; /* over the website window and the dark */
+        width: var(--sprite);
+        height: var(--sprite);
+        pointer-events: none;
+        will-change: transform;
+      }
+      .player-step img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .player.faces-left .player-step img {
+        transform: scaleX(-1);
+      }
+      .player.walking .player-step {
+        animation: step 0.2s steps(2, jump-none) infinite alternate;
+      }
+      @keyframes step {
+        from { transform: translateY(0) rotate(-4deg); }
+        to   { transform: translateY(-5px) rotate(4deg); }
+      }
+
+      /* –– Tuner gates ––––––––––––––––––––– */
+      .gate {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 0;
+      }
+      /* two lengths of beam, above and below the icon. White and navy dashes, so it shows on any section */
+      .gate-beam {
+        position: absolute;
+        top: 0;
+        left: -2px;
+        width: 4px;
+        height: calc(var(--fy) - var(--icon) / 2 - 8px);
+        background: repeating-linear-gradient(to bottom, #fff 0 8px, #05081a 8px 16px);
+        transition: opacity 0.6s steps(6);
+      }
+      .gate-beam + .gate-beam {
+        top: calc(var(--fy) + var(--icon) / 2 + 8px);
+        bottom: 0;
+        height: auto;
+      }
+      .gate.bumped .gate-beam {
+        transform: scaleX(2.5);
+      }
+      .gate.tuned .gate-beam {
+        opacity: 0;
+      }
+      .gate-body {
+        position: absolute;
+        top: var(--fy);
+        width: var(--icon);
+        height: var(--icon);
+        transform: translate(-50%, -50%);
+      }
+      .gate-icon {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      .gate-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .gate-icon:hover img,
+      .gate.near .gate-icon img,
+      .gate.open .gate-icon img {
+        filter: brightness(1.08) drop-shadow(0 0 2px var(--ink)) drop-shadow(0 0 9px #bddf63);
+      }
+      .gate-icon:focus-visible,
+      .site:focus-visible {
+        outline: 2px dotted var(--ink);
+      }
+      .gate.tuned .gate-icon {
+        cursor: default;
+      }
+      .gate.tuned .gate-icon img {
+        filter: none;
+        opacity: 0.45;
+      }
+      .gate-prompt {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 4px 8px;
+        background: #05081a;
+        color: #fff;
+        white-space: nowrap;
+        visibility: hidden;
+      }
+      .gate.near:not(.open) .gate-prompt {
+        visibility: visible;
+      }
+
+      /* –– The panel that opens to the right of a gate's icon ––––––––––––––––––––– */
+      .gate-choice {
+        position: absolute;
+        z-index: 3;
+        top: 50%;
+        left: calc(100% + 20px);
+        width: var(--choice);
+        transform: translateY(-50%);
+        background: var(--bg);
+        color: var(--ink);
+        text-align: center;
+      }
+      .gate-choice[hidden] {
+        display: none;
+      }
+      .gate-picks {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 10px 4px 0;
+      }
+      .gate-pick {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        max-width: 96px;
+      }
+      .swatch,
+      .clip {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px #05081a;
+        cursor: pointer;
+      }
+      .swatch:hover,
+      .clip:hover {
+        filter: brightness(1.12);
+      }
+      .swatch:focus-visible,
+      .clip:focus-visible,
+      .win-btn:focus-visible {
+        outline: 2px dotted var(--ink, #05081a);
+        outline-offset: 5px;
+      }
+      .swatch {
+        background: var(--swatch);
+        transition: opacity 0.5s steps(8);
+      }
+      .swatch:disabled {
+        cursor: default;
+        filter: none;
+      }
+      .swatch.picked {
+        opacity: 0;
+      }
+
+      /* Sound: the color rises from the bottom as the clip plays */
+      .clip {
+        background: #05081a;
+        color: #fff;
+      }
+      .clip-fill {
+        position: absolute;
+        inset: 0;
+        transform: scaleY(0);
+        transform-origin: bottom;
+      }
+      .clip svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .clip .pause,
+      .clip.playing .play { display: none; }
+      .clip.playing .pause { display: inline; }
+
+      /* Windows-style button, for confirming a pick */
+      .win-btn {
+        padding: 3px 10px;
+        border: 2px solid;
+        border-color: #fff #808080 #808080 #fff;
+        background: #c0c0c0;
+        color: #000;
+        font: inherit;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .win-btn:active {
+        border-color: #808080 #fff #fff #808080;
+      }
+      .win-btn .key {
+        margin-left: 6px;
+      }
+      .gate-confirm {
+        margin: 14px 0 8px;
+      }
+      .gate-confirm[disabled] {
+        visibility: hidden;
+      }
+
+      /* –– Rooms: the stretch past a gate that you walk around in ––––––––––––––––––––– */
+      .gate.entered .gate-beam {
+        opacity: 0;
+      }
+      .gate.entered .gate-icon {
+        cursor: default;
+      }
+      .gate.entered .gate-icon img {
+        opacity: 0.45;
+      }
+      .gate-end {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(var(--room) - 2px);
+        width: 4px;
+        background: repeating-linear-gradient(to bottom, #fff 0 8px, #05081a 8px 16px);
+        visibility: hidden;
+      }
+      .gate.entered .gate-end {
+        visibility: visible;
+      }
+
+      /* Websites: two live miniatures; walking onto one opens it */
+      .site {
+        position: absolute;
+        z-index: 5; /* over the open window, so the other one can still be reached */
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* names can be wider than the picture */
+        width: var(--site);
+        translate: -50% -50%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        line-height: 1.1;
+        cursor: pointer;
+      }
+      .site-frame {
+        flex: none;
+        width: var(--site);
+        height: var(--site);
+        overflow: hidden;
+        background: #c0c0c0;
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px #05081a;
+      }
+      .site-frame iframe {
+        width: 900px;
+        height: 900px;
+        border: 0;
+        transform: scale(calc(var(--site-n) / 900));
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+      .site-name {
+        margin-top: 8px;
+        padding: 1px 6px;
+        background: #05081a;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .site.showing,
+      .gate.tuned .site {
+        visibility: hidden;
+      }
+      .site-window {
+        position: absolute;
+        z-index: 4;
+        top: 11%;
+        left: 12.5%;
+        display: flex;
+        flex-direction: column;
+        width: 75%;
+        height: 75%;
+        box-sizing: border-box;
+        border: 2px solid;
+        border-color: #fff #404040 #404040 #fff;
+        padding: 2px;
+        background: #c0c0c0;
+        color: #000;
+        transform-origin: 0 0;
+      }
+      .site-window[hidden] {
+        display: none;
+      }
+      .site-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px;
+        background: linear-gradient(to right, #0a1433, #2c7fa8);
+        color: #fff;
+      }
+      .site-bar p {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        padding-left: 4px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .site-view {
+        flex: 1;
+        min-height: 0;
+        background: #fff;
+      }
+      .site-view iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* Moral choice: everything but the character, the gate and the question goes black */
+      .void {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        background: #000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.9s;
+      }
+      .field.dark .void {
+        opacity: 1;
+      }
+      .gate.in-void {
+        z-index: 5;
+      }
+      .question {
+        position: absolute;
+        width: max-content;
+        transform: translateY(-50%);
+        color: #ffe14a;
+        font-size: 36px;
+        line-height: 1.1;
+        animation: question-in 0.5s 0.5s both;
+      }
+      .question[hidden] {
+        display: none;
+      }
+      @keyframes question-in {
+        from { opacity: 0; }
+      }
+      .question button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 6px;
+        border: 0;
+        outline: none; /* the arrow marks the focused one */
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .question button::before {
+        content: "";
+        width: 12px;
+        height: 20px;
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+        visibility: hidden;
+      }
+      .question button.on::before {
+        visibility: visible;
+      }
+      .question .key {
+        font-size: 18px;
+        visibility: hidden;
+      }
+      .question button.on .key {
+        visibility: visible;
+      }
+      .stars {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 3px;
+        opacity: 0;
+        transition: opacity 1.2s;
+      }
+      .gate.entered .stars {
+        opacity: 1;
+      }
+
+      /* Puck and goals */
+      .puck {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        width: var(--puck);
+        height: var(--puck);
+      }
+      .puck.scored {
+        transition: transform 0.3s ease-out;
+      }
+      /* a net, open on the left. Sized to match MOUTH and goalY in the script */
+      .goal {
+        position: absolute;
+        left: var(--room);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 72px;
+        height: 28%;
+        translate: 0 -50%;
+        border: 6px solid var(--post);
+        border-left: 0;
+        outline: 2px solid #05081a;
+        background:
+          repeating-linear-gradient(45deg, #05081a55 0 2px, transparent 2px 10px),
+          repeating-linear-gradient(-45deg, #05081a55 0 2px, transparent 2px 10px),
+          #ffffffb0;
+      }
+      .goal-top {
+        --post: #8a5a2c;
+        top: 20%;
+      }
+      .goal-bottom {
+        --post: #f4f6fa;
+        top: 80%;
+      }
+      .goal svg {
+        width: 56px;
+        height: 56px;
+      }
+      .goal.hit {
+        animation: goal-hit 0.12s steps(2, jump-none) 6 alternate;
+      }
+      @keyframes goal-hit {
+        to { transform: translateX(6px); }
+      }
+      .goal .rotor {
+        transform-origin: 8px 6px;
+        animation: rotor 5s linear infinite;
+      }
+      @keyframes rotor {
+        to { transform: rotate(360deg); }
+      }
+
+      /* –– Replies: icons stacked just left of the character, each a quarter of its height ––––––––––––––––––––– */
+      .followers {
+        position: absolute;
+        top: 0;
+        right: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+      }
+      .follower {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: calc(var(--sprite) * 0.25);
+        height: calc(var(--sprite) * 0.25);
+        overflow: hidden;
+      }
+      .follower img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      /* these two sit small in their own image */
+      .follower img[src$="turbine_solo.png"],
+      .follower img[src$="help.png"] {
+        transform: scale(1.6);
+      }
+      /* still waiting for the reply */
+      .follower.waiting::before {
+        content: "";
+        width: 14px;
+        height: 6px;
+        background: radial-gradient(circle, #fff 0 1.5px, #05081a 1.6px 2.6px, transparent 2.7px) 0 0 / 6px 6px;
+        animation: waiting 0.5s steps(2, jump-none) infinite alternate;
+      }
+      @keyframes waiting {
+        to { opacity: 0.3; }
+      }
+
+      /* –– Collected scenery, piled up bottom left ––––––––––––––––––––– */
+      .bag {
+        position: absolute;
+        z-index: 3;
+        left: 16px;
+        bottom: 32px; /* clears the scrollbar */
+        pointer-events: none;
+      }
+      .bag img {
+        position: absolute;
+        bottom: 0;
+        max-width: none;
+        object-fit: contain;
+        transition: left 0.3s;
+        /* white sticker edge, like the character's, so a pile stays readable */
+        filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+      }
+
+      /* –– The mirror at the end ––––––––––––––––––––– */
+      .mirror {
+        position: absolute;
+        top: 50%;
+        height: calc(var(--icon) * 2.1);
+        width: calc(var(--icon) * 1.4);
+        transform: translate(-50%, -50%);
+      }
+
+      /* –– Summary: a handheld RPG menu ––––––––––––––––––––– */
+      .gba {
+        margin: auto;
+        padding: 0;
+        border: 0;
+        max-width: none;
+        max-height: none;
+        background: none;
+        color: #303048;
+        font-family: 'windowsregular', "Courier New", Courier, monospace;
+        /* 960 x 640 is exactly four times a Game Boy Advance display */
+        width: min(960px, calc(100vw - 32px), calc((100dvh - 32px) * 1.5));
+      }
+      .gba::backdrop {
+        background: rgba(4, 6, 15, 0.6);
+      }
+      .gba[open] {
+        animation: gba-open 0.25s steps(8);
+      }
+      @keyframes gba-open {
+        from { clip-path: inset(50% 0); }
+        to   { clip-path: inset(0); }
+      }
+
+      /* Everything in here is sized in --px, one pixel of a 240 x 160 display */
+      .gba-screen {
+        container-type: inline-size;
+        aspect-ratio: 240 / 160;
+      }
+      .gba-screen-in {
+        --px: calc(100cqw / 240);
+        box-sizing: border-box;
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / 58fr 104fr 50fr;
+        grid-template-areas:
+          "side text text"
+          "say say menu";
+        gap: calc(var(--px) * 6);
+        height: 100%;
+        padding: calc(var(--px) * 7);
+        font-size: max(16px, calc(var(--px) * 7));
+        line-height: 1.15;
+        background: repeating-conic-gradient(#7fb0e8 0 25%, #74a7e2 0 50%) 0 0 / calc(var(--px) * 16) calc(var(--px) * 16);
+      }
+      /* white-bordered window with notched corners */
+      .gba-window {
+        background: #f8f8f0;
+        border: calc(var(--px) * 1) solid #f8f8f0;
+        box-shadow:
+          0 calc(var(--px) * -2) 0 0 #405078,
+          0 calc(var(--px) * 2) 0 0 #405078,
+          calc(var(--px) * -2) 0 0 0 #405078,
+          calc(var(--px) * 2) 0 0 0 #405078,
+          inset 0 0 0 calc(var(--px) * 1) #a8c0d8;
+      }
+      .gba-side {
+        grid-area: side;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        gap: calc(var(--px) * 3);
+        min-height: 0;
+        padding: calc(var(--px) * 3) calc(var(--px) * 4);
+      }
+      .gba-side > img {
+        width: calc(var(--px) * 38);
+        height: calc(var(--px) * 38);
+        margin: 0 auto;
+      }
+      .gba-readings {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--px) * 3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: max(14px, calc(var(--px) * 5));
+        line-height: 1.05;
+      }
+      .gba-readings li {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--px) * 3);
+      }
+      .gba-readings img {
+        flex: none;
+        width: calc(var(--px) * 12);
+        height: calc(var(--px) * 12);
+        object-fit: contain;
+      }
+      .gba-text {
+        grid-area: text;
+        min-height: 0;
+        overflow-y: auto;
+        padding: calc(var(--px) * 4) calc(var(--px) * 7);
+        font-size: max(16px, calc(var(--px) * 5.2));
+        line-height: 1.25;
+      }
+      .gba-text:focus-visible {
+        outline: 2px dotted #405078;
+        outline-offset: -4px;
+      }
+      .gba-by {
+        color: #5c5c7a;
+      }
+      .gba-text p + p,
+      .gba-by + div {
+        margin-top: calc(var(--px) * 4);
+      }
+      .gba-say {
+        grid-area: say;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: calc(var(--px) * 2);
+        min-width: 0;
+        min-height: calc(var(--px) * 24);
+        padding: 0 calc(var(--px) * 7);
+      }
+      .gba-say input {
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-bottom: calc(var(--px) * 1) dashed #405078;
+        border-radius: 0;
+        outline: none;
+        background: none;
+        color: #303048;
+        font: inherit;
+      }
+      .gba-say input[hidden] {
+        display: none;
+      }
+      .gba-menu {
+        grid-area: menu;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: calc(var(--px) * 2);
+        padding: 0 calc(var(--px) * 5);
+      }
+      .gba-menu button {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--px) * 3);
+        padding: 0;
+        border: 0;
+        outline: none; /* the cursor marks the focused item */
+        background: none;
+        color: inherit;
+        font: inherit;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .gba-menu button::before {
+        content: "";
+        width: calc(var(--px) * 4);
+        height: calc(var(--px) * 7);
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+        visibility: hidden;
+      }
+      /* the cursor sits on the first item, which is what Enter does, until another is focused */
+      .gba-menu button:focus::before,
+      .gba-menu:not(:focus-within) button:first-child::before {
+        visibility: visible;
+      }
+      .gba-menu button:hover {
+        color: #2c50a8;
+      }
+
+      /* Narrow screens: same windows, stacked */
+      @media (max-width: 720px) and (orientation: portrait) {
+        .gba {
+          width: min(400px, calc(100vw - 24px));
+        }
+        .gba-screen {
+          aspect-ratio: auto;
+        }
+        .gba-screen-in {
+          --px: calc(100cqw / 170);
+          grid-template: auto auto auto / 1fr 1fr;
+          grid-template-areas:
+            "text text"
+            "side side"
+            "say menu";
+        }
+        .gba-text { max-height: 46dvh; }
+        .gba-side { flex-direction: row; align-items: center; }
+        .gba-side > img { margin: 0; }
+        .gba-readings { flex: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .player.walking .player-step,
+        .scenery,
+        .question,
+        .goal .rotor,
+        .goal.hit,
+        .follower.waiting::before,
+        .gba[open] { animation: none; }
+        .gate-beam,
+        .void,
+        .stars,
+        .swatch,
+        .puck.scored { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="homeheader">
+      <div class="menubar">
+        <a class="menubar-title" href="index.html" title="Back to home">
+          <img class="menubar-title-img" src="assets/img/icons/earth.png" alt="earth-icon" />
+          <span>cybersolar.earth</span>
+        </a>
+        <button type="button" class="battery" id="battery" data-state="checking" disabled>
+          <span id="battery-say"></span>
+          <span class="battery-cell"><span class="battery-fill"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- one recoloring filter per sea foam color, filled in from FOAM below -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="foam"></defs></svg>
+
+    <main class="field" id="field">
+      <div class="pano" id="pano" tabindex="0" aria-label="bb01, a sideways-scrolling game. Walk right through five tuner gates to the mirror.">
+        <div class="world" id="world">
+          <!-- background sections and scenery are rendered here on each run -->
+          <div id="ground" aria-hidden="true"></div>
+
+          <p class="howto">
+            <span class="howto-keys">walk with the arrow keys or WASD. at a tuner gate, press <span class="key">E</span> or click it.</span>
+            <span class="howto-touch">tap the ground to walk. tap a tuner gate to tune it.</span>
+          </p>
+
+          <!-- tuner gates are rendered here from the GATES array below -->
+          <div id="gates"></div>
+
+          <!-- the finish: walking up to it ends the run -->
+          <svg class="mirror" id="mirror" viewBox="0 0 64 96" shape-rendering="crispEdges" role="img" aria-label="a standing mirror">
+            <defs>
+              <clipPath id="mirror-glass">
+                <path d="M20 8h24v2h4v2h4v4h2v4h2v58h-48v-58h2v-4h2v-4h4v-2h4z"/>
+              </clipPath>
+            </defs>
+            <path fill="#4a2f18" d="M12 84h10v4h4v4h-18v-4h4zM42 84h10v4h4v4h-18v-4h4z"/>
+            <path fill="#7a4d26" d="M18 2h28v2h6v2h4v4h2v4h2v6h2v62h-2v2h-56v-2h-2v-62h2v-6h2v-4h2v-4h4v-2h6z"/>
+            <path fill="#b98149" d="M18 4h28v2h-28zM12 6h6v2h-6zM8 10h2v-2h4v2h-4v4h-2zM6 14h2v6h-2zM4 20h2v60h-2z"/>
+            <g clip-path="url(#mirror-glass)">
+              <path fill="#3f6fb5" d="M8 8h48v70h-48z"/>
+              <path fill="#6fa3e0" d="M8 8h48v18h-48z"/>
+              <path fill="#5589cc" d="M8 26h48v20h-48z"/>
+              <image id="reflection" href="assets/img/icons/stoic1.png" x="-50" y="30" width="36" height="36" transform="scale(-1 1)" opacity="0" />
+              <path fill="#fff" opacity=".35" d="M14 34h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v4h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2zM14 42h2v-2h2v-2h2v-2h2v2h-2v2h-2v2h-2v2h-2z"/>
+            </g>
+          </svg>
+
+          <div class="player" id="player">
+            <div class="player-step"><img src="assets/img/icons/stoic1.png" alt="your character" draggable="false" /></div>
+            <!-- one icon per reply -->
+            <div class="followers" id="followers" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bag" id="bag" role="img" aria-label="0 collected"></div>
+
+      <div class="void"></div>
+      <section class="site-window" id="site-window" aria-label="website" hidden>
+        <div class="site-bar">
+          <p id="site-title"></p>
+          <button type="button" class="win-btn" id="site-choose">choose<span class="key howto-keys">space</span></button>
+          <button type="button" class="win-btn" id="site-close" aria-label="close" title="close">x</button>
+        </div>
+        <div class="site-view" id="site-view"></div>
+      </section>
+    </main>
+
+    <dialog class="gba" id="summary" aria-label="Your run">
+      <form class="gba-screen" id="summary-form" novalidate>
+        <div class="gba-screen-in">
+          <div class="gba-window gba-side">
+            <img src="assets/img/icons/stoic1.png" alt="your character" />
+            <ul class="gba-readings" id="summary-readings" aria-label="your readings"></ul>
+          </div>
+          <div class="gba-window gba-text" id="summary-text" tabindex="0">
+            <p class="gba-by" id="summary-by"></p>
+            <div id="summary-body"></div>
+          </div>
+          <div class="gba-window gba-say">
+            <label for="summary-name" id="summary-say" aria-live="polite"></label>
+            <input id="summary-name" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          </div>
+          <div class="gba-window gba-menu">
+            <button type="submit" id="summary-ok"></button>
+            <button type="button" id="summary-again">new run</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      (function () {
+        const ICONS = 'assets/img/icons/';
+        const GAP = [620, 1150]; // px between gates, picked at random
+        const SPEED = 600;       // px per second
+        const GOAL_W = 72;       // px, how deep the goals are
+
+        // The five tuner gates, in order. What each one asks the model is in bb01-llm.js.
+        // `y` is how far down the gate can sit. Gates with a `room` open onto a stretch you walk
+        // around in, that share of the screen wide. `zoom` enlarges icons that sit small in their image.
+        const GATES = [
+          { kind: 'colors',  icon: 'links1_nobg.png',    y: [0.3, 0.7] },
+          { kind: 'sound',   icon: 'djay.png',           y: [0.3, 0.7] },
+          { kind: 'website', icon: 'imac_nobkg.png',     y: [0.45, 0.55], room: 1 },
+          { kind: 'moral',   icon: 'help.png', zoom: 1.5, y: [0.4, 0.6], room: 0.7 },
+          { kind: 'puck',    icon: 'folder_turbine.png', y: [0.45, 0.55], room: 1 },
+        ];
+
+        // Gate 1: the icon for each word the model can answer with.
+        const MOOD_ICONS = { wind: 'turbine_solo.png', earth: 'earth.png', solar: 'solar2.png', greener: 'turbine.jpeg' };
+        // Gates 2 to 4: a random one of these for now, whatever the reply says.
+        const REPLY_ICONS = [
+          'folder_earth.png', 'folder_computer.png', 'folder_turbine.png', 'djay.png', 'imac_nobkg.png',
+          'links1_nobg.png', 'help.png', 'earth.png', 'solar2.png', 'turbine_solo.png',
+        ];
+
+        // Gate 2: 30 seconds each, cut from assets/music/reverebeach(whatitbe)_stoicdapoet.wav at `at`.
+        const CLIPS = [
+          { src: 'assets/music/bb01_clip1.m4a', at: '0:30', fill: '#2f7fd6' },
+          { src: 'assets/music/bb01_clip2.m4a', at: '2:00', fill: '#1f9d78' },
+        ];
+
+        // Gate 3: two of these per run. They have to be pages of this site: the browser won't let the
+        // script read the words on anyone else's, and many sites refuse to be shown inside a page.
+        const SITES = [
+          { url: 'greenerr.html',    name: 'grass is greener' },
+          { url: 'solarr.html',      name: 'solar' },
+          { url: 'cyberr.html',      name: 'cyber' },
+          { url: 'searchparty.html', name: 'internet search party' },
+        ];
+
+        // Gate 4. The last question only shows after walking on through the dark.
+        const QUESTIONS = [['money?', 'contentment?'], ['moon?', 'sun?'], ['whale', 'shark']];
+
+        // Gate 5: who writes the summary, by goal. Their full personas are in bb01-llm.js.
+        const GOALS = {
+          top:    { by: 'an exhausted california lumberjack, 1893', wait: 'the lumberjack is thinking it over...' },
+          bottom: { by: 'a wind turbine version of lindsay lohan', wait: 'the turbine is thinking it over...' },
+        };
+
+        // Background steps, one per stretch between gates. `ink` is the text color that reads on that
+        // section (6:1 or better against both bg and stripe), so check it if you change the blues.
+        const SECTIONS = [
+          { bg: '#04060f', stripe: '#0b1022', ink: '#ffffff' },
+          { bg: '#0a1433', stripe: '#122048', ink: '#ffffff' },
+          { bg: '#15296b', stripe: '#1e3681', ink: '#ffffff' },
+          { bg: '#2c50a8', stripe: '#365cb8', ink: '#ffffff' },
+          { bg: '#8db3ea', stripe: '#9fc0ef', ink: '#05081a' },
+          { bg: '#e6effc', stripe: '#d5e3f8', ink: '#05081a' },
+        ];
+
+        // Scenery scattered between the gates. `size` is its width next to a gate icon.
+        const SCENERY = [
+          { src: 'digibang/bowl-l.webp',    size: 0.36, move: 'sway' },
+          { src: 'digibang/bowl-s.webp',    size: 0.24, move: 'float' },
+          { src: 'digibang/trio.webp',      size: 0.36, move: 'sway' },
+          { src: 'digibang/sto.webp',       size: 0.17, move: 'hop' },
+          { src: 'digibang/tinysto.webp',   size: 0.12, move: 'hop' },
+          { src: 'digibang/swim.webp',      size: 0.42, move: 'drift' },
+          { src: 'digibang/dive.webp',      size: 0.32, move: 'float' },
+          { src: 'digibang/splash.webp',    size: 0.34, move: 'hop' },
+          { src: 'digibang/smear.webp',     size: 0.5,  move: 'drift' },
+          { src: 'digibang/goggles.webp',   size: 0.42, move: 'float' },
+          { src: 'digibang/minicrowd.webp', size: 0.5,  move: 'hop' },
+          { src: 'digibang/laptop.webp',    size: 0.36, move: 'float' },
+          { src: 'digibang/sunset.webp',    size: 0.42, move: 'drift' },
+          { src: 'digibang/porch.webp',     size: 0.26, move: 'sway' },
+          { src: 'icons/win98_links.png',   size: 0.24, move: 'hop' },
+          { src: 'icons/turbine_solo.png',  size: 0.5,  move: 'sway' },
+          { src: 'icons/new_badge.svg',     size: 0.28, move: 'hop' },
+        ];
+
+        // Each run splits the scenery into random thirds:
+        //   collect - walking over it moves it to the pile in the bottom left corner
+        //   foam    - walking over it recolors it with the next sea foam color
+        //   flat    - never moves or reacts
+        const ROLES = ['collect', 'foam', 'flat'];
+        const FOAM = ['#9fe2bf', '#5fc9a8', '#c4f3df', '#3fb59a', '#8ee5d3', '#74d3ae', '#a8e6cf', '#4fc3b0'];
+        const BAG_SIZE = 100; // px, collected pieces
+
+        const $ = id => document.getElementById(id);
+        const field = $('field'), pano = $('pano'), world = $('world'), ground = $('ground'), gatesEl = $('gates');
+        const mirrorEl = $('mirror'), reflection = $('reflection'), playerEl = $('player'), siteWindow = $('site-window');
+        const summary = $('summary'), nameInput = $('summary-name'), say = $('summary-say');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        const llm = window.bb01Llm;
+
+        const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+        const between = (lo, hi) => lo + Math.random() * (hi - lo);
+        const shuffle = list => {
+          const deck = [...list];
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+          return deck;
+        };
+        // 4 x 4 pixel diagonal, drawn at double size
+        const diagonal = color => `url("data:image/svg+xml,${encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 4 4" shape-rendering="crispEdges"><path fill="${color}" d="M0 3h1v1h-1zM1 2h1v1h-1zM2 1h1v1h-1zM3 0h1v1h-1z"/></svg>`
+        )}")`;
+        const key = name => `<span class="key howto-keys">${name}</span>`;
+        const track = (name, params) => {
+          if (window.csTrackEvent) window.csTrackEvent(name, Object.assign({ source_page: location.pathname }, params));
+        };
+
+        const player = { x: 0, y: 0, vx: 0, vy: 0 };
+        const held = new Set();  // movement keys that are down
+        let H = 0, icon = 0, sprite = 0, choiceW = 0;
+        let run = 0;             // goes up with each new run, so late replies to an old one are dropped
+        let gates = [];          // { kind, icon, x, fy, room, entered, el, … }, left to right
+        let done = 0;            // gates tuned so far
+        let readings = [];       // { gate, pick, title, text, icon, source }, one per reply from gates 1 to 4
+        let replies = [];        // promises, settled once each reading is filled in
+        let final = null;        // { goal, text, source, done }, the summary written after gate 5
+        let scenery = [];        // { el, x, fy, size, role, over, color }, left to right
+        let bag = [];            // <img>s of the collected pieces
+        let foamDeck = [];
+        let mirrorX = 0;
+        let open = null;         // the gate whose panel or question is showing; the character stands still
+        let openedAt = 0;
+        let site = null;         // the website showing in the big window
+        let target = null;       // { x, y, then }, where the character is walking by itself
+        let finale = false;      // walking up to the mirror, or reading the summary
+        let armed = true;        // the mirror opens the summary once per visit
+        let saved = '';          // the name, once saved
+        let cam = 0, following = true;
+
+        // Gates are tuned in order; this is the one currently in the way.
+        const nextGate = () => gates[done];
+
+        // –– Set up a run ––
+        function newRun() {
+          closePanel();
+          closeSite();
+          field.classList.remove('dark');
+          run++;
+          held.clear();
+          done = 0;
+          readings = [];
+          replies = [];
+          final = null;
+          target = null;
+          finale = false;
+          saved = '';
+          armed = true;
+          gatesEl.textContent = '';
+          $('followers').textContent = '';
+          bag = [];
+          $('bag').textContent = '';
+          layOutBag();
+
+          player.x = 160;
+          player.y = H / 2;
+          const view = pano.clientWidth;
+          let x = player.x;
+          gates = GATES.map((settings, i) => {
+            const before = gates[i - 1];
+            x += Math.round(between(...GAP));
+            const gate = { ...settings, x, fy: between(...settings.y), entered: false };
+            if (settings.room) {
+              // the whole room, its gate and the goals on its far side fit on the screen at once
+              gate.room = Math.round(clamp(view - icon / 2 - GOAL_W - 40, 200, 1000) * settings.room);
+              x += gate.room;
+            }
+            return renderGate(gate, SECTIONS[i + 1]);
+          });
+          mirrorX = x + Math.round(between(...GAP));
+          mirrorEl.style.left = mirrorX + 'px';
+          const end = Math.round(mirrorX + Math.max(320, view * 0.4));
+          world.style.width = end + 'px';
+          renderGround([0, ...gates.map(gate => gate.x), end]);
+          cam = pano.scrollLeft = 0;
+          following = true;
+          playerEl.classList.remove('faces-left');
+          prepareGate();
+        }
+
+        // edges: where each section starts, then where the last one ends
+        function renderGround(edges) {
+          ground.textContent = '';
+          SECTIONS.forEach(({ bg, stripe }, i) => {
+            const left = edges[i], width = edges[i + 1] - left;
+            const band = document.createElement('div');
+            band.className = 'section';
+            band.style.cssText = `left:${left}px;width:${width}px;--bg:${bg};background-position:${-left % 8}px 0`;
+            band.style.backgroundImage = diagonal(stripe);
+            ground.append(band);
+          });
+          const spots = [];
+          SECTIONS.forEach((section, i) => {
+            const left = edges[i], width = edges[i + 1] - left;
+            for (let n = Math.round(width / 150); n > 0; n--) {
+              const spot = findSpot(left, width, spots);
+              if (spot) spots.push(spot);
+            }
+          });
+          // Dealt left to right, reshuffling with the latest ones last, so repeats stay far apart.
+          let deck = [], recent = [];
+          const roles = shuffle(spots.map((spot, i) => ROLES[i % ROLES.length]));
+          scenery = [];
+          spots.sort((a, b) => a.x - b.x).forEach(({ x, y }, i) => {
+            if (!deck.length) deck = [...recent, ...shuffle(SCENERY.filter(item => !recent.includes(item)))];
+            const item = deck.pop();
+            const { src, size, move } = item;
+            recent = [item, ...recent].slice(0, 9);
+            const img = new Image();
+            const role = roles[i];
+            img.className = 'scenery' + (role === 'flat' ? '' : ' ' + move);
+            img.alt = '';
+            img.draggable = false;
+            img.src = 'assets/img/' + src;
+            const seconds = move === 'hop' ? between(0.45, 0.8) : between(1.6, 2.8);
+            img.style.cssText = `left:${x}px;top:${y / H * 100}%;width:calc(var(--icon) * ${size});`
+              + `animation-duration:${seconds.toFixed(2)}s;animation-delay:-${between(0, 3).toFixed(2)}s`;
+            ground.append(img);
+            scenery.push({ el: img, x, fy: y / H, size, role, over: false, color: null });
+          });
+        }
+
+        // –– Walking over scenery ––
+        function checkScenery() {
+          scenery.forEach(piece => {
+            if (piece.role === 'flat') return;
+            const reach = sprite * 0.45 + icon * piece.size * 0.4;
+            const over = Math.hypot(player.x - piece.x, player.y - piece.fy * H) < reach;
+            if (over && !piece.over) {
+              if (piece.role === 'foam') recolor(piece); else collect(piece);
+            }
+            piece.over = over; // so each pass counts once
+          });
+          scenery = scenery.filter(piece => piece.el.isConnected);
+        }
+
+        // Deals through the whole palette in random order before any color comes round again.
+        function recolor(piece) {
+          if (!foamDeck.length) foamDeck = shuffle(FOAM.keys());
+          let color = foamDeck.pop();
+          if (color === piece.color) {
+            // only possible right after a reshuffle: swap it for the next one
+            const next = foamDeck.pop();
+            foamDeck.push(color);
+            color = next;
+          }
+          piece.color = color;
+          piece.el.style.filter = `url(#foam-${color})`;
+        }
+
+        function collect(piece) {
+          const from = piece.el.getBoundingClientRect();
+          piece.el.remove();
+          const img = new Image();
+          img.alt = '';
+          img.src = piece.el.src;
+          $('bag').append(img);
+          bag.push(img);
+          layOutBag();
+          flyIn(img, from);
+        }
+
+        // Side by side while they fit left of the character, then overlapping like a hand of cards.
+        function layOutBag() {
+          const size = pano.clientWidth < 600 ? BAG_SIZE * 0.7 : BAG_SIZE;
+          const room = Math.max(size * 1.8, pano.clientWidth * 0.38 - sprite * 0.5 - 24);
+          const gap = Math.min(size + 8, (room - size) / Math.max(1, bag.length - 1));
+          bag.forEach((img, i) => {
+            img.style.width = img.style.height = size + 'px';
+            img.style.left = i * gap + 'px';
+          });
+          $('bag').setAttribute('aria-label', `${bag.length} collected`);
+        }
+
+        // Somewhere random that keeps clear of the gates, their panels and rooms, the instructions, the
+        // mirror and the rest of the scenery.
+        function findSpot(left, width, placed) {
+          const blocked = [
+            [0, 0, 400, 150],
+            [0, H / 2 - 90, 270, H / 2 + 90],
+            [mirrorX - icon * 1.2, H / 2 - icon * 1.4, mirrorX + icon * 1.1, H / 2 + icon * 1.4],
+          ];
+          gates.forEach(gate => {
+            const y = gate.fy * H;
+            blocked.push([gate.x - icon - 30, y - icon * 0.8, gate.x + icon * 0.8, y + icon * 0.5 + 80]);
+            // rooms stay clear, except the dark one, where the ground can't be seen
+            if (!gate.room) blocked.push([gate.x, y - 130, gate.x + icon / 2 + choiceW + 60, y + 130]);
+            else if (gate.kind !== 'moral') blocked.push([gate.x, 0, gate.x + gate.room + GOAL_W + 40, H]);
+          });
+          for (let tries = 0; tries < 40; tries++) {
+            const x = Math.round(left + between(45, width - 45));
+            const y = Math.round(between(40, H - 40));
+            if (blocked.some(([x1, y1, x2, y2]) => x > x1 && x < x2 && y > y1 && y < y2)) continue;
+            if (placed.some(spot => Math.hypot(spot.x - x, spot.y - y) < 120)) continue;
+            return { x, y };
+          }
+          return null;
+        }
+
+        // –– What each kind of gate shows and does ––
+        //   html:   what goes to the right of the gate, in its panel or its room
+        //   wire:   sets it up once it's on the page
+        //   engage: pressing E at the gate, or clicking it
+        //   key:    keys while its panel or question is showing
+        const KINDS = {
+          colors: {
+            html: gate => {
+              gate.colors = randomColors();
+              return panel('pick two colors', gate.colors.map(({ hex, name }, i) => `
+                <div class="gate-pick">
+                  <button type="button" class="swatch" style="--swatch:${hex}" aria-label="${name}" aria-keyshortcuts="${i + 1}"></button>
+                  ${key(i + 1)}
+                </div>`).join(''));
+            },
+            wire(gate) {
+              gate.picks = [];
+              gate.swatches = [...gate.el.querySelectorAll('.swatch')];
+              gate.swatches.forEach((btn, i) => onPress(btn, () => pickColor(gate, i)));
+            },
+            engage: openPanel,
+            key(gate, name) {
+              const btn = gate.swatches[Number(name) - 1];
+              if (btn) btn.click();
+            },
+          },
+
+          sound: {
+            html: () => panel('listen, then choose one', CLIPS.map(({ at, fill }, i) => `
+              <div class="gate-pick">
+                <button type="button" class="clip" aria-label="play the clip from ${at}" aria-keyshortcuts="${'QE'[i]}">
+                  <span class="clip-fill" style="background:${fill}"></span>
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                    <path class="play" d="M5 3h2v1h2v1h2v1h1v4h-1v1h-2v1h-2v1h-2z"/>
+                    <path class="pause" d="M5 4h2v8h-2zM9 4h2v8h-2z"/>
+                  </svg>
+                </button>
+                ${key('QE'[i])}
+              </div>`).join(''), `<button type="button" class="win-btn gate-confirm" disabled><span></span>${key('space')}</button>`),
+            wire(gate) {
+              gate.confirm = gate.el.querySelector('.gate-confirm');
+              onPress(gate.confirm, () => chooseClip(gate));
+              gate.clips = [...gate.el.querySelectorAll('.clip')].map((btn, i) => {
+                const audio = new Audio();
+                audio.preload = 'none';
+                audio.src = CLIPS[i].src;
+                audio.addEventListener('play', () => btn.classList.add('playing'));
+                audio.addEventListener('pause', () => btn.classList.remove('playing'));
+                onPress(btn, () => toggleClip(gate, i));
+                return { btn, audio, fill: btn.querySelector('.clip-fill') };
+              });
+            },
+            engage: openPanel,
+            key(gate, name) {
+              // the short wait keeps a double tap on E from also playing the second clip
+              if ((name === 'q' || name === 'e') && performance.now() - openedAt > 250) gate.clips[name === 'q' ? 0 : 1].btn.click();
+              if (name === ' ') chooseClip(gate);
+            },
+          },
+
+          website: {
+            html: gate => {
+              const spots = [[0.5, 0.2], [0.86, 0.78]]; // across the room, down the screen
+              gate.sites = shuffle(SITES).slice(0, 2).map((item, i) => ({ ...item, fx: spots[i][0], fy: spots[i][1], over: false }));
+              return `<div class="gate-end"></div>` + gate.sites.map(({ name, fx, fy }) => `
+                <button type="button" class="site" style="left:${fx * gate.room}px;top:${fy * 100}%" aria-label="walk to ${name}">
+                  <span class="site-frame"><iframe sandbox="allow-same-origin" tabindex="-1" scrolling="no" title="${name}"></iframe></span>
+                  <span class="site-name">${name}</span>
+                </button>`).join('');
+            },
+            wire(gate) {
+              gate.el.querySelectorAll('.site').forEach((el, i) => {
+                const item = gate.sites[i];
+                item.el = el;
+                onPress(el, () => {
+                  if (gate.entered) walkTo(gate.x + item.fx * gate.room, item.fy * H); else visitGate(gate);
+                });
+              });
+            },
+            engage: enterRoom,
+          },
+
+          moral: {
+            html: () => `<div class="stars"></div><div class="question" role="group" hidden></div>`,
+            wire(gate) {
+              gate.picks = [];
+              gate.question = gate.el.querySelector('.question');
+              gate.question.addEventListener('click', e => e.stopPropagation());
+              gate.el.querySelector('.stars').style.boxShadow = Array.from({ length: 70 }, () =>
+                `${Math.round(between(-0.4, 1.6) * gate.room)}px ${Math.round(between(0, H))}px ${Math.random() < 0.3 ? '#fff' : '#8a90a8'}`).join();
+            },
+            engage(gate) {
+              gate.el.classList.add('in-void');
+              field.classList.add('dark');
+              askQuestion(gate);
+            },
+            key(gate, name) {
+              if (name === 'arrowup' || name === 'w') highlight(gate, 0);
+              else if (name === 'arrowdown' || name === 's') highlight(gate, 1);
+              else if ((name === ' ' || name === 'enter' || name === 'e') && performance.now() - openedAt > 250) answer(gate, gate.on);
+            },
+          },
+
+          puck: {
+            html: () => `
+              <div class="gate-end"></div>
+              <div class="goal goal-top" role="img" aria-label="the top goal, with an axe on it">
+                <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <path fill="#8a5a2c" d="M7 1h2v14h-2z"/><path fill="#6a7180" d="M9 2h2v-1h2v7h-2v-1h-2z"/><path fill="#2b3040" d="M12 1h1v7h-1z"/><path fill="#4a5060" d="M5 3h2v3h-2z"/>
+                </svg>
+              </div>
+              <div class="goal goal-bottom" role="img" aria-label="the bottom goal, with a wind turbine on it">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path fill="#fff" stroke="#2c50a8" stroke-width=".6" d="M7.6 6h.8l.5 10h-1.8z"/>
+                  <g class="rotor" fill="#fff" stroke="#2c50a8" stroke-width=".6"><path id="blade" d="M7.6 6l-.5-3 .9-3 .4 6z"/><use href="#blade" transform="rotate(120 8 6)"/><use href="#blade" transform="rotate(240 8 6)"/><circle cx="8" cy="6" r=".9"/></g>
+                </svg>
+              </div>
+              <svg class="puck" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="hockey puck">
+                <path fill="#fff" d="M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1h-6v-1h-2v-1h-1v-1h-1v-2h-1v-6h1v-2h1v-1h1v-1h2z"/>
+                <path fill="#0c0e14" d="M6 1h4v1h2v1h1v1h1v2h1v4h-1v2h-1v1h-1v1h-2v1h-4v-1h-2v-1h-1v-1h-1v-2h-1v-4h1v-2h1v-1h1v-1h2z"/>
+                <path fill="#343a48" d="M6 2h4v1h2v1h1v2h1v2h-1v2h-1v1h-2v1h-4v-1h-2v-1h-1v-2h-1v-2h1v-2h1v-1h2z"/>
+                <path fill="#596175" d="M6 3h3v1h-3v1h-1v1h-1v-2h2z"/>
+              </svg>`,
+            wire(gate) {
+              gate.puck = { el: gate.el.querySelector('.puck'), x: gate.x + gate.room * 0.55, y: gate.fy * H, vx: 0, vy: 0 };
+              drawPuck(gate);
+            },
+            engage: enterRoom,
+          },
+        };
+
+        const panel = (line, picks, after = '') => `
+          <div class="gate-choice" role="group" aria-label="${line}" hidden>
+            <p>${line}</p>
+            <div class="gate-picks">${picks}</div>
+            ${after}
+          </div>`;
+
+        // A click that stays off the ground underneath. After a mouse click the keys go back to the game.
+        function onPress(el, then) {
+          el.addEventListener('click', e => {
+            e.stopPropagation();
+            then();
+            if (e.detail) focusGame();
+          });
+        }
+        function focusGame() {
+          pano.focus({ preventScroll: true });
+        }
+
+        // A gate stands on the line between two sections. Everything it opens is to its right, so it
+        // takes its colors from the section on that side.
+        function renderGate(gate, section) {
+          const el = document.createElement('div');
+          const kind = KINDS[gate.kind];
+          el.className = `gate gate-${gate.kind}`;
+          el.style.cssText = `left:${gate.x}px;--fy:${gate.fy * 100}%;--room:${gate.room || 0}px;--bg:${section.bg};--ink:${section.ink}`;
+          const inside = kind.html(gate);
+          el.innerHTML = `
+            <div class="gate-beam"></div><div class="gate-beam"></div>
+            ${gate.room ? inside : ''}
+            <div class="gate-body">
+              <button type="button" class="gate-icon" aria-label="${gate.kind} tuner gate">
+                <img src="${ICONS}${gate.icon}" alt="" draggable="false"${gate.zoom ? ` style="transform:scale(${gate.zoom})"` : ''} />
+              </button>
+              <div class="gate-prompt" aria-hidden="true">press <span class="key">E</span></div>
+              ${gate.room ? '' : inside}
+            </div>`;
+          gate.el = el;
+          gate.panel = el.querySelector('.gate-choice');
+          if (gate.panel) gate.panel.addEventListener('click', e => e.stopPropagation());
+          el.querySelector('.gate-icon').addEventListener('click', e => {
+            if (gate.entered || done > gates.indexOf(gate)) return; // already open: counts as a click on the ground
+            e.stopPropagation();
+            visitGate(gate);
+            focusGame(); // or space would press the icon again
+          });
+          kind.wire(gate);
+          gatesEl.append(el);
+          return gate;
+        }
+
+        // Loads what the next gate needs while the player walks up to it.
+        function prepareGate() {
+          const gate = nextGate();
+          if (!gate) return;
+          if (gate.clips) gate.clips.forEach(({ audio }) => { audio.preload = 'auto'; });
+          if (gate.sites) gate.sites.forEach(item => { item.el.querySelector('iframe').src = item.url; });
+        }
+
+        // Sizes follow the field; the character and the puck keep their relative height on resize.
+        function measure() {
+          const before = H;
+          H = pano.clientHeight;
+          icon = clamp(Math.min(H * 0.2, pano.clientWidth * 0.28), 84, 140);
+          sprite = icon * 0.64;
+          choiceW = Math.min(280, pano.clientWidth - icon - 52); // icon and panel fit on a phone
+          const siteSize = Math.round(icon * 0.8);
+          Object.entries({
+            '--icon': icon + 'px', '--sprite': sprite + 'px', '--choice': choiceW + 'px',
+            '--site': siteSize + 'px', '--site-n': siteSize, '--puck': puckRadius() * 2 + 'px',
+          }).forEach(([name, value]) => world.style.setProperty(name, value));
+          layOutBag();
+          if (!before) return;
+          player.y *= H / before;
+          if (target) target.y *= H / before;
+          gates.filter(gate => gate.puck).forEach(gate => {
+            gate.puck.y *= H / before;
+            drawPuck(gate);
+          });
+        }
+
+        // –– Tuner gates ––
+        // Furthest right the character can stand. While `gate` is closed that's against the beam,
+        // curving left around the icon; once its room is open, the far end of the room.
+        function wall(gate, y) {
+          if (gate.entered) return gate.x + gate.room - sprite * 0.5;
+          const reach = icon * 0.5 + sprite * 0.42;
+          const dy = y - gate.fy * H;
+          return gate.x - Math.max(sprite * 0.5, Math.sqrt(Math.max(0, reach * reach - dy * dy)));
+        }
+        function isNear(gate) {
+          return !gate.entered && Math.hypot(player.x - gate.x, player.y - gate.fy * H) < icon * 0.5 + sprite * 0.5 + 60;
+        }
+        function visitGate(gate) {
+          const next = nextGate();
+          const y = next.fy * H;
+          if (gate !== next) bump(next); // one gate at a time
+          walkTo(wall(next, y), y, () => playerEl.classList.remove('faces-left'));
+          if (gate === next && open !== gate) KINDS[gate.kind].engage(gate);
+        }
+        function bump(gate) {
+          gate.el.classList.add('bumped');
+          clearTimeout(gate.bumpTimer);
+          gate.bumpTimer = setTimeout(() => gate.el.classList.remove('bumped'), 250);
+        }
+        function openPanel(gate) {
+          open = gate;
+          openedAt = performance.now();
+          following = true;
+          cam = pano.scrollLeft;
+          gate.el.classList.add('open');
+          if (gate.panel) gate.panel.hidden = false;
+        }
+        // Also what stepping away from a gate does: picks made so far are kept for next time.
+        function closePanel() {
+          if (!open) return;
+          const gate = open;
+          open = null;
+          gate.el.classList.remove('open');
+          if (gate.panel) gate.panel.hidden = true;
+          if (gate.clips) gate.clips.forEach(({ audio }) => audio.pause());
+          if (gate.question) {
+            gate.question.hidden = true;
+            if (!gate.entered) leaveVoid(gate);
+          }
+          focusGame();
+        }
+        function enterRoom(gate) {
+          gate.entered = true;
+          gate.el.classList.remove('near');
+          gate.el.classList.add('entered');
+          walkTo(gate.x + Math.min(icon * 0.5 + sprite * 0.7, gate.room * 0.3), gate.fy * H);
+        }
+
+        // The gate is tuned: sends its request, and the icon joins the character when the reply lands.
+        // `pick` is a short plain version of what was chosen.
+        function finish(gate, pick, input) {
+          if (gate !== nextGate()) return;
+          closePanel();
+          closeSite();
+          gate.entered = false;
+          gate.el.classList.remove('near', 'entered');
+          gate.el.classList.add('tuned');
+          gate.el.querySelector('.gate-icon').tabIndex = -1;
+          done++;
+          prepareGate();
+          track('bb01_gate_choice', { gate: gate.kind, pick });
+          if (gate.kind === 'puck') writeSummary(pick); else askForReading(gate, pick, input);
+        }
+        function askForReading(gate, pick, input) {
+          const thisRun = run;
+          const reading = { gate: gate.kind, pick };
+          readings.push(reading);
+          const spot = document.createElement('span');
+          spot.className = 'follower waiting';
+          $('followers').append(spot);
+          replies.push(llm.ask(gate.kind, input).then(reply => {
+            if (thisRun !== run) return;
+            const taken = readings.map(r => r.icon);
+            const name = gate.kind === 'colors' ? MOOD_ICONS[reply.title] : shuffle(REPLY_ICONS.filter(file => !taken.includes(file)))[0];
+            Object.assign(reading, reply, { icon: name });
+            spot.classList.remove('waiting');
+            const img = new Image();
+            img.src = ICONS + name;
+            img.alt = '';
+            spot.append(img);
+            if (!calm.matches) {
+              spot.animate([{ transform: 'scale(4)', offset: 0 }, { transform: 'scale(4)', offset: 0.55 }, { transform: 'none' }], { duration: 1100, easing: 'ease-in-out' });
+            }
+          }));
+        }
+
+        // –– 1. Colors ––
+        const HUES = [[14, 'red'], [42, 'orange'], [66, 'yellow'], [95, 'lime'], [155, 'green'], [190, 'teal'],
+          [218, 'sky blue'], [252, 'blue'], [288, 'purple'], [330, 'pink'], [346, 'crimson'], [360, 'red']];
+        // Four random colors, spread around the wheel so they never look alike.
+        function randomColors() {
+          const start = between(0, 360);
+          return shuffle([0, 90, 180, 270].map(turn => {
+            const h = (start + turn + between(-25, 25) + 360) % 360, s = between(0.45, 0.95), l = between(0.32, 0.74);
+            const channel = n => {
+              const k = (n + h / 30) % 12;
+              return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0');
+            };
+            const shade = l < 0.42 ? 'dark ' : l > 0.64 ? 'pale ' : '';
+            return { hex: `#${channel(0)}${channel(8)}${channel(4)}`, name: shade + HUES.find(([to]) => h <= to)[1] };
+          }));
+        }
+        function pickColor(gate, i) {
+          if (gate.picks.length === 2) return;
+          const btn = gate.swatches[i], thisRun = run;
+          btn.disabled = true;
+          btn.classList.add('picked');
+          gate.picks.push(gate.colors[i]);
+          if (gate.picks.length < 2) return;
+          setTimeout(() => {
+            if (thisRun !== run) return;
+            finish(gate, gate.picks.map(c => c.name).join(', '), { colors: gate.picks.map(c => `${c.name} (${c.hex})`) });
+          }, 600); // once the second one has faded
+        }
+
+        // –– 2. Sound ––
+        function toggleClip(gate, i) {
+          gate.clips.forEach(({ audio }, n) => { if (n !== i) audio.pause(); });
+          const { audio } = gate.clips[i];
+          if (audio.paused) audio.play().catch(error => console.warn('[bb01] clip did not play', error)); else audio.pause();
+          gate.heard = i;
+          gate.confirm.disabled = false;
+          gate.confirm.firstElementChild.textContent = i === 0 ? 'choose the first' : 'choose the second';
+        }
+        function chooseClip(gate) {
+          if (gate.heard === undefined) return;
+          const { src, at } = CLIPS[gate.heard];
+          finish(gate, `clip at ${at}`, { url: src });
+        }
+        function fillClips(gate) {
+          gate.clips.forEach(({ audio, fill }) => {
+            fill.style.transform = `scaleY(${audio.duration ? audio.currentTime / audio.duration : 0})`;
+          });
+        }
+
+        // –– 3. Websites ––
+        function checkSites(gate) {
+          gate.sites.forEach(item => {
+            const over = Math.hypot(player.x - (gate.x + item.fx * gate.room), player.y - item.fy * H) < sprite * 0.45 + icon * 0.42;
+            if (over && !item.over && item !== site) openSite(item);
+            item.over = over; // so closing one while standing on it doesn't open it again
+          });
+        }
+        function openSite(item) {
+          closeSite();
+          site = item;
+          const from = item.el.querySelector('.site-frame').getBoundingClientRect();
+          item.el.classList.add('showing');
+          $('site-title').textContent = `${item.name} - ${item.url}`;
+          // No scripts inside: the page is there to look at, and shouldn't count as a visit or open dialogs.
+          const view = document.createElement('iframe');
+          view.setAttribute('sandbox', 'allow-same-origin');
+          view.title = item.name;
+          view.src = item.url;
+          view.addEventListener('load', () => shareKeys(view.contentDocument));
+          $('site-view').replaceChildren(view);
+          siteWindow.hidden = false;
+          if (calm.matches) return;
+          const to = siteWindow.getBoundingClientRect();
+          siteWindow.animate(
+            [{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transform: 'none' }],
+            { duration: 350, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+          );
+        }
+        function closeSite() {
+          if (!site) return;
+          site.el.classList.remove('showing');
+          site = null;
+          siteWindow.hidden = true;
+          $('site-view').textContent = '';
+          focusGame();
+        }
+        function chooseSite() {
+          const { url, name } = site;
+          finish(nextGate(), url, { url: new URL(url, location.href).href, title: name });
+        }
+        // After a click inside the website the keys would go to it, so hand them on to the game.
+        function shareKeys(page) {
+          if (!page) return;
+          ['keydown', 'keyup'].forEach(type => page.addEventListener(type, e => {
+            const { key: name, repeat, metaKey, ctrlKey, altKey } = e;
+            if (metaKey || ctrlKey || altKey) return;
+            if (name === ' ' || MOVES[name.toLowerCase()]) e.preventDefault();
+            document.dispatchEvent(new KeyboardEvent(type, { key: name, repeat }));
+          }));
+          page.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+        }
+
+        // –– 4. Moral choice ––
+        function askQuestion(gate) {
+          const n = gate.picks.length, last = n === QUESTIONS.length - 1;
+          const box = gate.question;
+          box.style.left = (last ? gate.room + 24 : icon / 2 + 28) + 'px';
+          box.style.top = (last ? clamp(player.y / H, 0.2, 0.8) : gate.fy) * 100 + '%';
+          box.setAttribute('aria-label', QUESTIONS[n].join(' or '));
+          box.innerHTML = QUESTIONS[n].map(line => `<button type="button">${line}${key('space')}</button>`).join('');
+          box.childNodes.forEach((btn, i) => {
+            onPress(btn, () => answer(gate, i));
+            btn.addEventListener('pointerenter', () => highlight(gate, i));
+            btn.addEventListener('focus', () => highlight(gate, i));
+          });
+          highlight(gate, 0);
+          // restart the fade
+          box.hidden = true;
+          void box.offsetWidth;
+          box.hidden = false;
+          openPanel(gate);
+        }
+        function highlight(gate, i) {
+          gate.on = i;
+          gate.question.childNodes.forEach((btn, n) => btn.classList.toggle('on', n === i));
+        }
+        function answer(gate, i) {
+          gate.picks.push(QUESTIONS[gate.picks.length][i].replace('?', ''));
+          if (gate.picks.length === 1) {
+            askQuestion(gate);
+          } else if (gate.picks.length === 2) {
+            gate.entered = true; // before closing, so the dark stays
+            closePanel();
+            enterRoom(gate);
+          } else {
+            finish(gate, gate.picks.join(', '), { choices: gate.picks });
+            leaveVoid(gate);
+          }
+        }
+        function leaveVoid(gate) {
+          field.classList.remove('dark');
+          gate.el.classList.remove('in-void');
+        }
+
+        // –– 5. Puck ––
+        const MOUTH = 0.14; // half a goal's height, as a share of the screen's
+        const goalY = { top: 0.2, bottom: 0.8 };
+        function drawPuck({ x, puck }) {
+          const r = puckRadius();
+          puck.el.style.transform = `translate(${(puck.x - x - r).toFixed(1)}px, ${(puck.y - r).toFixed(1)}px)`;
+        }
+        function stepPuck(gate, dt) {
+          const { puck } = gate;
+          const r = puckRadius();
+          const reach = r + sprite * 0.42;
+          let dx = puck.x - player.x, dy = puck.y - player.y;
+          const apart = Math.hypot(dx, dy);
+          if (apart < reach) {
+            if (apart) { dx /= apart; dy /= apart; } else { dx = 1; dy = 0; }
+            puck.x = player.x + dx * reach;
+            puck.y = player.y + dy * reach;
+            const closing = (player.vx - puck.vx) * dx + (player.vy - puck.vy) * dy;
+            if (closing > 0) {
+              puck.vx += dx * closing * 1.6;
+              puck.vy += dy * closing * 1.6;
+            }
+          }
+          puck.x += puck.vx * dt;
+          puck.y += puck.vy * dt;
+          const slow = Math.exp(-dt * 1.1);
+          puck.vx *= slow;
+          puck.vy *= slow;
+
+          // The walls leave room for the character to get behind the puck.
+          const left = gate.x + sprite * 0.5 + reach + 4, right = gate.x + gate.room - r;
+          const top = minY() + reach + 2, bottom = maxY() - reach - 2;
+          if (puck.y < top) { puck.y = top; puck.vy = Math.abs(puck.vy) * 0.8; }
+          if (puck.y > bottom) { puck.y = bottom; puck.vy = -Math.abs(puck.vy) * 0.8; }
+          if (puck.x < left) { puck.x = left; puck.vx = Math.abs(puck.vx) * 0.8; }
+          if (puck.x >= right) {
+            const goal = Object.keys(goalY).find(name => Math.abs(puck.y - goalY[name] * H) < MOUTH * H);
+            if (goal) {
+              puck.el.classList.add('scored');
+              puck.x = gate.x + gate.room + GOAL_W / 2;
+              puck.y = goalY[goal] * H;
+              drawPuck(gate);
+              gate.el.querySelector('.goal-' + goal).classList.add('hit');
+              finish(gate, goal);
+              return;
+            }
+            puck.x = right;
+            puck.vx = -Math.abs(puck.vx) * 0.8;
+          }
+          drawPuck(gate);
+        }
+        // Waits for any reply still on its way, since the summary is built from their titles.
+        async function writeSummary(goal) {
+          const thisRun = run;
+          final = { goal, text: '', source: null, done: false };
+          await Promise.all(replies);
+          if (thisRun !== run) return;
+          const reply = await llm.ask('summary', { goal, titles: readings.map(r => r.title) }, text => {
+            if (thisRun !== run) return;
+            final.text = text;
+            showFinal();
+          });
+          if (thisRun !== run) return;
+          Object.assign(final, { text: reply.text, source: reply.source, done: true });
+          showFinal();
+          if (saved) store();
+        }
+
+        // Starts `el` where `from` was on screen and moves it to its own place.
+        function flyIn(el, from) {
+          if (calm.matches) return;
+          const to = el.getBoundingClientRect();
+          const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+          const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+          el.animate(
+            [{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})` }, { transform: 'none' }],
+            { duration: 550, easing: 'cubic-bezier(0.5, 0, 0.2, 1)' }
+          );
+        }
+        // –– Walking ––
+        const minY = () => sprite * 0.5 + 6;
+        const maxY = () => H - sprite * 0.5 - 6;
+        const minX = () => {
+          const gate = nextGate();
+          return (gate && gate.entered ? gate.x : 0) + sprite * 0.5; // no way back out of an open room
+        };
+        const puckRadius = () => sprite * 0.26;
+
+        function walkTo(x, y, then) {
+          const gate = nextGate();
+          y = clamp(y, minY(), maxY());
+          x = clamp(x, minX(), world.clientWidth - sprite * 0.5);
+          if (gate) x = Math.min(x, wall(gate, y));
+          target = { x, y, then };
+          following = true;
+          cam = pano.scrollLeft;
+        }
+
+        function step(dt) {
+          let dx = 0, dy = 0;
+          if (!finale && !open) {
+            dx = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0);
+            dy = (held.has('down') ? 1 : 0) - (held.has('up') ? 1 : 0);
+            if (dx || dy) target = null;
+          }
+          let travel = SPEED * dt;
+          let arrived = null;
+          if (target) {
+            dx = target.x - player.x;
+            dy = target.y - player.y;
+            const left = Math.hypot(dx, dy);
+            if (left <= travel) {
+              travel = left;
+              arrived = target;
+              target = null;
+            }
+          }
+          const length = Math.hypot(dx, dy);
+          const moving = length > 0;
+          const { x: fromX, y: fromY } = player;
+          if (moving) {
+            if (!following) {
+              following = true;
+              cam = pano.scrollLeft;
+            }
+            const gate = nextGate();
+            const wantX = player.x + dx / length * travel;
+            player.y = clamp(player.y + dy / length * travel, minY(), maxY());
+            player.x = clamp(wantX, minX(), world.clientWidth - sprite * 0.5);
+            if (gate && player.x > wall(gate, player.y)) {
+              player.x = wall(gate, player.y);
+              if (dx > 0 && !target && !arrived && !gate.entered) bump(gate);
+            }
+            if (Math.abs(dx) > 1e-3) playerEl.classList.toggle('faces-left', dx < 0);
+          }
+          player.vx = dt ? (player.x - fromX) / dt : 0;
+          player.vy = dt ? (player.y - fromY) / dt : 0;
+          playerEl.classList.toggle('walking', moving);
+          if (arrived && arrived.then) arrived.then();
+        }
+
+        // –– Camera: sideways only, and it lets go while you scroll by hand ––
+        function moveCamera(dt) {
+          if (!following) return;
+          const view = pano.clientWidth, gate = nextGate();
+          let to = player.x - view * 0.38;
+          if (open) {
+            // keep the gate, or the character past it, and what's on offer on screen
+            const right = open.entered ? open.x + open.room + 24 : open.x + icon / 2 + 20;
+            to = Math.max(to, right + choiceW + 16 - view);
+            to = Math.min(to, open.entered ? player.x - sprite : open.x - icon / 2 - 16);
+          } else if (gate && gate.entered && gate.kind !== 'moral') {
+            // hold still, with the far side of the room at the edge of the screen
+            const right = gate.x + gate.room + GOAL_W + 16;
+            to = Math.max(right - view, Math.min(to, gate.x));
+            if (right - view < gate.x) to = right - view;
+          }
+          to = clamp(to, 0, world.clientWidth - view);
+          cam = calm.matches || Math.abs(to - cam) < 0.5 ? to : cam + (to - cam) * (1 - Math.exp(-dt * 7));
+          pano.scrollLeft = cam;
+        }
+
+        function checkSurroundings(dt) {
+          const gate = nextGate();
+          if (gate) {
+            gate.el.classList.toggle('near', isNear(gate));
+            if (open && gate.clips) fillClips(gate);
+            if (!gate.entered) return;
+            if (gate.kind === 'website') checkSites(gate);
+            if (gate.kind === 'puck') stepPuck(gate, dt);
+            if (gate.kind === 'moral' && !open && player.x > wall(gate, player.y) - 2) askQuestion(gate);
+            return;
+          }
+          const ahead = mirrorX - player.x;
+          reflection.setAttribute('opacity', clamp(1.25 - ahead / (icon * 4), 0, 1).toFixed(2));
+          if (armed && ahead < icon * 2.6) {
+            armed = false;
+            finale = true;
+            walkTo(mirrorX - icon * 0.7 - sprite * 0.45, H / 2, openSummary);
+          } else if (!armed && !finale && ahead > icon * 3.2) {
+            armed = true; // walk away and back to see the summary again
+          }
+        }
+
+        let last = performance.now();
+        function frame(now) {
+          const dt = Math.min((now - last) / 1000, 0.05);
+          last = now;
+          if (!summary.open) {
+            step(dt);
+            checkSurroundings(dt);
+            if (!field.classList.contains('dark')) checkScenery();
+            moveCamera(dt);
+            playerEl.style.transform = `translate3d(${player.x - sprite / 2}px, ${player.y - sprite / 2}px, 0)`;
+          }
+          requestAnimationFrame(frame);
+        }
+
+        // –– Summary ––
+        function openSummary() {
+          $('summary-readings').replaceChildren(...readings.map(({ icon: name, title }) => {
+            const row = document.createElement('li');
+            const img = new Image();
+            img.alt = '';
+            if (name) img.src = ICONS + name;
+            row.append(img, title || '...');
+            return row;
+          }));
+          showFinal();
+          if (!saved) {
+            askName("what's your name?");
+            track('bb01_run_complete', { goal: final.goal });
+          }
+          summary.showModal();
+          $('summary-text').scrollTop = 0;
+          (saved ? $('summary-ok') : nameInput).focus();
+        }
+        // Fills in as the model writes. The reply goes in as plain text, never as HTML.
+        function showFinal() {
+          const { by, wait } = GOALS[final.goal];
+          $('summary-by').textContent = final.source === 'sample' ? `sample text, in the voice of ${by}` : `by ${by}`;
+          const paragraphs = (final.text || wait).split(/\n+/).filter(line => line.trim());
+          $('summary-body').replaceChildren(...paragraphs.map(line => {
+            const p = document.createElement('p');
+            p.textContent = line;
+            return p;
+          }));
+        }
+        function askName(line) {
+          say.textContent = line;
+          nameInput.hidden = false;
+          $('summary-ok').textContent = 'save';
+        }
+        function store() {
+          const { goal, text, source } = final;
+          try {
+            localStorage.setItem('bb01_run', JSON.stringify({ name: saved, readings, summary: { goal, text, source }, savedAt: new Date().toISOString() }));
+          } catch (e) { /* storage unavailable */ }
+        }
+        function saveRun(name) {
+          saved = name;
+          store(); // and again once the summary is finished, if it's still being written
+          say.textContent = `saved. nice tuning, ${name}!`;
+          nameInput.hidden = true;
+          $('summary-ok').textContent = 'close';
+          $('summary-ok').focus();
+        }
+        $('summary-form').addEventListener('submit', e => {
+          e.preventDefault();
+          if (saved) { summary.close(); return; }
+          const name = nameInput.value.trim();
+          if (name) { saveRun(name); return; }
+          askName('type a name first:');
+          nameInput.focus();
+        });
+        $('summary-again').addEventListener('click', () => {
+          summary.close();
+          newRun();
+        });
+        summary.addEventListener('close', () => {
+          finale = false;
+          held.clear();
+          focusGame();
+        });
+
+        // –– Keyboard ––
+        const MOVES = {
+          arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down',
+          arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right',
+        };
+        document.addEventListener('keydown', e => {
+          const name = e.key.toLowerCase();
+          const move = MOVES[name];
+          if (summary.open) {
+            // a key still held from walking shouldn't type itself into the name
+            if (move && held.has(move) && e.repeat) e.preventDefault();
+            else if ((name === 'arrowup' || name === 'arrowdown') && document.activeElement !== $('summary-text')) {
+              e.preventDefault();
+              const onSecond = document.activeElement === $('summary-again');
+              $(onSecond ? 'summary-ok' : 'summary-again').focus();
+            }
+            return;
+          }
+          if (e.metaKey || e.ctrlKey || e.altKey) { held.clear(); return; }
+          // space and Enter press whatever button was tabbed to
+          if ((name === ' ' || name === 'enter') && document.activeElement.closest('button, a')) return;
+          if (name === ' ') e.preventDefault();
+
+          if (move) {
+            e.preventDefault();
+            if (e.repeat) return;
+            held.add(move);
+            const choosing = open && open.question && (move === 'up' || move === 'down');
+            if (choosing) KINDS.moral.key(open, name);
+            else if (open && move !== 'right') closePanel(); // step away; the beam is to the right
+          } else if (e.repeat) {
+            return;
+          } else if (name === 'escape') {
+            if (site) closeSite(); else if (open && !open.entered) closePanel();
+          } else if (open) {
+            KINDS[open.kind].key(open, name);
+          } else if (site && name === ' ') {
+            chooseSite();
+          } else if (name === 'e') {
+            const gate = nextGate();
+            if (gate && !finale && isNear(gate)) visitGate(gate);
+          }
+        });
+        document.addEventListener('keyup', e => held.delete(MOVES[e.key.toLowerCase()]));
+        window.addEventListener('blur', () => held.clear());
+
+        // –– Pointer: click the ground to walk there ––
+        world.addEventListener('click', e => {
+          if (finale) return;
+          closePanel();
+          const r = world.getBoundingClientRect();
+          walkTo(e.clientX - r.left, e.clientY - r.top);
+        });
+        $('site-choose').addEventListener('click', () => chooseSite());
+        $('site-close').addEventListener('click', () => closeSite());
+
+        // –– Battery ––
+        const battery = $('battery');
+        battery.addEventListener('click', () => {
+          llm.load();
+          focusGame();
+        });
+        llm.watch(({ state, progress, detail, canLoad }) => {
+          const percent = Math.round(progress * 100);
+          const about = {
+            checking: 'looking for the on-device model',
+            empty: "the on-device model isn't on this computer yet. click to download it (several GB)",
+            loading: progress > 0 && progress < 1 ? `downloading the on-device model, ${percent}%` : 'loading the on-device model',
+            ready: 'the on-device model is loaded',
+            error: `no on-device model: ${detail}. gates give sample replies${canLoad ? '. click to try again' : ''}`,
+          }[state];
+          battery.dataset.state = state;
+          battery.disabled = !canLoad;
+          battery.title = about;
+          battery.setAttribute('aria-label', about);
+          // a finished download still has to load, so the last bit only fills once it's ready
+          battery.style.setProperty('--charge', state === 'ready' ? 1 : state === 'loading' ? progress * 0.85 : 0);
+          $('battery-say').textContent = state === 'empty' ? 'load model' : state === 'loading' && progress > 0 && progress < 1 ? percent + '%' : '';
+        });
+
+        // –– Sideways scrolling: a vertical wheel moves the page sideways too ––
+        pano.addEventListener('wheel', e => {
+          if (e.ctrlKey) return;
+          following = false;
+          if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+          e.preventDefault();
+          const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? pano.clientWidth : 1;
+          pano.scrollLeft += e.deltaY * unit;
+        }, { passive: false });
+        pano.addEventListener('touchmove', () => { following = false; }, { passive: true });
+        pano.addEventListener('pointerdown', e => {
+          if (e.target === pano) following = false; // the scrollbar
+        });
+
+        // Each filter turns a picture to shades of one foam color: deep in the darks, pale in the lights.
+        $('foam').innerHTML = FOAM.map((hex, i) => {
+          const channel = (name, at) => {
+            const c = parseInt(hex.slice(at, at + 2), 16) / 255;
+            return `<feFunc${name} type="table" tableValues="${(c * 0.35).toFixed(3)} ${c.toFixed(3)} ${(c + (1 - c) * 0.6).toFixed(3)}"/>`;
+          };
+          return `<filter id="foam-${i}" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values="0"/>
+            <feComponentTransfer>${channel('R', 1)}${channel('G', 3)}${channel('B', 5)}</feComponentTransfer>
+          </filter>`;
+        }).join('');
+
+        measure();
+        newRun();
+        new ResizeObserver(measure).observe(pano);
+        pano.focus({ preventScroll: true });
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
